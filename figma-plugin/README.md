@@ -13,9 +13,12 @@ variable collections (Light/Dark as modes) to paid plans, and this is meant to s
 - **Color Dark** — tokens under `color.dark-mode.*` supply the value for the handful of colors that have
   one (`primary`, `secondary`, `green`, `info`, `red`, `warning`, `pink`); everything else falls back to
   the same value as `Color`.
-- **Primitives** — everything else (`spacing`, `radius`, `font`, `breakpoint`). Dimensions are stored as
-  strings (to preserve `rem`/`px`/`%` units, since Figma variables have no native CSS-dimension type),
-  plain numbers as floats.
+- **Primitives** — everything else (`spacing`, `radius`, `font`, `breakpoint`). Figma's numeric
+  properties (corner radius, auto-layout gap/padding, etc.) only bind to FLOAT variables in px with no
+  unit, so `rem`/`px` dimensions are converted to a plain px number (16px base) rather than kept as a
+  unit string. The one exception is `radius.circle` (`50%`) — a percentage has no static px equivalent
+  since it scales with element size in CSS, so that one stays a STRING and won't appear as a bindable
+  option on corner radius.
 
 Re-running the plugin updates existing variables by name rather than duplicating them, so it's safe to
 sync repeatedly as `tokens/*.json` changes.

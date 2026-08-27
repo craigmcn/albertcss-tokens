@@ -28,6 +28,21 @@ function collectLeaves(node, path, out) {
   return out;
 }
 
+// Figma's numeric properties (corner radius, auto-layout gap/padding, etc.)
+// only accept FLOAT variables, in px, with no unit — convert rem/px dimension
+// strings to a plain px number (16px base, matching the CSS default) so those
+// variables are actually bindable. Percentage values (e.g. radius.circle's
+// "50%") have no static px equivalent, since they scale with element size in
+// CSS — those are left as STRING and won't appear as bindable options.
+function dimensionToFloat(value) {
+  var remMatch = /^(-?[\d.]+)rem$/.exec(value);
+  if (remMatch) return parseFloat(remMatch[1]) * 16;
+  var pxMatch = /^(-?[\d.]+)px$/.exec(value);
+  if (pxMatch) return parseFloat(pxMatch[1]);
+  if (value === "0") return 0;
+  return null;
+}
+
 function hexToRgba(hex) {
   var clean = hex.replace("#", "");
   if (clean.length === 3) {
@@ -77,6 +92,13 @@ async function syncCollection(name, entries) {
   var count = 0;
   entries.forEach(function (entry) {
     var variable = existing[entry.name];
+    // A variable's type is fixed at creation — if a token's resolved type
+    // changed since the last sync (e.g. STRING -> FLOAT), the old variable
+    // has to be recreated rather than reused.
+    if (variable && variable.resolvedType !== entry.resolvedType) {
+      variable.remove();
+      variable = null;
+    }
     if (!variable) {
       variable = figma.variables.createVariable(entry.name, collection, entry.resolvedType);
       existing[entry.name] = variable;
@@ -124,8 +146,20 @@ async function syncPrimitives(tokens) {
   topKeys.forEach(function (topKey) {
     var leaves = collectLeaves(tokens[topKey], [], []);
     leaves.forEach(function (leaf) {
-      var resolvedType = leaf.type === "number" ? "FLOAT" : "STRING";
-      var value = leaf.type === "number" ? leaf.value : String(leaf.value);
+      var resolvedType, value;
+      if (leaf.type === "number") {
+        resolvedType = "FLOAT";
+        value = leaf.value;
+      } else {
+        var asFloat = dimensionToFloat(leaf.value);
+        if (asFloat !== null) {
+          resolvedType = "FLOAT";
+          value = asFloat;
+        } else {
+          resolvedType = "STRING";
+          value = String(leaf.value);
+        }
+      }
       entries.push({ name: [topKey].concat(leaf.path).join("/"), resolvedType: resolvedType, value: value });
     });
   });
