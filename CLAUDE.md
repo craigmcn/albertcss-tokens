@@ -9,9 +9,21 @@ Albert CSS already centralizes those values in `_variables.scss`/`_root.scss`. T
 that the *single source of truth*, synced into Figma as real Figma Variables, so no value is ever
 eyeballed again in either direction.
 
+**The larger goal (stated explicitly 2026-08-27):** build a complete design and component framework that
+provides everything [albertcss.craigmcn.com](https://albertcss.craigmcn.com/) does — but opened up to
+Figma for design work and Storybook for component review/testing, the way a real design-system team's
+tooling works. Craig's own framing: this is explicitly a *learning exercise* in how to build something
+like Albert CSS on an organization-wide basis, so that other developers and designers can access a
+de-facto-standard system through the tools they'd actually expect (Figma, Storybook), not just a CSS file
+someone hands them. That reframes the Storybook/demonstrable-component layer (see "Not yet done" below)
+from a nice-to-have into one of the two core deliverables, alongside the Figma variable sync.
+
 Deliberately a **separate repo from `albertcss`**, not a branch or subfolder of it — this is a distinct
 mission (token pipeline + Figma sync + demonstrable design system) and the user did not want to risk
-working inside the `albertcss` codebase while figuring this out.
+working inside the `albertcss` codebase while figuring this out. See
+[[feedback_working_style]]/[[project_figma_plugin_decision]]: this rules out both editing and forking
+`albertcss` directly — the parity component framework being built here is new work in this repo, informed
+by `albertcss`'s values and patterns, not a copy of its code.
 
 ## Chosen approach: code-first, Figma synced via a custom plugin
 
@@ -58,9 +70,10 @@ Revisit Tokens Studio only if the round-trip direction becomes a real pain point
   (see "Origin and goal" above: don't risk working inside `albertcss` while this is still being figured
   out). No fork of `albertcss` either. Revisit only once this repo's own pipeline (tokens, Figma sync,
   Storybook/demo layer) is further proven out, as a deliberate, separate, later piece of work.
-- No Storybook/demonstrable component layer yet — the user's longer-term aim is a "fully featured, tested,
-  testable, demonstrable design system." This layer belongs in **this repo**, built from `tokens/*.json` /
-  `dist/css/tokens.css` directly — not by touching or forking `albertcss`.
+- **No Storybook/component layer yet — this is a core deliverable, not a someday item** (see "The larger
+  goal" above). Building components here that reach parity with what `albertcss.craigmcn.com` provides,
+  from `tokens/*.json` / `dist/css/tokens.css` directly, is one of the two main pieces of work left in
+  this repo (alongside the Figma sync, which is now working). Not started as of 2026-08-27.
 - No test suite yet.
 - No CI/branch protection yet (no `.github/` at all) — the rest of Craig's repos have a GitHub Actions
   workflow + CODEOWNERS + branch ruleset; not yet ported here.
