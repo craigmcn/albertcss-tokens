@@ -51,11 +51,16 @@ Revisit Tokens Studio only if the round-trip direction becomes a real pain point
 - No Figma file exists yet — user is willing to build one and define variables in it.
 - `figma-plugin/` is built but not yet installed/run against a real Figma file (needs "Import plugin
   from manifest" in Figma desktop, then a first sync — see `figma-plugin/README.md`).
-- Albert CSS's own SCSS is not yet wired to consume `dist/css/tokens.css` — today's `_root.scss` is
-  hand-written independently in the `albertcss` repo. Bridging the two (Albert CSS importing generated
-  tokens instead of duplicating values) is a deliberate later step, not done at scaffold time.
+- **Bridging into `albertcss`'s real SCSS is intentionally deferred, not "next."** Considered (2026-08-27)
+  wiring `_variables.scss`/`_root.scss` in the actual `albertcss` repo to consume generated tokens
+  instead of duplicating values, and backed off — that would mean editing (or forking) a live production
+  CSS framework other work depends on, which reopens exactly the risk this repo was split out to avoid
+  (see "Origin and goal" above: don't risk working inside `albertcss` while this is still being figured
+  out). No fork of `albertcss` either. Revisit only once this repo's own pipeline (tokens, Figma sync,
+  Storybook/demo layer) is further proven out, as a deliberate, separate, later piece of work.
 - No Storybook/demonstrable component layer yet — the user's longer-term aim is a "fully featured, tested,
-  testable, demonstrable design system," of which this tokens pipeline is the foundation layer.
+  testable, demonstrable design system." This layer belongs in **this repo**, built from `tokens/*.json` /
+  `dist/css/tokens.css` directly — not by touching or forking `albertcss`.
 - No test suite yet.
 - No CI/branch protection yet (no `.github/` at all) — the rest of Craig's repos have a GitHub Actions
   workflow + CODEOWNERS + branch ruleset; not yet ported here.
