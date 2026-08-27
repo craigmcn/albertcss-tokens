@@ -13,7 +13,7 @@ Deliberately a **separate repo from `albertcss`**, not a branch or subfolder of 
 mission (token pipeline + Figma sync + demonstrable design system) and the user did not want to risk
 working inside the `albertcss` codebase while figuring this out.
 
-## Chosen approach: code-first, Figma synced via Tokens Studio
+## Chosen approach: code-first, Figma synced via a custom plugin
 
 The user's working preference is to define the system in code first (comfortable with SCSS/CSS custom
 properties already), even though their past working experience has been Figma-first, designer-managed.
@@ -28,28 +28,43 @@ Pipeline:
 2. **Style Dictionary** (`style-dictionary.config.js`) transforms `tokens/*.json` → `dist/css/tokens.css`
    (CSS custom properties). This is the mechanism that will eventually feed Albert CSS's own
    `_root.scss` pattern, rather than hand-writing `--primary: #005b99;` again.
-3. **Tokens Studio for Figma** (plugin, not yet installed/configured as of repo creation) imports the same
-   `tokens/*.json` to create Figma Variables. Figma components should bind to variables, never to raw
-   hex/px values, so Figma and code cannot silently drift apart.
-4. **Round-trip via GitHub** — Tokens Studio supports pushing Figma-side token edits back to a GitHub
-   branch/PR. Any value changed in Figma becomes a reviewable diff against `tokens/*.json`, same as any
-   other code change, before it's merged and rebuilt.
+3. **`figma-plugin/`** — a small local Figma plugin (see `figma-plugin/README.md`) that reads the same
+   `tokens/*.json` and creates/updates Figma Variables across three single-mode collections — "Color",
+   "Color Dark", "Primitives" (Light/Dark as separate collections rather than modes within one, since
+   Figma gates multi-mode collections behind paid plans). Figma components should bind to variables,
+   never to raw hex/px values, so Figma and code cannot silently drift apart.
+4. **One-directional only, for now** — the plugin only pushes code → Figma; there's no automated
+   Figma → GitHub round-trip. See "Rejected: Tokens Studio" below for why, and the manual fallback.
+
+### Rejected: Tokens Studio for Figma
+
+Originally planned (see git history / early README) to use the Tokens Studio plugin, which supports a
+full GitHub round-trip (push Figma edits back as a PR against `tokens/*.json`). Rejected once it became
+clear that GitHub sync and multi-file storage are gated behind Tokens Studio's paid Pro tier
+(~$250/yr) — not worth it for a personal project. The custom plugin in `figma-plugin/` covers the
+code → Figma direction for free using Figma's own Plugin API; if a value is explored in Figma first, it
+has to be ported back into `tokens/*.json` by hand and the plugin re-run — no PR-based round-trip.
+Revisit Tokens Studio only if the round-trip direction becomes a real pain point worth paying for.
 
 ## Not yet done (next steps as of repo creation)
 
 - No Figma file exists yet — user is willing to build one and define variables in it.
-- Tokens Studio plugin not yet installed/connected to this repo.
+- `figma-plugin/` is built but not yet installed/run against a real Figma file (needs "Import plugin
+  from manifest" in Figma desktop, then a first sync — see `figma-plugin/README.md`).
 - Albert CSS's own SCSS is not yet wired to consume `dist/css/tokens.css` — today's `_root.scss` is
   hand-written independently in the `albertcss` repo. Bridging the two (Albert CSS importing generated
   tokens instead of duplicating values) is a deliberate later step, not done at scaffold time.
 - No Storybook/demonstrable component layer yet — the user's longer-term aim is a "fully featured, tested,
   testable, demonstrable design system," of which this tokens pipeline is the foundation layer.
 - No test suite yet.
+- No CI/branch protection yet (no `.github/` at all) — the rest of Craig's repos have a GitHub Actions
+  workflow + CODEOWNERS + branch ruleset; not yet ported here.
 
 ## Key decisions
 
-- DTCG token format (`$type`/`$value`) chosen over a flatter custom JSON shape because it's what Tokens
-  Studio and Style Dictionary v4 both consume natively — avoids writing a translation layer.
+- DTCG token format (`$type`/`$value`) chosen over a flatter custom JSON shape because it's what Style
+  Dictionary v4 (and Tokens Studio, had it been used) consume natively — avoids writing a translation
+  layer, and keeps the door open to Tokens Studio later without reshaping the source files.
 - Token values are direct ports of `albertcss`'s `_variables.scss` (not `_root.scss`'s semantic/light-dark
   pairs) — this repo starts at the primitive-token layer; semantic tokens (e.g. `bodyBg`, `focusShadow`
   light/dark pairs) are a later layer once the primitive sync is proven out.

@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: Inter, sans-serif;
+        font-size: 12px;
+        margin: 0;
+        padding: 16px;
+        color: #1e1e1e;
+      }
+      p {
+        line-height: 1.5;
+      }
+      input[type="file"] {
+        margin: 12px 0;
+      }
+      button {
+        background: #18a0fb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-size: 12px;
+        cursor: pointer;
+        width: 100%;
+      }
+      button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+      }
+      #status {
+        margin-top: 12px;
+        white-space: pre-wrap;
+      }
+      .error {
+        color: #d32f2f;
+      }
+      .success {
+        color: #0f9d58;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      Select all of the JSON files from <code>tokens/</code> in the
+      albertcss-tokens repo (color, spacing, radius, typography,
+      breakpoint), then sync.
+    </p>
+    <input type="file" id="fileInput" accept=".json" multiple />
+    <button id="syncButton" disabled>Sync to Figma Variables</button>
+    <div id="status"></div>
+
+    <script>
+      var fileInput = document.getElementById("fileInput");
+      var syncButton = document.getElementById("syncButton");
+      var statusEl = document.getElementById("status");
+      var mergedTokens = null;
+
+      fileInput.addEventListener("change", function () {
+        var files = Array.from(fileInput.files);
+        if (files.length === 0) {
+          syncButton.disabled = true;
+          return;
+        }
+        var readers = files.map(function (file) {
+          return file.text().then(function (text) {
+            return JSON.parse(text);
+          });
+        });
+        Promise.all(readers)
+          .then(function (parsed) {
+            mergedTokens = {};
+            parsed.forEach(function (obj) {
+              Object.keys(obj).forEach(function (key) {
+                mergedTokens[key] = obj[key];
+              });
+            });
+            statusEl.textContent = "Loaded " + files.length + " file(s). Ready to sync.";
+            statusEl.className = "";
+            syncButton.disabled = false;
+          })
+          .catch(function (err) {
+            statusEl.textContent = "Failed to parse JSON: " + err.message;
+            statusEl.className = "error";
+            syncButton.disabled = true;
+          });
+      });
+
+      syncButton.addEventListener("click", function () {
+        if (!mergedTokens) return;
+        syncButton.disabled = true;
+        statusEl.textContent = "Syncing...";
+        statusEl.className = "";
+        parent.postMessage({ pluginMessage: { type: "sync", tokens: mergedTokens } }, "*");
+      });
+
+      onmessage = function (event) {
+        var msg = event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === "sync-complete") {
+          statusEl.textContent =
+            "Done. " + msg.colorCount + " color variable(s) (Color + Color Dark), " +
+            msg.primitiveCount + " primitive variable(s).";
+          statusEl.className = "success";
+          syncButton.disabled = false;
+        } else if (msg.type === "sync-error") {
+          statusEl.textContent = "Error: " + msg.message;
+          statusEl.className = "error";
+          syncButton.disabled = false;
+        }
+      };
+    </script>
+  </body>
+</html>

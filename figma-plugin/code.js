@@ -1,0 +1,150 @@
+// Albert CSS Token Sync — reads DTCG token JSON (tokens/*.json from the
+// albertcss-tokens repo) and creates/updates Figma Variables from it.
+//
+// Three single-mode collections are produced (not modes within one
+// collection — Figma restricts multiple modes per collection to paid
+// plans, so Light/Dark are kept as separate collections instead):
+//   "Color"      — light values.
+//   "Color Dark" — color.dark-mode.* value where one exists, otherwise
+//                  falls back to the same value as "Color".
+//   "Primitives" — everything that isn't a color (spacing, radius, font,
+//                  breakpoint), stored as STRING (dimensions, to preserve
+//                  rem/px/% units) or FLOAT (plain numbers).
+
+figma.showUI(__html__, { width: 340, height: 320 });
+
+function collectLeaves(node, path, out) {
+  if (node && typeof node === "object" && "$value" in node) {
+    out.push({ path: path, type: node.$type, value: node.$value });
+    return out;
+  }
+  if (node && typeof node === "object") {
+    for (var key in node) {
+      if (Object.prototype.hasOwnProperty.call(node, key)) {
+        collectLeaves(node[key], path.concat([key]), out);
+      }
+    }
+  }
+  return out;
+}
+
+function hexToRgba(hex) {
+  var clean = hex.replace("#", "");
+  if (clean.length === 3) {
+    clean = clean
+      .split("")
+      .map(function (c) {
+        return c + c;
+      })
+      .join("");
+  }
+  var r = parseInt(clean.substring(0, 2), 16) / 255;
+  var g = parseInt(clean.substring(2, 4), 16) / 255;
+  var b = parseInt(clean.substring(4, 6), 16) / 255;
+  var a = clean.length >= 8 ? parseInt(clean.substring(6, 8), 16) / 255 : 1;
+  return { r: r, g: g, b: b, a: a };
+}
+
+async function findCollection(name) {
+  var collections = await figma.variables.getLocalVariableCollectionsAsync();
+  for (var i = 0; i < collections.length; i++) {
+    if (collections[i].name === name) return collections[i];
+  }
+  return null;
+}
+
+async function buildVariableMap(collection) {
+  var variables = await Promise.all(
+    collection.variableIds.map(function (id) {
+      return figma.variables.getVariableByIdAsync(id);
+    })
+  );
+  var map = {};
+  variables.forEach(function (v) {
+    if (v) map[v.name] = v;
+  });
+  return map;
+}
+
+async function syncCollection(name, entries) {
+  var collection = await findCollection(name);
+  if (!collection) {
+    collection = figma.variables.createVariableCollection(name);
+  }
+  var modeId = collection.modes[0].modeId;
+  var existing = await buildVariableMap(collection);
+
+  var count = 0;
+  entries.forEach(function (entry) {
+    var variable = existing[entry.name];
+    if (!variable) {
+      variable = figma.variables.createVariable(entry.name, collection, entry.resolvedType);
+      existing[entry.name] = variable;
+    }
+    variable.setValueForMode(modeId, entry.value);
+    count++;
+  });
+  return count;
+}
+
+async function syncColors(colorTokens) {
+  var darkOverrides = {};
+  if (colorTokens["dark-mode"]) {
+    var darkLeaves = collectLeaves(colorTokens["dark-mode"], [], []);
+    darkLeaves.forEach(function (leaf) {
+      darkOverrides[leaf.path.join("/")] = leaf.value;
+    });
+  }
+
+  var lightSource = {};
+  for (var key in colorTokens) {
+    if (key !== "dark-mode") lightSource[key] = colorTokens[key];
+  }
+  var leaves = collectLeaves(lightSource, [], []);
+
+  var lightEntries = leaves.map(function (leaf) {
+    return { name: leaf.path.join("/"), resolvedType: "COLOR", value: hexToRgba(leaf.value) };
+  });
+  var darkEntries = leaves.map(function (leaf) {
+    var name = leaf.path.join("/");
+    return { name: name, resolvedType: "COLOR", value: hexToRgba(darkOverrides[name] || leaf.value) };
+  });
+
+  await syncCollection("Color", lightEntries);
+  await syncCollection("Color Dark", darkEntries);
+  return leaves.length;
+}
+
+async function syncPrimitives(tokens) {
+  var topKeys = Object.keys(tokens).filter(function (k) {
+    return k !== "color";
+  });
+
+  var entries = [];
+  topKeys.forEach(function (topKey) {
+    var leaves = collectLeaves(tokens[topKey], [], []);
+    leaves.forEach(function (leaf) {
+      var resolvedType = leaf.type === "number" ? "FLOAT" : "STRING";
+      var value = leaf.type === "number" ? leaf.value : String(leaf.value);
+      entries.push({ name: [topKey].concat(leaf.path).join("/"), resolvedType: resolvedType, value: value });
+    });
+  });
+
+  return syncCollection("Primitives", entries);
+}
+
+figma.ui.onmessage = async function (msg) {
+  if (msg.type !== "sync") return;
+  try {
+    var tokens = msg.tokens;
+    var colorCount = tokens.color ? await syncColors(tokens.color) : 0;
+    var primitiveCount = await syncPrimitives(tokens);
+    figma.ui.postMessage({
+      type: "sync-complete",
+      colorCount: colorCount,
+      primitiveCount: primitiveCount,
+    });
+  } catch (err) {
+    figma.ui.postMessage({ type: "sync-error", message: err.message });
+  }
+};
