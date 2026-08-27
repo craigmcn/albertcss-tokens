@@ -2,21 +2,25 @@
 
 ## Origin and goal
 
-Spun out of a conversation in the `albertcss` repo (2026-08-26) about improving a recurring pain point:
-past design work started from Figma files managed by a designer, requiring manual inspection of every
-layer (text, rectangle, etc.) to reverse-engineer colour/border/font values before hand-coding CSS.
-Albert CSS already centralizes those values in `_variables.scss`/`_root.scss`. The goal here is to make
-that the *single source of truth*, synced into Figma as real Figma Variables, so no value is ever
-eyeballed again in either direction.
+Spun out of a conversation in the `albertcss` repo (2026-08-26) about a recurring pain point from *other*
+projects (not albertcss itself): past design work elsewhere started from Figma files managed by a
+designer, requiring manual inspection of every layer (text, rectangle, etc.) to reverse-engineer
+colour/border/font values before hand-coding CSS. Albert CSS already centralizes its own values in
+`_variables.scss`/`_root.scss`, which made it the natural seed/reference for a project meant to fix that
+pattern generally — not because albertcss itself had the reverse-engineering problem.
 
-**The larger goal (stated explicitly 2026-08-27):** build a complete design and component framework that
-provides everything [albertcss.craigmcn.com](https://albertcss.craigmcn.com/) does — but opened up to
-Figma for design work and Storybook for component review/testing, the way a real design-system team's
-tooling works. Craig's own framing: this is explicitly a *learning exercise* in how to build something
-like Albert CSS on an organization-wide basis, so that other developers and designers can access a
-de-facto-standard system through the tools they'd actually expect (Figma, Storybook), not just a CSS file
-someone hands them. That reframes the Storybook/demonstrable-component layer (see "Not yet done" below)
-from a nice-to-have into one of the two core deliverables, alongside the Figma variable sync.
+**The larger goal (stated explicitly 2026-08-27):** build a well-organized design-system project with
+best practices across Figma, code, Storybook, and any other tooling that best practice calls for — using
+albertcss's values as the starting seed and rough parity target for
+[albertcss.craigmcn.com](https://albertcss.craigmcn.com/)'s component surface, but not limited to
+copying it. Craig's own framing: this is explicitly a *learning exercise* in how to build something like
+Albert CSS on an organization-wide basis, so that other developers and designers can access a
+de-facto-standard system through the tools they'd actually expect (Figma, Storybook, and whatever else
+turns out to matter — testing, accessibility tooling, documentation, versioning/release process), not
+just a CSS file someone hands them. That reframes the Storybook/demonstrable-component layer (see "Not
+yet done" below) from a nice-to-have into one of the core deliverables, alongside the Figma variable sync
+— and means tooling/process choices in this repo should be made with an eye to "would this generalize to
+an org-wide design system," not just "does this work for one repo."
 
 Deliberately a **separate repo from `albertcss`**, not a branch or subfolder of it — this is a distinct
 mission (token pipeline + Figma sync + demonstrable design system) and the user did not want to risk
