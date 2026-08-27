@@ -1,0 +1,5 @@
+{
+  "spacing": {
+    "base": { "$type": "dimension", "$value": "1rem" }
+  }
+}

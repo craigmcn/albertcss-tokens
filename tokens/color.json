@@ -1,0 +1,36 @@
+{
+  "color": {
+    "white": { "$type": "color", "$value": "#ffffff" },
+    "black": { "$type": "color", "$value": "#222222" },
+    "fullBlack": { "$type": "color", "$value": "#000000" },
+    "pink": { "$type": "color", "$value": "#e83e8c" },
+    "primary": { "$type": "color", "$value": "#005b99" },
+    "secondary": { "$type": "color", "$value": "#993d00" },
+    "green": { "$type": "color", "$value": "#036803" },
+    "info": { "$type": "color", "$value": "#03607d" },
+    "red": { "$type": "color", "$value": "#b60202" },
+    "yellow": { "$type": "color", "$value": "#f9d615" },
+    "warning": { "$type": "color", "$value": "#695802" },
+    "grey": {
+      "100": { "$type": "color", "$value": "#d7d7db" },
+      "200": { "$type": "color", "$value": "#c3c3c7" },
+      "300": { "$type": "color", "$value": "#afafb3" },
+      "400": { "$type": "color", "$value": "#9b9b9f" },
+      "500": { "$type": "color", "$value": "#868690" },
+      "600": { "$type": "color", "$value": "#727276" },
+      "700": { "$type": "color", "$value": "#5e5e62" },
+      "800": { "$type": "color", "$value": "#4a4a4e" },
+      "900": { "$type": "color", "$value": "#363640" }
+    },
+    "silver": { "$type": "color", "$value": "#ebebef" },
+    "dark-mode": {
+      "primary": { "$type": "color", "$value": "#4cb5fa" },
+      "secondary": { "$type": "color", "$value": "#fa924c" },
+      "green": { "$type": "color", "$value": "#09c809" },
+      "info": { "$type": "color", "$value": "#0bbaef" },
+      "red": { "$type": "color", "$value": "#f49090" },
+      "warning": { "$type": "color", "$value": "#f9d615" },
+      "pink": { "$type": "color", "$value": "#f28cbc" }
+    }
+  }
+}

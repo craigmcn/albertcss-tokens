@@ -1,0 +1,12 @@
+{
+  "radius": {
+    "sm": { "$type": "dimension", "$value": "0.0625rem" },
+    "md": { "$type": "dimension", "$value": "0.125rem" },
+    "lg": { "$type": "dimension", "$value": "0.25rem" },
+    "xl": { "$type": "dimension", "$value": "0.5rem" },
+    "xxl": { "$type": "dimension", "$value": "0.75rem" },
+    "pill": { "$type": "dimension", "$value": "50rem" },
+    "circle": { "$type": "dimension", "$value": "50%" },
+    "0": { "$type": "dimension", "$value": "0" }
+  }
+}
