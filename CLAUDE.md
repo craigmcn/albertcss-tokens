@@ -2,16 +2,32 @@
 
 ## Origin and goal
 
-Spun out of a conversation in the `albertcss` repo (2026-08-26) about improving a recurring pain point:
-past design work started from Figma files managed by a designer, requiring manual inspection of every
-layer (text, rectangle, etc.) to reverse-engineer colour/border/font values before hand-coding CSS.
-Albert CSS already centralizes those values in `_variables.scss`/`_root.scss`. The goal here is to make
-that the *single source of truth*, synced into Figma as real Figma Variables, so no value is ever
-eyeballed again in either direction.
+Spun out of a conversation in the `albertcss` repo (2026-08-26) about a recurring pain point from *other*
+projects (not albertcss itself): past design work elsewhere started from Figma files managed by a
+designer, requiring manual inspection of every layer (text, rectangle, etc.) to reverse-engineer
+colour/border/font values before hand-coding CSS. Albert CSS already centralizes its own values in
+`_variables.scss`/`_root.scss`, which made it the natural seed/reference for a project meant to fix that
+pattern generally — not because albertcss itself had the reverse-engineering problem.
+
+**The larger goal (stated explicitly 2026-08-27):** build a well-organized design-system project with
+best practices across Figma, code, Storybook, and any other tooling that best practice calls for — using
+albertcss's values as the starting seed and rough parity target for
+[albertcss.craigmcn.com](https://albertcss.craigmcn.com/)'s component surface, but not limited to
+copying it. Craig's own framing: this is explicitly a *learning exercise* in how to build something like
+Albert CSS on an organization-wide basis, so that other developers and designers can access a
+de-facto-standard system through the tools they'd actually expect (Figma, Storybook, and whatever else
+turns out to matter — testing, accessibility tooling, documentation, versioning/release process), not
+just a CSS file someone hands them. That reframes the Storybook/demonstrable-component layer (see "Not
+yet done" below) from a nice-to-have into one of the core deliverables, alongside the Figma variable sync
+— and means tooling/process choices in this repo should be made with an eye to "would this generalize to
+an org-wide design system," not just "does this work for one repo."
 
 Deliberately a **separate repo from `albertcss`**, not a branch or subfolder of it — this is a distinct
 mission (token pipeline + Figma sync + demonstrable design system) and the user did not want to risk
-working inside the `albertcss` codebase while figuring this out.
+working inside the `albertcss` codebase while figuring this out. See
+[[feedback_working_style]]/[[project_figma_plugin_decision]]: this rules out both editing and forking
+`albertcss` directly — the parity component framework being built here is new work in this repo, informed
+by `albertcss`'s values and patterns, not a copy of its code.
 
 ## Chosen approach: code-first, Figma synced via a custom plugin
 
@@ -58,9 +74,10 @@ Revisit Tokens Studio only if the round-trip direction becomes a real pain point
   (see "Origin and goal" above: don't risk working inside `albertcss` while this is still being figured
   out). No fork of `albertcss` either. Revisit only once this repo's own pipeline (tokens, Figma sync,
   Storybook/demo layer) is further proven out, as a deliberate, separate, later piece of work.
-- No Storybook/demonstrable component layer yet — the user's longer-term aim is a "fully featured, tested,
-  testable, demonstrable design system." This layer belongs in **this repo**, built from `tokens/*.json` /
-  `dist/css/tokens.css` directly — not by touching or forking `albertcss`.
+- **No Storybook/component layer yet — this is a core deliverable, not a someday item** (see "The larger
+  goal" above). Building components here that reach parity with what `albertcss.craigmcn.com` provides,
+  from `tokens/*.json` / `dist/css/tokens.css` directly, is one of the two main pieces of work left in
+  this repo (alongside the Figma sync, which is now working). Not started as of 2026-08-27.
 - No test suite yet.
 - No CI/branch protection yet (no `.github/` at all) — the rest of Craig's repos have a GitHub Actions
   workflow + CODEOWNERS + branch ruleset; not yet ported here.
