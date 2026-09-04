@@ -91,6 +91,10 @@ This process assumes pieces that don't exist yet in this repo:
 
 - Semantic token tier (see "Token tiers" above)
 - Storybook itself — no component layer yet (see CLAUDE.md "Not yet done")
-- A component contract template file, once the first component (likely Button, for parity with
-  albertcss) is built and this process is proven out end-to-end
-- A Figma library file with published components — no Figma file exists yet
+- A Figma library file with published components — a Figma file with Variables exists (see
+  `figma-plugin/`), but no components have been built/published in it yet
+
+Tracked as GitHub issues on the [project board](https://github.com/users/craigmcn/projects/19) as of
+2026-09-04 — see that board for current status rather than this list.
+
+The component contract template is done: `docs/COMPONENT_CONTRACT_TEMPLATE.md`.

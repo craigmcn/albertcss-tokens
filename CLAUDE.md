@@ -65,29 +65,28 @@ Revisit Tokens Studio only if the round-trip direction becomes a real pain point
 ## Designer/developer handoff process
 
 See `docs/DESIGN_PROCESS.md` for the full process: token tiers (primitive/semantic/component),
-the Atomic Design mapping between Figma and Storybook, the component contract template, and the
-status taxonomy tracked on the GitHub Project board. Drafted 2026-09-04, before the semantic
-token tier or Storybook exist — the doc's "Open items" section tracks what it still assumes.
+the Atomic Design mapping between Figma and Storybook, the component contract template
+(`docs/COMPONENT_CONTRACT_TEMPLATE.md`), and the status taxonomy tracked on the GitHub Project board.
+Drafted 2026-09-04, before the semantic token tier or Storybook exist — the doc's "Open items" section
+tracks what it still assumes.
 
-## Not yet done (next steps as of repo creation)
+## Open work — tracked in the GitHub Project
 
-- No Figma file exists yet — user is willing to build one and define variables in it.
-- `figma-plugin/` is built but not yet installed/run against a real Figma file (needs "Import plugin
-  from manifest" in Figma desktop, then a first sync — see `figma-plugin/README.md`).
-- **Bridging into `albertcss`'s real SCSS is intentionally deferred, not "next."** Considered (2026-08-27)
-  wiring `_variables.scss`/`_root.scss` in the actual `albertcss` repo to consume generated tokens
-  instead of duplicating values, and backed off — that would mean editing (or forking) a live production
-  CSS framework other work depends on, which reopens exactly the risk this repo was split out to avoid
-  (see "Origin and goal" above: don't risk working inside `albertcss` while this is still being figured
-  out). No fork of `albertcss` either. Revisit only once this repo's own pipeline (tokens, Figma sync,
-  Storybook/demo layer) is further proven out, as a deliberate, separate, later piece of work.
-- **No Storybook/component layer yet — this is a core deliverable, not a someday item** (see "The larger
-  goal" above). Building components here that reach parity with what `albertcss.craigmcn.com` provides,
-  from `tokens/*.json` / `dist/css/tokens.css` directly, is one of the two main pieces of work left in
-  this repo (alongside the Figma sync, which is now working). Not started as of 2026-08-27.
-- No test suite yet.
-- No CI/branch protection yet (no `.github/` at all) — the rest of Craig's repos have a GitHub Actions
-  workflow + CODEOWNERS + branch ruleset; not yet ported here.
+As of 2026-09-04, outstanding work is tracked as GitHub Issues on this repo's
+[GitHub Project board](https://github.com/users/craigmcn/projects/19) (`albertcss-tokens Roadmap`) —
+same pattern as the rest of Craig's repos (see `active_projects.md`). Check that board for current
+status rather than this file. It includes the semantic token tier, Storybook scaffold, Figma component
+library, a11y tooling, and several open decisions (docs-site approach, governance, package structure,
+framework scope) — plus a deliberately deferred backlog (CI/branch protection, test suite, versioning
+strategy research).
+
+**Bridging into `albertcss`'s real SCSS is intentionally deferred, not tracked as an open issue.**
+Considered (2026-08-27) wiring `_variables.scss`/`_root.scss` in the actual `albertcss` repo to consume
+generated tokens instead of duplicating values, and backed off — that would mean editing (or forking) a
+live production CSS framework other work depends on, which reopens exactly the risk this repo was split
+out to avoid (see "Origin and goal" above). No fork of `albertcss` either. Revisit only once this repo's
+own pipeline is further proven out, as a deliberate, separate, later piece of work — add it as an issue
+if and when it's actually picked up.
 
 ## Key decisions
 
