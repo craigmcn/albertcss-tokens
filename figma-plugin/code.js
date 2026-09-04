@@ -341,6 +341,49 @@ function setScalar(node, field, value, variable) {
   }
 }
 
+// A button-group's outer buttons round only their outer corners (see
+// extract-component.mjs's borderRadius comment) — a single cornerRadius
+// would flatten that back to uniform. Only fall back to the simpler uniform
+// field when all four corners genuinely match, so plain components keep a
+// clean single-value binding in Figma's properties panel.
+function setCornerRadii(frame, radii, lookups) {
+  var allEqual =
+    radii.topLeft === radii.topRight &&
+    radii.topRight === radii.bottomRight &&
+    radii.bottomRight === radii.bottomLeft;
+
+  if (allEqual) {
+    var uniformVar = findFloatVariable(radii.topLeft, "radius", lookups);
+    setScalar(frame, "cornerRadius", radii.topLeft || 0, uniformVar);
+    return;
+  }
+
+  setScalar(
+    frame,
+    "topLeftRadius",
+    radii.topLeft || 0,
+    findFloatVariable(radii.topLeft, "radius", lookups),
+  );
+  setScalar(
+    frame,
+    "topRightRadius",
+    radii.topRight || 0,
+    findFloatVariable(radii.topRight, "radius", lookups),
+  );
+  setScalar(
+    frame,
+    "bottomRightRadius",
+    radii.bottomRight || 0,
+    findFloatVariable(radii.bottomRight, "radius", lookups),
+  );
+  setScalar(
+    frame,
+    "bottomLeftRadius",
+    radii.bottomLeft || 0,
+    findFloatVariable(radii.bottomLeft, "radius", lookups),
+  );
+}
+
 var JUSTIFY_MAP = {
   "flex-start": "MIN",
   center: "CENTER",
@@ -445,12 +488,7 @@ async function buildFrameNode(compNode, lookups, theme) {
   );
   setScalar(frame, "paddingLeft", compNode.style.paddingLeft || 0, padLeftVar);
 
-  var radiusVar = findFloatVariable(
-    compNode.style.borderRadius,
-    "radius",
-    lookups,
-  );
-  setScalar(frame, "cornerRadius", compNode.style.borderRadius || 0, radiusVar);
+  setCornerRadii(frame, compNode.style.borderRadius, lookups);
 
   if (compNode.style.backgroundColor) {
     var bgVar = findColorVariable(

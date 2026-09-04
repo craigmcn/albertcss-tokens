@@ -152,7 +152,16 @@ function extractTree(rootSelector) {
         paddingRight: px(cs.paddingRight),
         paddingBottom: px(cs.paddingBottom),
         paddingLeft: px(cs.paddingLeft),
-        borderRadius: px(cs.borderTopLeftRadius),
+        // Per corner, not a single value — button-group buttons round only
+        // their outer corners (border-start-start-radius etc. in the SCSS,
+        // resolved to physical corners here), so a single number would flatten
+        // the first/last button's asymmetric radius to a uniform one.
+        borderRadius: {
+          topLeft: px(cs.borderTopLeftRadius),
+          topRight: px(cs.borderTopRightRadius),
+          bottomRight: px(cs.borderBottomRightRadius),
+          bottomLeft: px(cs.borderBottomLeftRadius),
+        },
         border: hasBorder
           ? { width: px(cs.borderTopWidth), color: borderColor }
           : null,
