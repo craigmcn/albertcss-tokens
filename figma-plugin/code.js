@@ -268,20 +268,27 @@ async function loadColorLookup(collectionName) {
   return { colorVars: vars, colorModeId: modeId };
 }
 
+async function loadPrimitivesLookup() {
+  var collection = await findCollection("Primitives");
+  var vars = collection ? await buildVariableMap(collection) : {};
+  var modeId = collection ? collection.modes[0].modeId : null;
+  return { primitiveVars: vars, primitivesModeId: modeId };
+}
+
 async function buildLookups() {
-  var primitivesCollection = await findCollection("Primitives");
-  var primitiveVars = primitivesCollection
-    ? await buildVariableMap(primitivesCollection)
-    : {};
-  var primitivesModeId = primitivesCollection
-    ? primitivesCollection.modes[0].modeId
-    : null;
+  // Independent collections — fetch in parallel rather than one after
+  // another, since each is its own round trip through Figma's plugin API.
+  var results = await Promise.all([
+    loadColorLookup("Color"),
+    loadColorLookup("Color Dark"),
+    loadPrimitivesLookup(),
+  ]);
 
   return {
-    light: await loadColorLookup("Color"),
-    dark: await loadColorLookup("Color Dark"),
-    primitiveVars: primitiveVars,
-    primitivesModeId: primitivesModeId,
+    light: results[0],
+    dark: results[1],
+    primitiveVars: results[2].primitiveVars,
+    primitivesModeId: results[2].primitivesModeId,
   };
 }
 
@@ -409,6 +416,13 @@ var ALIGN_MAP = {
   baseline: "BASELINE",
 };
 
+var PADDING_FIELDS = [
+  "paddingTop",
+  "paddingRight",
+  "paddingBottom",
+  "paddingLeft",
+];
+
 function fontStyleForWeight(weight) {
   var w = parseInt(weight, 10) || 400;
   if (w >= 700) return "Bold";
@@ -464,40 +478,11 @@ async function buildFrameNode(compNode, lookups, theme) {
   var gapVar = findFloatVariable(compNode.style.gap, "spacing", lookups);
   setScalar(frame, "itemSpacing", compNode.style.gap || 0, gapVar);
 
-  var padTopVar = findFloatVariable(
-    compNode.style.paddingTop,
-    "spacing",
-    lookups,
-  );
-  setScalar(frame, "paddingTop", compNode.style.paddingTop || 0, padTopVar);
-  var padRightVar = findFloatVariable(
-    compNode.style.paddingRight,
-    "spacing",
-    lookups,
-  );
-  setScalar(
-    frame,
-    "paddingRight",
-    compNode.style.paddingRight || 0,
-    padRightVar,
-  );
-  var padBottomVar = findFloatVariable(
-    compNode.style.paddingBottom,
-    "spacing",
-    lookups,
-  );
-  setScalar(
-    frame,
-    "paddingBottom",
-    compNode.style.paddingBottom || 0,
-    padBottomVar,
-  );
-  var padLeftVar = findFloatVariable(
-    compNode.style.paddingLeft,
-    "spacing",
-    lookups,
-  );
-  setScalar(frame, "paddingLeft", compNode.style.paddingLeft || 0, padLeftVar);
+  PADDING_FIELDS.forEach(function (field) {
+    var value = compNode.style[field];
+    var variable = findFloatVariable(value, "spacing", lookups);
+    setScalar(frame, field, value || 0, variable);
+  });
 
   setCornerRadii(frame, compNode.style.borderRadius, lookups);
 
@@ -519,18 +504,31 @@ async function buildFrameNode(compNode, lookups, theme) {
       theme,
     );
     frame.strokes = [solidPaint(compNode.style.border.color, strokeVar)];
-    frame.strokeWeight = compNode.style.border.width;
+    var strokeWeightVar = findFloatVariable(
+      compNode.style.border.width,
+      "border/width",
+      lookups,
+    );
+    setScalar(
+      frame,
+      "strokeWeight",
+      compNode.style.border.width,
+      strokeWeightVar,
+    );
     frame.strokeAlign = "INSIDE";
   }
 
-  if (compNode.children.length === 0 && compNode.text) {
+  for (var i = 0; i < compNode.children.length; i++) {
+    var child = await buildNode(compNode.children[i], lookups, theme);
+    frame.appendChild(child);
+  }
+  // Direct text is appended on top of any element children, not instead of
+  // them — an icon-plus-label button (`<button><i/> Save</button>`) needs a
+  // text node alongside its icon child, and a plain text button needs one
+  // with no children at all.
+  if (compNode.text) {
     var textNode = await buildTextNode(compNode, lookups, theme);
     frame.appendChild(textNode);
-  } else {
-    for (var i = 0; i < compNode.children.length; i++) {
-      var child = await buildNode(compNode.children[i], lookups, theme);
-      frame.appendChild(child);
-    }
   }
 
   return frame;

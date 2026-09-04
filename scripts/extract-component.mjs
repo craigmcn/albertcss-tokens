@@ -123,12 +123,9 @@ function extractTree(rootSelector) {
     return false;
   }
 
-  // Actual rendered gap between the first two visible children, not the CSS
-  // `gap` property — button-group buttons use `margin-inline-start: -1px` to
-  // collapse shared borders instead of `gap` (_button-group.scss), so trusting
-  // column-gap/row-gap alone would report 0 and lose the overlap, doubling the
-  // border in Figma. Geometry catches this and any similar technique
-  // elsewhere without needing to special-case margin as its own concept.
+  // Rendered gap between the first two children, not the CSS `gap` property —
+  // button-group buttons collapse borders via a negative margin instead
+  // (_button-group.scss), which column-gap/row-gap alone would miss.
   function measuredGap(visibleChildren, isColumn) {
     if (visibleChildren.length < 2) return 0;
     const a = visibleChildren[0].getBoundingClientRect();
@@ -159,7 +156,10 @@ function extractTree(rootSelector) {
     return {
       tag: el.tagName.toLowerCase(),
       classes: Array.from(el.classList),
-      text: children.length === 0 ? directText(el) : null,
+      // Captured regardless of whether el also has element children — an
+      // icon-plus-label button (`<button><i/> Save</button>`) has both, and
+      // only checking the no-children case silently drops the label text.
+      text: directText(el),
       width: Math.round(rect.width * 100) / 100,
       height: Math.round(rect.height * 100) / 100,
       style: {
