@@ -6,12 +6,15 @@ below).
 
 ## Variants
 
-| Variant     | Figma variable(s)                                            |
-| ----------- | ------------------------------------------------------------ |
-| `default`   | `semantic/button/default/*` (Color + Color Dark collections) |
-| `primary`   | `semantic/button/primary/*`                                  |
-| `secondary` | `semantic/button/secondary/*`                                |
-| `danger`    | `semantic/button/danger/*`                                   |
+| Variant     | Figma variable(s)                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------------- |
+| `default`   | `semantic/button/default/*` (Color + Color Dark collections)                                          |
+| `primary`   | `semantic/button/primary/*`                                                                           |
+| `secondary` | `semantic/button/secondary/*`                                                                         |
+| `danger`    | `semantic/button/danger/*`                                                                            |
+| `info`      | `semantic/button/info/*`                                                                              |
+| `success`   | `semantic/button/success/*` (aliases albertcss's `$green`, matching its `.button--success` CSS class) |
+| `warning`   | `semantic/button/warning/*`                                                                           |
 
 Each variant binds `bg`/`text`/`border`/`hoverBg`/`hoverText`/`hoverBorder`/`focusRing` — see
 `tokens/color.json`'s `color.semantic.button` tree for the exact token names.
@@ -45,7 +48,7 @@ No change across breakpoints — matches albertcss (buttons aren't breakpoint-de
 
 Deliberately not ported, to keep this milestone about proving the pipeline rather than full parity:
 
-- `warning`, `success`, `info`, `link` variants
+- `link` variant
 - The `--dark` forced-dark-style variant (a distinct design concept from color-scheme dark mode —
   see the commit that added `color.semantic.button.*` for why)
 - `:visited` state (this component targets `<button>` elements, not link-styled-as-button)

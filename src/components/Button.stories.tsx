@@ -7,7 +7,15 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["default", "primary", "secondary", "danger"],
+      options: [
+        "default",
+        "primary",
+        "secondary",
+        "danger",
+        "info",
+        "success",
+        "warning",
+      ],
     },
     size: {
       control: "select",
@@ -39,6 +47,18 @@ export const Danger: Story = {
   args: { variant: "danger" },
 };
 
+export const Info: Story = {
+  args: { variant: "info" },
+};
+
+export const Success: Story = {
+  args: { variant: "success" },
+};
+
+export const Warning: Story = {
+  args: { variant: "warning" },
+};
+
 export const Small: Story = {
   args: { variant: "primary", size: "sm" },
 };
@@ -65,6 +85,15 @@ export const AllVariants: Story = {
       </Button>
       <Button {...args} variant="danger">
         Danger
+      </Button>
+      <Button {...args} variant="info">
+        Info
+      </Button>
+      <Button {...args} variant="success">
+        Success
+      </Button>
+      <Button {...args} variant="warning">
+        Warning
       </Button>
     </div>
   ),
