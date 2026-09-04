@@ -41,27 +41,37 @@ hand and the plugin re-run.
 ### Derived values aren't tokens
 
 Not every consistent number is its own token. A grouped/connected control (e.g. Button Group)
-collapses each shared border by offsetting the next item by `-border.width.1` instead of using
+collapses each shared border by offsetting the next item by `-border.width.base` instead of using
 `gap` — that -1px is a _function of_ the border-width primitive, not an independent value, so it
 doesn't get its own token. Giving it one would let it silently drift out of sync with
-`border.width.1` if that value ever changed.
+`border.width.base` if that value ever changed.
 
 The rule: if a value can be stated as "= -X" or "= X × N" of an existing primitive, document the
 relationship (here, and/or as a code comment where it's used) rather than adding a second token
 for it. The one wrinkle is Figma itself — Variables can't bind to "the negative of another
 variable," so a Button Group's Auto Layout item-spacing in Figma has to be set as the literal
-value (currently -1, i.e. `-border.width.1` at 1px) rather than bound to a Variable. If
-`border.width.1` ever changes, that literal needs updating by hand alongside it — call this out
+value (currently -1, i.e. `-border.width.base` at 1px) rather than bound to a Variable. If
+`border.width.base` ever changes, that literal needs updating by hand alongside it — call this out
 in review rather than expecting the binding to catch it.
 
-`border.width.{1,2,3,4}` (`tokens/border.json`) ports albertcss's `.border-1`–`.border-4` utility
-scale (`_borders.scss`) — 1px through 4px. There's no `$border-width` SCSS variable in albertcss
-backing either the utilities or components' own hardcoded `1px` borders (unlike border-radius,
-where `$border-radius` and `radius.md` are the same value by explicit reference) — both are
-independently hardcoded to the same number. So there's no separate `border.width.base`/"default"
-token either: a component using a plain 1px border just references `border.width.1`, the same as
-the `.border-1` utility, rather than a synonym token that happens to match it — same pattern as
-`radius.md` doubling as both the utility-scale entry and the implicit component default.
+`tokens/border.json` has two related but distinct entries under `border.width`:
+
+- **`base`** (1px) — the default border width, for `.border` and for components that just draw a
+  plain 1px border (buttons, cards, etc.).
+- **`{0,1,2,3,4}`** (0px–4px) — the explicit width scale backing the `.border-0`–`.border-4`
+  utilities (`_borders.scss`).
+
+`base` and `1` happen to share a value today, same as `radius.md` doubling as both a utility-scale
+entry and the implicit component default — but they're kept as separate token entries here rather
+than folded into one, since `.border` and `.border-1` are conceptually distinct utilities (default
+vs. explicit width) that could diverge later even though they don't today.
+
+None of this is wired back into albertcss's SCSS yet — same deferred status as the rest of the
+token pipeline (see CLAUDE.md "Bridging into albertcss's real SCSS"). albertcss currently hardcodes
+`1px`/`2px`/`3px`/`4px` directly in both `.border`/components and the `.border-1`–`.border-4`
+utilities, with no `$border-width` variable tying them together (unlike `$border-radius`, which
+already matches `radius.md` by explicit reference) — introducing that variable, and pointing it and
+the utility scale at these tokens, is planned for when this repo and albertcss are synced.
 
 ## Atomic Design mapping
 
