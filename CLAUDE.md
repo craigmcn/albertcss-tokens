@@ -62,6 +62,13 @@ code → Figma direction for free using Figma's own Plugin API; if a value is ex
 has to be ported back into `tokens/*.json` by hand and the plugin re-run — no PR-based round-trip.
 Revisit Tokens Studio only if the round-trip direction becomes a real pain point worth paying for.
 
+## Designer/developer handoff process
+
+See `docs/DESIGN_PROCESS.md` for the full process: token tiers (primitive/semantic/component),
+the Atomic Design mapping between Figma and Storybook, the component contract template, and the
+status taxonomy tracked on the GitHub Project board. Drafted 2026-09-04, before the semantic
+token tier or Storybook exist — the doc's "Open items" section tracks what it still assumes.
+
 ## Not yet done (next steps as of repo creation)
 
 - No Figma file exists yet — user is willing to build one and define variables in it.
