@@ -292,17 +292,46 @@ async function buildLookups() {
   };
 }
 
-function findColorVariable(rgba, lookups, theme) {
+// propertyHint: the exact leaf token name(s) this CSS property should prefer
+// on a tie (e.g. ["text"] when matching a text fill, ["border"] for a
+// stroke) — see call sites below.
+function findColorVariable(rgba, lookups, theme, propertyHint) {
   var colorLookup = lookups[theme] || lookups.light;
   if (!rgba || !colorLookup.colorModeId) return null;
+
+  // Multiple variables can resolve to the identical color — either a
+  // semantic token that's a plain alias to a primitive (e.g.
+  // semantic/button/primary/text -> primary; DESIGN_PROCESS.md requires
+  // components bind to the semantic/component tier, never a primitive
+  // directly), or two semantic tokens on the *same* component variant that
+  // legitimately share a value (e.g. primary's text and border are both
+  // var(--primary) in albertcss's source). Depth alone resolves the first
+  // case; the second needs to know which CSS property is being bound, since
+  // value proximity can't distinguish "text" from "border" when they match.
+  var best = null;
+  var bestDepth = -1;
+  var bestHintMatch = false;
   for (var name in colorLookup.colorVars) {
     if (!Object.prototype.hasOwnProperty.call(colorLookup.colorVars, name))
       continue;
     var variable = colorLookup.colorVars[name];
     var value = variable.valuesByMode[colorLookup.colorModeId];
-    if (value && colorsClose(value, rgba, 0.015)) return variable;
+    if (!value || !colorsClose(value, rgba, 0.015)) continue;
+
+    var segments = name.split("/");
+    var depth = segments.length;
+    var leaf = segments[segments.length - 1];
+    var hintMatch = !!propertyHint && propertyHint.indexOf(leaf) !== -1;
+
+    var better =
+      depth > bestDepth || (depth === bestDepth && hintMatch && !bestHintMatch);
+    if (better) {
+      best = variable;
+      bestDepth = depth;
+      bestHintMatch = hintMatch;
+    }
   }
-  return null;
+  return best;
 }
 
 // Nearest match within a namespace (e.g. "spacing", "radius") rather than an
@@ -453,7 +482,9 @@ async function buildTextNode(compNode, lookups, theme) {
 
   text.characters = compNode.text || "";
   if (compNode.style.color) {
-    var colorVar = findColorVariable(compNode.style.color, lookups, theme);
+    var colorVar = findColorVariable(compNode.style.color, lookups, theme, [
+      "text",
+    ]);
     text.fills = [solidPaint(compNode.style.color, colorVar)];
   }
   return text;
@@ -491,6 +522,7 @@ async function buildFrameNode(compNode, lookups, theme) {
       compNode.style.backgroundColor,
       lookups,
       theme,
+      ["bg"],
     );
     frame.fills = [solidPaint(compNode.style.backgroundColor, bgVar)];
   } else {
@@ -502,6 +534,7 @@ async function buildFrameNode(compNode, lookups, theme) {
       compNode.style.border.color,
       lookups,
       theme,
+      ["border"],
     );
     frame.strokes = [solidPaint(compNode.style.border.color, strokeVar)];
     var strokeWeightVar = findFloatVariable(
