@@ -15,23 +15,23 @@ tokens it binds to in Figma — never a primitive, never a raw value (see `docs/
 — "Token tiers").
 
 | Variant | Figma variable(s) |
-|---|---|
-| | |
+| ------- | ----------------- |
+|         |                   |
 
 ## States
 
 Every interactive component needs all of these designed, not just "default" — this is where
 accessibility gaps usually creep in silently.
 
-| State | Behavior / visual change | Notes |
-|---|---|---|
-| Default | | |
-| Hover | | |
-| Focus | | Must be visibly distinct from hover — this is what keyboard users rely on |
-| Active | | |
-| Disabled | | |
-| Error | | |
-| Loading | | |
+| State    | Behavior / visual change | Notes                                                                     |
+| -------- | ------------------------ | ------------------------------------------------------------------------- |
+| Default  |                          |                                                                           |
+| Hover    |                          |                                                                           |
+| Focus    |                          | Must be visibly distinct from hover — this is what keyboard users rely on |
+| Active   |                          |                                                                           |
+| Disabled |                          |                                                                           |
+| Error    |                          |                                                                           |
+| Loading  |                          |                                                                           |
 
 ## Responsive behavior
 

@@ -1,0 +1,9 @@
+/*
+ * dist/css/tokens.css emits flat --color-* (light) and --color-dark-mode-*
+ * variables rather than a combined light-dark() pair per token — that
+ * pairing happens per-property in each component's own CSS via light-dark(),
+ * matching how albertcss's own _root.scss resolves its theme tokens.
+ */
+:root {
+  color-scheme: light dark;
+}

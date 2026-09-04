@@ -1,0 +1,157 @@
+/*
+ * Ported from albertcss's _buttons.scss (default/primary/secondary/danger
+ * only — see docs/components/button.md for what's deliberately out of
+ * scope for this first pass: warning/success/info/link variants, the
+ * "-dark" forced-dark-style variant, and :visited).
+ */
+.button {
+  align-items: center;
+  background-color: light-dark(
+    var(--color-semantic-button-default-bg),
+    var(--color-dark-mode-semantic-button-default-bg)
+  );
+  border: solid 1px
+    light-dark(
+      var(--color-semantic-button-default-border),
+      var(--color-dark-mode-semantic-button-default-border)
+    );
+  border-radius: var(--radius-md);
+  color: light-dark(
+    var(--color-semantic-button-default-text),
+    var(--color-dark-mode-semantic-button-default-text)
+  );
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  padding: 0.5em 1em;
+  transition: all 0.15s ease-in-out;
+}
+
+.button:hover,
+.button:focus {
+  background-color: var(--color-semantic-button-default-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-default-hover-border),
+    var(--color-dark-mode-semantic-button-default-hover-border)
+  );
+  color: var(--color-semantic-button-default-hover-text);
+}
+
+.button:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-default-focus-ring),
+      var(--color-dark-mode-semantic-button-default-focus-ring)
+    );
+  outline: none;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button--primary,
+.button--secondary,
+.button--danger {
+  background-color: transparent;
+}
+
+.button--primary {
+  border-color: light-dark(
+    var(--color-semantic-button-primary-border),
+    var(--color-dark-mode-semantic-button-primary-border)
+  );
+  color: light-dark(
+    var(--color-semantic-button-primary-text),
+    var(--color-dark-mode-semantic-button-primary-text)
+  );
+}
+
+.button--primary:hover,
+.button--primary:focus {
+  background-color: var(--color-semantic-button-primary-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-primary-hover-border),
+    var(--color-dark-mode-semantic-button-primary-hover-border)
+  );
+  color: var(--color-semantic-button-primary-hover-text);
+}
+
+.button--primary:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-primary-focus-ring),
+      var(--color-dark-mode-semantic-button-primary-focus-ring)
+    );
+}
+
+.button--secondary {
+  border-color: light-dark(
+    var(--color-semantic-button-secondary-border),
+    var(--color-dark-mode-semantic-button-secondary-border)
+  );
+  color: light-dark(
+    var(--color-semantic-button-secondary-text),
+    var(--color-dark-mode-semantic-button-secondary-text)
+  );
+}
+
+.button--secondary:hover,
+.button--secondary:focus {
+  background-color: var(--color-semantic-button-secondary-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-secondary-hover-border),
+    var(--color-dark-mode-semantic-button-secondary-hover-border)
+  );
+  color: var(--color-semantic-button-secondary-hover-text);
+}
+
+.button--secondary:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-secondary-focus-ring),
+      var(--color-dark-mode-semantic-button-secondary-focus-ring)
+    );
+}
+
+.button--danger {
+  border-color: light-dark(
+    var(--color-semantic-button-danger-border),
+    var(--color-dark-mode-semantic-button-danger-border)
+  );
+  color: light-dark(
+    var(--color-semantic-button-danger-text),
+    var(--color-dark-mode-semantic-button-danger-text)
+  );
+}
+
+.button--danger:hover,
+.button--danger:focus {
+  background-color: var(--color-semantic-button-danger-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-danger-hover-border),
+    var(--color-dark-mode-semantic-button-danger-hover-border)
+  );
+  color: var(--color-semantic-button-danger-hover-text);
+}
+
+.button--danger:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-danger-focus-ring),
+      var(--color-dark-mode-semantic-button-danger-focus-ring)
+    );
+}
+
+.button--lg {
+  border-radius: var(--radius-lg);
+  font-size: 1.25em;
+  padding: 0.5em 1em calc(0.5em - 1px) 1em;
+}
+
+.button--sm {
+  font-size: 0.9em;
+  padding: 0.25em 0.5em;
+}

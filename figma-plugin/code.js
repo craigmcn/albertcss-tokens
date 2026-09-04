@@ -72,7 +72,7 @@ async function buildVariableMap(collection) {
   var variables = await Promise.all(
     collection.variableIds.map(function (id) {
       return figma.variables.getVariableByIdAsync(id);
-    })
+    }),
   );
   var map = {};
   variables.forEach(function (v) {
@@ -100,7 +100,11 @@ async function syncCollection(name, entries) {
       variable = null;
     }
     if (!variable) {
-      variable = figma.variables.createVariable(entry.name, collection, entry.resolvedType);
+      variable = figma.variables.createVariable(
+        entry.name,
+        collection,
+        entry.resolvedType,
+      );
       existing[entry.name] = variable;
     }
     variable.setValueForMode(modeId, entry.value);
@@ -125,11 +129,19 @@ async function syncColors(colorTokens) {
   var leaves = collectLeaves(lightSource, [], []);
 
   var lightEntries = leaves.map(function (leaf) {
-    return { name: leaf.path.join("/"), resolvedType: "COLOR", value: hexToRgba(leaf.value) };
+    return {
+      name: leaf.path.join("/"),
+      resolvedType: "COLOR",
+      value: hexToRgba(leaf.value),
+    };
   });
   var darkEntries = leaves.map(function (leaf) {
     var name = leaf.path.join("/");
-    return { name: name, resolvedType: "COLOR", value: hexToRgba(darkOverrides[name] || leaf.value) };
+    return {
+      name: name,
+      resolvedType: "COLOR",
+      value: hexToRgba(darkOverrides[name] || leaf.value),
+    };
   });
 
   await syncCollection("Color", lightEntries);
@@ -160,7 +172,11 @@ async function syncPrimitives(tokens) {
           value = String(leaf.value);
         }
       }
-      entries.push({ name: [topKey].concat(leaf.path).join("/"), resolvedType: resolvedType, value: value });
+      entries.push({
+        name: [topKey].concat(leaf.path).join("/"),
+        resolvedType: resolvedType,
+        value: value,
+      });
     });
   });
 

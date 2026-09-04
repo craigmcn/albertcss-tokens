@@ -2,7 +2,7 @@
 
 ## Origin and goal
 
-Spun out of a conversation in the `albertcss` repo (2026-08-26) about a recurring pain point from *other*
+Spun out of a conversation in the `albertcss` repo (2026-08-26) about a recurring pain point from _other_
 projects (not albertcss itself): past design work elsewhere started from Figma files managed by a
 designer, requiring manual inspection of every layer (text, rectangle, etc.) to reverse-engineer
 colour/border/font values before hand-coding CSS. Albert CSS already centralizes its own values in
@@ -13,7 +13,7 @@ pattern generally — not because albertcss itself had the reverse-engineering p
 best practices across Figma, code, Storybook, and any other tooling that best practice calls for — using
 albertcss's values as the starting seed and rough parity target for
 [albertcss.craigmcn.com](https://albertcss.craigmcn.com/)'s component surface, but not limited to
-copying it. Craig's own framing: this is explicitly a *learning exercise* in how to build something like
+copying it. Craig's own framing: this is explicitly a _learning exercise_ in how to build something like
 Albert CSS on an organization-wide basis, so that other developers and designers can access a
 de-facto-standard system through the tools they'd actually expect (Figma, Storybook, and whatever else
 turns out to matter — testing, accessibility tooling, documentation, versioning/release process), not
