@@ -206,6 +206,17 @@ async function syncPrimitives(tokens) {
       if (leaf.type === "number") {
         resolvedType = "FLOAT";
         value = leaf.value;
+      } else if (leaf.type === "fontFamily") {
+        // DTCG fontFamily values are an ordered array of family names —
+        // join like a CSS font-family list (quoting multi-word names) rather
+        // than falling through to dimensionToFloat/String(), which would
+        // collapse it to a comma-joined array stringification with no spaces.
+        resolvedType = "STRING";
+        value = leaf.value
+          .map(function (name) {
+            return name.indexOf(" ") !== -1 ? "'" + name + "'" : name;
+          })
+          .join(", ");
       } else {
         var asFloat = dimensionToFloat(leaf.value);
         if (asFloat !== null) {
