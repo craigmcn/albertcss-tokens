@@ -1,0 +1,11 @@
+{
+  "motion": {
+    "duration": {
+      "fast": { "$type": "duration", "$value": "150ms" },
+      "base": { "$type": "duration", "$value": "200ms" }
+    },
+    "easing": {
+      "base": { "$type": "string", "$value": "ease" }
+    }
+  }
+}

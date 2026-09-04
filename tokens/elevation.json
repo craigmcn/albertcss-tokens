@@ -1,0 +1,25 @@
+{
+  "elevation": {
+    "zIndex": {
+      "above": { "$type": "number", "$value": 10 },
+      "raised": { "$type": "number", "$value": 100 },
+      "dropdown": { "$type": "number", "$value": 1000 },
+      "sticky": { "$type": "number", "$value": 1020 },
+      "fixed": { "$type": "number", "$value": 1030 },
+      "backdrop": { "$type": "number", "$value": 1040 },
+      "modal": { "$type": "number", "$value": 1050 },
+      "popover": { "$type": "number", "$value": 1060 },
+      "tooltip": { "$type": "number", "$value": 1070 }
+    },
+    "shadow": {
+      "raised": {
+        "$type": "string",
+        "$value": "0 0.5rem 1rem rgba(0, 0, 0, 0.15)"
+      },
+      "modal": {
+        "$type": "string",
+        "$value": "0 0.5rem 1rem rgba(0, 0, 0, 0.25)"
+      }
+    }
+  }
+}

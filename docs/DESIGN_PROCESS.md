@@ -73,6 +73,31 @@ utilities, with no `$border-width` variable tying them together (unlike `$border
 already matches `radius.md` by explicit reference) — introducing that variable, and pointing it and
 the utility scale at these tokens, is planned for when this repo and albertcss are synced.
 
+### Motion and elevation tokens (2026-09-05 audit, issue #9)
+
+Audited albertcss's SCSS for three categories `tokens/*.json` didn't cover yet:
+
+- **Motion** (`tokens/motion.json`) — every `transition:` in albertcss's components uses one of two
+  durations (150ms: buttons, tooltips, tabs; 200ms: dropdown, accordion) and almost always the
+  `ease` keyword timing function. Buttons alone use `ease-in-out` — read as drift in albertcss's own
+  source rather than an intentional second curve, so it isn't tokenized; `motion.easing.base` covers
+  the dominant pattern only.
+- **Elevation** (`tokens/elevation.json`) — two sub-scales:
+  - `zIndex.*` — albertcss's full 8-value `$z-index-*` scale (`_variables.scss`), not previously
+    ported at all despite being referenced by the original issue as if it already were.
+  - `shadow.*` — box-shadows form a rough two-tier scale: `0 0.5rem 1rem rgba(0,0,0,0.15)`
+    (dropdown, popover) and the same shape at `0.25` alpha (modal). Alerts' shadow
+    (`0 1px 3px $grey-600`) uses a completely different formula (solid color, not the rgba pattern)
+    and is treated as an outlier, not folded into the scale.
+- **Grid/layout** — confirmed albertcss has **no** grid or container system at all (no matching
+  files or classes); "essentially Bootstrap" apparently refers to component variety, not a layout
+  grid. Nothing to port, no token category needed.
+
+Values are kept as ready-to-use CSS strings (`$type: "string"` for the shadow/easing values,
+matching how `radius.circle`'s `50%` and `font.family.*` are already handled) rather than DTCG's
+stricter composite `shadow`/`cubicBezier` types — consistent with this repo's existing pragmatic
+convention, and there's no bezier curve in the source to represent anyway.
+
 ## Atomic Design mapping
 
 A shared vocabulary across Figma and code so "Button" and "primary" mean the same thing on both
