@@ -88,6 +88,24 @@ out to avoid (see "Origin and goal" above). No fork of `albertcss` either. Revis
 own pipeline is further proven out, as a deliberate, separate, later piece of work — add it as an issue
 if and when it's actually picked up.
 
+**Eventual end state (stated explicitly 2026-09-04, not yet scheduled or issued):** the split from
+`albertcss` is a working scaffold, not the permanent shape. At some point this repo and `albertcss`
+need to sync, merge, or otherwise combine so that Albert CSS itself ends up managed through this
+project's tooling (Figma + Storybook + token pipeline), rather than the two staying permanently
+parallel — i.e. this repo's outputs become _the_ way Albert CSS is authored and governed, not a
+side project describing it. No shape (merge direction, timeline, whether `albertcss` folds into this
+repo or vice versa) has been decided; don't assume one when doing forward-looking work. Revisit once
+this repo's own pipeline and component layer are further proven out, same as the SCSS-bridging item
+above — these are likely the same eventual piece of work, not two.
+
+Until then, treat **token/variable de-duplication as a standing principle for all work in this
+repo**, not just a one-off goal: whenever a value could reasonably be expressed as a design token
+(`tokens/*.json`) with SCSS variables and CSS custom properties all deriving from — or at least
+documented as equal to — that one source, prefer that over a fresh hardcoded literal, even for
+small or seemingly one-off values. See `docs/DESIGN_PROCESS.md` ("Derived values aren't tokens")
+for how to judge when something _shouldn't_ get its own token (e.g. a value that's provably derived
+from another one, like the button-group border-collapse offset) versus when it should.
+
 ## Key decisions
 
 - DTCG token format (`$type`/`$value`) chosen over a flatter custom JSON shape because it's what Style
