@@ -23,8 +23,10 @@ component) tokens — and must never leave a raw hex/px value unbound. This is t
 actually prevents magic numbers; it's enforced by what's available to bind to in Figma, not by
 review after the fact.
 
-The semantic tier does not exist yet in this repo — see CLAUDE.md "Not yet done." It should be
-built before the first real component, since the component contract below assumes it.
+The semantic tier is being built incrementally, scoped to what each component actually needs —
+not a full port of albertcss's entire `_root.scss` theme-token map up front. `color.semantic.button.*`
+(2026-09-04) is the first slice, built for the Button component contract. Extend it the same way for
+each new component rather than pre-building semantic tokens speculatively.
 
 ### Changing a token
 
