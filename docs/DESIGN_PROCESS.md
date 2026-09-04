@@ -100,6 +100,37 @@ dev builds 3." Cheap to write, and it's the artifact that actually de-risks the 
 - **Responsive behavior**: what changes across breakpoints, if anything
 - **Accessibility**: focus order, ARIA role, contrast requirements
 
+## Figma Dev Mode handoff
+
+Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic
+fixes below):
+
+- **Inspect panel**: selecting a bound fill/text/border color shows the actual Variable name (e.g.
+  `semantic/button/primary/border`), not just a hex swatch — this is what a developer should read
+  off to know which token a property is using. Not yet verified for numeric properties (corner
+  radius, spacing, font size); confirm before relying on it there.
+- **Code-snippet/CSS export is not reliable for this** — it emits literal computed values (hex/px),
+  not `var()` references, even for a property that's genuinely bound to a Variable. Don't copy-paste
+  Dev Mode's generated CSS expecting token references to come along with it.
+
+**The actual handoff workflow**, given that: read the bound Variable's name off the Inspect panel,
+then either (a) find the already-implemented binding in the component's own CSS in this repo (e.g.
+`src/components/Button.css` already encodes `semantic/button/primary/border` as
+`var(--color-semantic-button-primary-border)`) if the component exists in code, or (b) look up the
+matching `--custom-property` name directly in `dist/css/tokens.css` (Variable path `a/b/c` →
+custom property `--a-b-c`) if it doesn't yet.
+
+**Getting the binding itself right depends on the import pipeline, not just Dev Mode.** Two real bugs
+surfaced testing this (both fixed 2026-09-04, see `figma-plugin/code.js`'s `findColorVariable`):
+components imported via `scripts/extract-component.mjs` were binding to root primitives instead of
+semantic tokens when a semantic token's value happened to be a plain alias to a primitive (e.g.
+`semantic/button/primary/text` vs. `primary`, both `#005b99`), and separately, two semantic tokens on
+the same component that legitimately share a value (e.g. a variant's `text` and `border` are both
+the same color at rest) could bind to the wrong one of the two. Both are resolved by preferring the
+most specific match, and by matching against which CSS property is actually being bound rather than
+value alone — but it's worth re-checking Inspect after any future import, not just trusting it
+silently picked the intended token.
+
 ## Status taxonomy
 
 Tracked on this repo's GitHub Project board (see `active_projects.md` for the project link
@@ -118,20 +149,19 @@ and its Figma library entry has all values bound to Variables.
 | Question                                         | Answer lives in                         |
 | ------------------------------------------------ | --------------------------------------- |
 | What's the current value of a token?             | `tokens/*.json` / `dist/css/tokens.css` |
-| What does a component look like, in every state? | Storybook (once built)                  |
+| What does a component look like, in every state? | Storybook                               |
 | Is this component ready to use?                  | GitHub Project board status             |
 | How should I use this component?                 | Storybook doc page (component contract) |
 
 ## Open items
 
-This process assumes pieces that don't exist yet in this repo:
+All the pieces this process originally assumed didn't exist are done as of 2026-09-04: the semantic
+token tier (scoped per-component, not a full upfront port), Storybook, a component contract template
+(`docs/COMPONENT_CONTRACT_TEMPLATE.md`), and Figma components (imported via `scripts/extract-component.mjs`
 
-- Semantic token tier (see "Token tiers" above)
-- Storybook itself — no component layer yet (see CLAUDE.md "Not yet done")
-- A Figma library file with published components — a Figma file with Variables exists (see
-  `figma-plugin/`), but no components have been built/published in it yet
+- the plugin, bound to Variables) — all proven end-to-end on Button (issue #17, closed).
 
-Tracked as GitHub issues on the [project board](https://github.com/users/craigmcn/projects/19) as of
-2026-09-04 — see that board for current status rather than this list.
-
-The component contract template is done: `docs/COMPONENT_CONTRACT_TEMPLATE.md`.
+Remaining open questions (docs-site tool, governance model, token-gap audit, package structure,
+framework scope, visual-regression approach) are tracked as GitHub issues on the
+[project board](https://github.com/users/craigmcn/projects/19) — check that board for current status
+rather than this list.
