@@ -1,8 +1,12 @@
 # Albert CSS Token Sync (Figma plugin)
 
-A small local Figma plugin that reads this repo's `tokens/*.json` (DTCG format) and creates/updates
-Figma Variables from it. Built instead of Tokens Studio because Tokens Studio's GitHub/multi-file sync
-is a paid feature (~$250/yr) — not worth it for a personal project.
+A small local Figma plugin with two jobs:
+
+1. Reads this repo's `tokens/*.json` (DTCG format) and creates/updates Figma Variables from it. Built
+   instead of Tokens Studio because Tokens Studio's GitHub/multi-file sync is a paid feature
+   (~$250/yr) — not worth it for a personal project.
+2. Imports real HTML/CSS components (e.g. from `albertcss`'s style guide) as Auto Layout frames, bound
+   to the Variables from (1) wherever a computed value matches one — see "Importing components" below.
 
 ## What it creates
 
@@ -37,8 +41,45 @@ sync repeatedly as `tokens/*.json` changes.
    `radius.json`, `typography.json`, `breakpoint.json`) — multi-select in the file picker.
 4. Click **Sync to Figma Variables**.
 
+## Importing components
+
+Turns real, already-styled HTML into Figma frames instead of hand-drawing "pictures" of components —
+built because the design work this repo exists to fix started from designer-managed Figma files that
+had to be reverse-engineered back into CSS. Two steps, since the extractor needs a real browser
+(Playwright) and can't run inside Figma's plugin sandbox:
+
+1. **Extract.** From this repo's root:
+
+   ```
+   yarn extract-component --source /path/to/albertcss/dist/index.html \
+     --selector "#buttons p:has(> .button--link) > .button" --name button
+   ```
+
+   This renders the page in headless Chromium and walks the DOM under `--selector`, recording layout
+   (Auto Layout–relevant: flex direction/gap/alignment, padding, border-radius) and computed style
+   (fill, border, font) for each matched element and its children, into
+   `figma-import/<name>.json` (gitignored — regenerate from source rather than committing).
+
+   `--source` must point at a **built** page (e.g. `albertcss`'s `dist/`, not `src/`) since Albert CSS's
+   own SCSS isn't compiled there. A local static server is spun up automatically to serve it — plain
+   `file://` navigation breaks on albertcss's own trailing-slash redirect script.
+
+2. **Import.** In the plugin panel (**Plugins → Development → Albert CSS Token Sync**), scroll to
+   "Import component", pick the `figma-import/<name>.json` file, and click **Import component**. Each
+   matched element becomes a frame (or text node, for a plain leaf) with Auto Layout mirroring its
+   flexbox layout; any fill, border color, corner radius, padding, gap, or font size that matches an
+   already-synced Variable is bound to it rather than set as a flat literal — sync tokens first, or the
+   import falls back to literals for everything.
+
+**Known limitations:** flex layouts only (block/grid containers fall back to a vertical stack, no real
+grid support); pseudo-states (`:hover`, `:focus`, dark mode) aren't captured, only the element's resting
+computed style; system fonts (`system-ui` etc.) aren't installed in Figma so text always renders in
+Inter instead.
+
 ## Workflow
 
-This only pushes **code → Figma**, one direction. There's no automated Figma → GitHub push (that's the
-part Tokens Studio's paid tier would have handled). If a value gets explored in Figma first, port the
-change back into `tokens/*.json` by hand, then re-run the plugin so both stay in sync.
+Token sync only pushes **code → Figma**, one direction. There's no automated Figma → GitHub push
+(that's the part Tokens Studio's paid tier would have handled). If a value gets explored in Figma first,
+port the change back into `tokens/*.json` by hand, then re-run the plugin so both stay in sync.
+Component import is one-shot/one-directional too — re-running it creates new frames rather than
+updating previously imported ones.

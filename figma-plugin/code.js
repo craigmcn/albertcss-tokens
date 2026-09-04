@@ -11,7 +11,7 @@
 //                  breakpoint), stored as STRING (dimensions, to preserve
 //                  rem/px/% units) or FLOAT (plain numbers).
 
-figma.showUI(__html__, { width: 340, height: 320 });
+figma.showUI(__html__, { width: 340, height: 480 });
 
 // DTCG alias references (e.g. "{color.primary}") are resolved by Style
 // Dictionary at build time, but this plugin reads tokens/*.json directly —
@@ -227,19 +227,320 @@ async function syncPrimitives(tokens) {
   return syncCollection("Primitives", entries);
 }
 
-figma.ui.onmessage = async function (msg) {
-  if (msg.type !== "sync") return;
+// ---------------------------------------------------------------------------
+// Component import — turns the JSON produced by scripts/extract-component.mjs
+// (a walked DOM subtree of tag/style/children per node) into real Figma Auto
+// Layout frames, binding fills/corner-radius/padding/font-size to the token
+// Variables already synced above wherever a computed value matches one, so
+// imported components stay tied to the token pipeline instead of becoming
+// flat, disconnected shapes.
+
+function colorsClose(a, b, eps) {
+  var aAlpha = a.a === undefined ? 1 : a.a;
+  var bAlpha = b.a === undefined ? 1 : b.a;
+  return (
+    Math.abs(a.r - b.r) < eps &&
+    Math.abs(a.g - b.g) < eps &&
+    Math.abs(a.b - b.b) < eps &&
+    Math.abs(aAlpha - bAlpha) < eps
+  );
+}
+
+async function buildLookups() {
+  var colorCollection = await findCollection("Color");
+  var colorVars = colorCollection
+    ? await buildVariableMap(colorCollection)
+    : {};
+  var colorModeId = colorCollection ? colorCollection.modes[0].modeId : null;
+
+  var primitivesCollection = await findCollection("Primitives");
+  var primitiveVars = primitivesCollection
+    ? await buildVariableMap(primitivesCollection)
+    : {};
+  var primitivesModeId = primitivesCollection
+    ? primitivesCollection.modes[0].modeId
+    : null;
+
+  return {
+    colorVars: colorVars,
+    colorModeId: colorModeId,
+    primitiveVars: primitiveVars,
+    primitivesModeId: primitivesModeId,
+  };
+}
+
+function findColorVariable(rgba, lookups) {
+  if (!rgba || !lookups.colorModeId) return null;
+  for (var name in lookups.colorVars) {
+    if (!Object.prototype.hasOwnProperty.call(lookups.colorVars, name))
+      continue;
+    var variable = lookups.colorVars[name];
+    var value = variable.valuesByMode[lookups.colorModeId];
+    if (value && colorsClose(value, rgba, 0.015)) return variable;
+  }
+  return null;
+}
+
+// Nearest match within a namespace (e.g. "spacing", "radius") rather than an
+// exact one — extracted px values are computed-style roundtrips (rem -> px)
+// and can be off by sub-pixel float error from the token's own rem->px math.
+function findFloatVariable(value, prefix, lookups) {
+  if (value === null || value === undefined || !lookups.primitivesModeId) {
+    return null;
+  }
+  var best = null;
+  var bestDiff = 0.5;
+  for (var name in lookups.primitiveVars) {
+    if (!Object.prototype.hasOwnProperty.call(lookups.primitiveVars, name)) {
+      continue;
+    }
+    if (name.indexOf(prefix + "/") !== 0) continue;
+    var variable = lookups.primitiveVars[name];
+    if (variable.resolvedType !== "FLOAT") continue;
+    var candidate = variable.valuesByMode[lookups.primitivesModeId];
+    var diff = Math.abs(candidate - value);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = variable;
+    }
+  }
+  return best;
+}
+
+function solidPaint(rgba, boundVariable) {
+  var paint = {
+    type: "SOLID",
+    color: { r: rgba.r, g: rgba.g, b: rgba.b },
+    opacity: rgba.a === undefined ? 1 : rgba.a,
+  };
+  if (boundVariable) {
+    paint = figma.variables.setBoundVariableForPaint(
+      paint,
+      "color",
+      boundVariable,
+    );
+  }
+  return paint;
+}
+
+function setScalar(node, field, value, variable) {
+  node[field] = value;
+  if (variable) {
+    try {
+      node.setBoundVariable(field, variable);
+    } catch (err) {
+      // Some fields (e.g. cornerRadius on a node with per-corner radii) can
+      // reject binding even when the value matched — fall back to the literal.
+    }
+  }
+}
+
+var JUSTIFY_MAP = {
+  "flex-start": "MIN",
+  center: "CENTER",
+  "flex-end": "MAX",
+  "space-between": "SPACE_BETWEEN",
+};
+
+var ALIGN_MAP = {
+  "flex-start": "MIN",
+  center: "CENTER",
+  "flex-end": "MAX",
+  baseline: "BASELINE",
+};
+
+function fontStyleForWeight(weight) {
+  var w = parseInt(weight, 10) || 400;
+  if (w >= 700) return "Bold";
+  if (w >= 600) return "Semi Bold";
+  if (w >= 500) return "Medium";
+  return "Regular";
+}
+
+async function loadFont(weight) {
+  var style = fontStyleForWeight(weight);
+  var fontName = { family: "Inter", style: style };
   try {
-    var tokens = msg.tokens;
-    resolveTokens(tokens, tokens);
-    var colorCount = tokens.color ? await syncColors(tokens.color) : 0;
-    var primitiveCount = await syncPrimitives(tokens);
-    figma.ui.postMessage({
-      type: "sync-complete",
-      colorCount: colorCount,
-      primitiveCount: primitiveCount,
-    });
+    await figma.loadFontAsync(fontName);
   } catch (err) {
-    figma.ui.postMessage({ type: "sync-error", message: err.message });
+    fontName = { family: "Inter", style: "Regular" };
+    await figma.loadFontAsync(fontName);
+  }
+  return fontName;
+}
+
+async function buildTextNode(compNode, lookups) {
+  var fontName = await loadFont(compNode.style.fontWeight);
+  var text = figma.createText();
+  text.fontName = fontName;
+
+  var fontSizeVar = findFloatVariable(compNode.style.fontSize, "font", lookups);
+  setScalar(text, "fontSize", compNode.style.fontSize || 16, fontSizeVar);
+
+  text.characters = compNode.text || "";
+  if (compNode.style.color) {
+    var colorVar = findColorVariable(compNode.style.color, lookups);
+    text.fills = [solidPaint(compNode.style.color, colorVar)];
+  }
+  return text;
+}
+
+async function buildFrameNode(compNode, lookups) {
+  var frame = figma.createFrame();
+  frame.name = compNode.classes.join(" ") || compNode.tag;
+
+  var isFlex = compNode.style.display.indexOf("flex") !== -1;
+  frame.layoutMode = isFlex
+    ? compNode.style.flexDirection === "column"
+      ? "VERTICAL"
+      : "HORIZONTAL"
+    : "VERTICAL"; // best-effort fallback for block-level containers (no grid support)
+  frame.primaryAxisSizingMode = "AUTO";
+  frame.counterAxisSizingMode = "AUTO";
+  frame.primaryAxisAlignItems =
+    JUSTIFY_MAP[compNode.style.justifyContent] || "MIN";
+  frame.counterAxisAlignItems = ALIGN_MAP[compNode.style.alignItems] || "MIN";
+
+  var gapVar = findFloatVariable(compNode.style.gap, "spacing", lookups);
+  setScalar(frame, "itemSpacing", compNode.style.gap || 0, gapVar);
+
+  var padTopVar = findFloatVariable(
+    compNode.style.paddingTop,
+    "spacing",
+    lookups,
+  );
+  setScalar(frame, "paddingTop", compNode.style.paddingTop || 0, padTopVar);
+  var padRightVar = findFloatVariable(
+    compNode.style.paddingRight,
+    "spacing",
+    lookups,
+  );
+  setScalar(
+    frame,
+    "paddingRight",
+    compNode.style.paddingRight || 0,
+    padRightVar,
+  );
+  var padBottomVar = findFloatVariable(
+    compNode.style.paddingBottom,
+    "spacing",
+    lookups,
+  );
+  setScalar(
+    frame,
+    "paddingBottom",
+    compNode.style.paddingBottom || 0,
+    padBottomVar,
+  );
+  var padLeftVar = findFloatVariable(
+    compNode.style.paddingLeft,
+    "spacing",
+    lookups,
+  );
+  setScalar(frame, "paddingLeft", compNode.style.paddingLeft || 0, padLeftVar);
+
+  var radiusVar = findFloatVariable(
+    compNode.style.borderRadius,
+    "radius",
+    lookups,
+  );
+  setScalar(frame, "cornerRadius", compNode.style.borderRadius || 0, radiusVar);
+
+  if (compNode.style.backgroundColor) {
+    var bgVar = findColorVariable(compNode.style.backgroundColor, lookups);
+    frame.fills = [solidPaint(compNode.style.backgroundColor, bgVar)];
+  } else {
+    frame.fills = [];
+  }
+
+  if (compNode.style.border) {
+    var strokeVar = findColorVariable(compNode.style.border.color, lookups);
+    frame.strokes = [solidPaint(compNode.style.border.color, strokeVar)];
+    frame.strokeWeight = compNode.style.border.width;
+    frame.strokeAlign = "INSIDE";
+  }
+
+  if (compNode.children.length === 0 && compNode.text) {
+    var textNode = await buildTextNode(compNode, lookups);
+    frame.appendChild(textNode);
+  } else {
+    for (var i = 0; i < compNode.children.length; i++) {
+      var child = await buildNode(compNode.children[i], lookups);
+      frame.appendChild(child);
+    }
+  }
+
+  return frame;
+}
+
+async function buildNode(compNode, lookups) {
+  if (
+    compNode.children.length === 0 &&
+    compNode.text &&
+    !compNode.style.backgroundColor &&
+    !compNode.style.border
+  ) {
+    return buildTextNode(compNode, lookups);
+  }
+  return buildFrameNode(compNode, lookups);
+}
+
+async function importComponents(data) {
+  var lookups = await buildLookups();
+
+  var root = figma.createFrame();
+  root.name = "Import: " + (data.selector || "components");
+  root.layoutMode = "HORIZONTAL";
+  root.layoutWrap = "WRAP";
+  root.itemSpacing = 24;
+  root.counterAxisSpacing = 24;
+  root.primaryAxisSizingMode = "AUTO";
+  root.counterAxisSizingMode = "AUTO";
+  root.paddingTop =
+    root.paddingRight =
+    root.paddingBottom =
+    root.paddingLeft =
+      24;
+  root.fills = [];
+
+  for (var i = 0; i < data.components.length; i++) {
+    var entry = data.components[i];
+    var node = await buildFrameNode(entry.node, lookups);
+    node.name = entry.name;
+    root.appendChild(node);
+  }
+
+  figma.currentPage.appendChild(root);
+  figma.viewport.scrollAndZoomIntoView([root]);
+
+  return data.components.length;
+}
+
+figma.ui.onmessage = async function (msg) {
+  if (msg.type === "sync") {
+    try {
+      var tokens = msg.tokens;
+      resolveTokens(tokens, tokens);
+      var colorCount = tokens.color ? await syncColors(tokens.color) : 0;
+      var primitiveCount = await syncPrimitives(tokens);
+      figma.ui.postMessage({
+        type: "sync-complete",
+        colorCount: colorCount,
+        primitiveCount: primitiveCount,
+      });
+    } catch (err) {
+      figma.ui.postMessage({ type: "sync-error", message: err.message });
+    }
+    return;
+  }
+
+  if (msg.type === "import-component") {
+    try {
+      var count = await importComponents(msg.data);
+      figma.ui.postMessage({ type: "import-complete", count: count });
+    } catch (err) {
+      figma.ui.postMessage({ type: "import-error", message: err.message });
+    }
+    return;
   }
 };
