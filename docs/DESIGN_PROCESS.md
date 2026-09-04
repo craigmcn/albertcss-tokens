@@ -73,30 +73,63 @@ utilities, with no `$border-width` variable tying them together (unlike `$border
 already matches `radius.md` by explicit reference) — introducing that variable, and pointing it and
 the utility scale at these tokens, is planned for when this repo and albertcss are synced.
 
-### Motion and elevation tokens (2026-09-05 audit, issue #9)
+### Motion, elevation, spacing, and layout tokens (2026-09-05 audit, issue #9)
 
-Audited albertcss's SCSS for three categories `tokens/*.json` didn't cover yet:
+**The first pass at this audit was wrong about grid/layout, and incomplete on elevation.** It only
+searched `src/css/scss/*.scss` — albertcss actually keeps most of its utility and layout CSS in two
+subdirectories that grep didn't reach, `src/css/scss/utilities/` (12 files, including `_grid.scss`,
+`_spacing.scss`, `_shadows.scss`) and `src/css/scss/layouts/` (6 files, including `_container.scss`).
+Corrected after Craig caught the false "no grid system" claim by pointing at
+[albertcss.craigmcn.com/#grid](https://albertcss.craigmcn.com/#grid). Re-audited against the full
+file set below; still not fully audited (see "Still not audited" at the end).
 
-- **Motion** (`tokens/motion.json`) — every `transition:` in albertcss's components uses one of two
-  durations (150ms: buttons, tooltips, tabs; 200ms: dropdown, accordion) and almost always the
-  `ease` keyword timing function. Buttons alone use `ease-in-out` — read as drift in albertcss's own
-  source rather than an intentional second curve, so it isn't tokenized; `motion.easing.base` covers
-  the dominant pattern only.
+- **Motion** (`tokens/motion.json`) — two durations in use (150ms: buttons, tooltips, tabs; 200ms:
+  dropdown, accordion). Two easing keywords too: `ease` (most transitions) and `ease-in-out`
+  (buttons only) — initially guessed to be drift, but there's no actual evidence either way, so
+  **both are tokenized as primitives named after their value** (`motion.easing.ease`,
+  `motion.easing.easeInOut`), not by an assumed role — consistent with how color primitives are
+  named by identity, not intended use. A semantic layer can name _why_ each is used later, same as
+  colors did.
 - **Elevation** (`tokens/elevation.json`) — two sub-scales:
-  - `zIndex.*` — albertcss's full 8-value `$z-index-*` scale (`_variables.scss`), not previously
-    ported at all despite being referenced by the original issue as if it already were.
-  - `shadow.*` — box-shadows form a rough two-tier scale: `0 0.5rem 1rem rgba(0,0,0,0.15)`
-    (dropdown, popover) and the same shape at `0.25` alpha (modal). Alerts' shadow
-    (`0 1px 3px $grey-600`) uses a completely different formula (solid color, not the rgba pattern)
-    and is treated as an outlier, not folded into the scale.
-- **Grid/layout** — confirmed albertcss has **no** grid or container system at all (no matching
-  files or classes); "essentially Bootstrap" apparently refers to component variety, not a layout
-  grid. Nothing to port, no token category needed.
+  - `zIndex.*` — albertcss's 8-value named `$z-index-*` scale from `_variables.scss` (unchanged
+    from the first pass). `utilities/_zindex.scss` also has a separate raw numeric scale
+    (`.z-0`/`.z-10`/`.z-20`.../`.z-50`) — not tokenized, since the utility class name already _is_
+    the value (`z-10` → `z-index: 10`), nothing to name.
+  - `shadow.*` — the first pass tokenized two one-off values pulled from component usage
+    (dropdown/popover/modal). That was the wrong source: `utilities/_shadows.scss` has the actual
+    canonical scale (`none`/`sm`/`base`/`md`/`lg`/`xl`/`inner`, Tailwind-shaped), which is now what's
+    tokenized instead. Component shadows (dropdown, popover, modal, alerts) don't match any step of
+    this scale exactly — an inconsistency in albertcss itself between its utility scale and its
+    component usage, out of scope to fix there, but worth knowing before assuming a component's
+    shadow traces back to a token.
+- **Spacing** (`tokens/spacing.json`) — was previously just a single `base: 1rem` value. The real
+  scale (`utilities/_spacing.scss`, the current "Bootstrap-compatible" system — a separate
+  `@deprecated` xs/sm/md/lg/xl scale also exists but isn't ported, since it's marked legacy in the
+  source itself) is `spacing.{0-8}`, each step `n × 0.25rem`. `spacing.base` is kept as a literal
+  1rem entry alongside `spacing.4` (same value), matching the existing `radius.md`/`border.width.base`
+  precedent — a named "the foundational unit" entry distinct from its position in the numeric scale.
+- **Grid** (`tokens/grid.json`) — real system, `utilities/_grid.scss`: CSS Grid, 12-column template,
+  generated `.col-{1-12}`/`.grid-cols-{1-12}`/`.row-span-{1-6}` utility classes. Only `grid.columns`
+  (12) is tokenized — the generated utility classes are CSS mechanism, not a value scale, same
+  reasoning as the raw z-index utilities.
+- **Container** (`tokens/container.json`) — `layouts/_container.scss`'s Bootstrap-5-compatible
+  responsive container max-widths (540px/720px/960px/1140px at sm/md/lg/xl). Conceptually paired
+  with `breakpoint.*` but not equal to it (Bootstrap's containers are narrower than their matching
+  breakpoint by design) — kept as its own token set rather than folded into `breakpoint.json`.
 
-Values are kept as ready-to-use CSS strings (`$type: "string"` for the shadow/easing values,
-matching how `radius.circle`'s `50%` and `font.family.*` are already handled) rather than DTCG's
+Values are kept as ready-to-use CSS strings (`$type: "string"` for shadow/easing) rather than DTCG's
 stricter composite `shadow`/`cubicBezier` types — consistent with this repo's existing pragmatic
-convention, and there's no bezier curve in the source to represent anyway.
+convention (`radius.circle`, `font.family.*`).
+
+**Still not audited**: the remaining utility files (`_display`, `_flex`, `_position`, `_overflow`,
+`_aspect-ratio`) were spot-checked and appear to be CSS mechanism only, no new values — but not
+verified as thoroughly as the ones above. `_text.scss`/`_background.scss` were checked and only
+reuse existing color primitives. The `layouts/` files beyond `_container.scss`
+(`_header`/`_main`/`_sections`/`_sidebar-layout`/`_toolbar`), and every component file beyond
+buttons (accordion, alerts, badges, cards, dropdown, forms, modal, navigation, popovers, tables,
+tabs, tooltips) haven't been audited for token needs at all. Treat as real remaining scope, not
+"done" — open a new issue per component/category as it's actually tackled, rather than assuming
+this pass covered everything.
 
 ## Atomic Design mapping
 

@@ -5,7 +5,8 @@
       "base": { "$type": "duration", "$value": "200ms" }
     },
     "easing": {
-      "base": { "$type": "string", "$value": "ease" }
+      "ease": { "$type": "string", "$value": "ease" },
+      "easeInOut": { "$type": "string", "$value": "ease-in-out" }
     }
   }
 }
