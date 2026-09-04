@@ -295,14 +295,28 @@ async function buildLookups() {
 function findColorVariable(rgba, lookups, theme) {
   var colorLookup = lookups[theme] || lookups.light;
   if (!rgba || !colorLookup.colorModeId) return null;
+
+  // Multiple variables can resolve to the identical color (e.g. a semantic
+  // token that's a plain alias to a primitive, like semantic/button/primary
+  // -> primary) — DESIGN_PROCESS.md requires components bind to the
+  // semantic/component tier, never a primitive directly, so on a value tie
+  // prefer the most specific (deepest-path) match rather than whichever
+  // variable happens to have been synced first.
+  var best = null;
+  var bestDepth = -1;
   for (var name in colorLookup.colorVars) {
     if (!Object.prototype.hasOwnProperty.call(colorLookup.colorVars, name))
       continue;
     var variable = colorLookup.colorVars[name];
     var value = variable.valuesByMode[colorLookup.colorModeId];
-    if (value && colorsClose(value, rgba, 0.015)) return variable;
+    if (!value || !colorsClose(value, rgba, 0.015)) continue;
+    var depth = name.split("/").length;
+    if (depth > bestDepth) {
+      best = variable;
+      bestDepth = depth;
+    }
   }
-  return null;
+  return best;
 }
 
 // Nearest match within a namespace (e.g. "spacing", "radius") rather than an
