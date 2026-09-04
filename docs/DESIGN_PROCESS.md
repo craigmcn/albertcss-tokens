@@ -3,20 +3,20 @@
 How tokens, Figma, and Storybook fit together, and who's responsible for what at each
 handoff point. This exists to fix a specific recurring problem from past projects: designers
 producing fully-designed Figma files with magic numbers, colours, and detached rectangles that
-developers then had to reverse-engineer by hand. The fix is enforcing token usage *in Figma*,
+developers then had to reverse-engineer by hand. The fix is enforcing token usage _in Figma_,
 not cleaning it up after the fact in code.
 
 ## Token tiers
 
 Three layers, each with a single owner and a clear direction of change:
 
-| Tier | Example | Owner | Lives in |
-|---|---|---|---|
-| **Primitive** | `color.blue.500`, `spacing.4` | This repo (code) | `tokens/*.json` |
-| **Semantic** | `color.bg.surface`, `color.text.error` | This repo (code) | `tokens/*.json` (aliases onto primitives) |
-| **Component** | `button.primary.bg` | This repo (code), added only when a component's needs diverge from semantic tokens | `tokens/*.json` |
+| Tier          | Example                                | Owner                                                                              | Lives in                                  |
+| ------------- | -------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------- |
+| **Primitive** | `color.blue.500`, `spacing.4`          | This repo (code)                                                                   | `tokens/*.json`                           |
+| **Semantic**  | `color.bg.surface`, `color.text.error` | This repo (code)                                                                   | `tokens/*.json` (aliases onto primitives) |
+| **Component** | `button.primary.bg`                    | This repo (code), added only when a component's needs diverge from semantic tokens | `tokens/*.json`                           |
 
-Primitives are raw values ported from albertcss. Semantic tokens name a *role*, not a value, and
+Primitives are raw values ported from albertcss. Semantic tokens name a _role_, not a value, and
 are what makes re-theming (e.g. dark mode) possible without touching components. **Figma
 components and screens must never bind directly to a primitive** — always semantic (or
 component) tokens — and must never leave a raw hex/px value unbound. This is the rule that
@@ -43,13 +43,13 @@ hand and the plugin re-run.
 A shared vocabulary across Figma and code so "Button" and "primary" mean the same thing on both
 sides. Templates and pages are Figma-only compositions — not componentized in code.
 
-| Layer | Figma | Code / Storybook |
-|---|---|---|
-| Tokens | Variables (Color / Color Dark / Primitives collections) | `tokens/*.json` → `dist/css/tokens.css` |
-| Atoms | Base components (Button, Input, Badge) | Leaf components |
-| Molecules | Composed components (Form Field, Card header) | Composed components |
-| Organisms | Sections (Nav, Data table) | Composed components |
-| Templates / Pages | Figma pages | — (app-level, not built here) |
+| Layer             | Figma                                                   | Code / Storybook                        |
+| ----------------- | ------------------------------------------------------- | --------------------------------------- |
+| Tokens            | Variables (Color / Color Dark / Primitives collections) | `tokens/*.json` → `dist/css/tokens.css` |
+| Atoms             | Base components (Button, Input, Badge)                  | Leaf components                         |
+| Molecules         | Composed components (Form Field, Card header)           | Composed components                     |
+| Organisms         | Sections (Nav, Data table)                              | Composed components                     |
+| Templates / Pages | Figma pages                                             | — (app-level, not built here)           |
 
 Component and variant/prop names must match exactly between the Figma library and Storybook
 (e.g. "Button / variant=primary / state=disabled" in both places).
@@ -80,12 +80,12 @@ and its Figma library entry has all values bound to Variables.
 
 ## Source of truth by question
 
-| Question | Answer lives in |
-|---|---|
-| What's the current value of a token? | `tokens/*.json` / `dist/css/tokens.css` |
-| What does a component look like, in every state? | Storybook (once built) |
-| Is this component ready to use? | GitHub Project board status |
-| How should I use this component? | Storybook doc page (component contract) |
+| Question                                         | Answer lives in                         |
+| ------------------------------------------------ | --------------------------------------- |
+| What's the current value of a token?             | `tokens/*.json` / `dist/css/tokens.css` |
+| What does a component look like, in every state? | Storybook (once built)                  |
+| Is this component ready to use?                  | GitHub Project board status             |
+| How should I use this component?                 | Storybook doc page (component contract) |
 
 ## Open items
 

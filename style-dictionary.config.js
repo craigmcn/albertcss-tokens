@@ -1,14 +1,14 @@
 export default {
-  source: ['tokens/**/*.json'],
+  source: ["tokens/**/*.json"],
   platforms: {
     css: {
-      transformGroup: 'css',
-      buildPath: 'dist/css/',
+      transformGroup: "css",
+      buildPath: "dist/css/",
       files: [
         {
-          destination: 'tokens.css',
-          format: 'css/variables',
-          options: { selector: ':root' },
+          destination: "tokens.css",
+          format: "css/variables",
+          options: { selector: ":root" },
         },
       ],
     },

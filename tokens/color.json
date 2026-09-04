@@ -79,13 +79,22 @@
           },
           "primary": {
             "text": { "$type": "color", "$value": "{color.dark-mode.primary}" },
-            "border": { "$type": "color", "$value": "{color.dark-mode.primary}" },
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.primary}"
+            },
             "hoverBorder": { "$type": "color", "$value": "#0686da" },
             "focusRing": { "$type": "color", "$value": "#4cb5fa80" }
           },
           "secondary": {
-            "text": { "$type": "color", "$value": "{color.dark-mode.secondary}" },
-            "border": { "$type": "color", "$value": "{color.dark-mode.secondary}" },
+            "text": {
+              "$type": "color",
+              "$value": "{color.dark-mode.secondary}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.secondary}"
+            },
             "hoverBorder": { "$type": "color", "$value": "#da5b06" },
             "focusRing": { "$type": "color", "$value": "#f97a2480" }
           },

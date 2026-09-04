@@ -13,6 +13,50 @@
 
 figma.showUI(__html__, { width: 340, height: 320 });
 
+// DTCG alias references (e.g. "{color.primary}") are resolved by Style
+// Dictionary at build time, but this plugin reads tokens/*.json directly —
+// so references need resolving here too, against the full token tree
+// (dot-path lookup, e.g. "color.dark-mode.primary"), before any $value is
+// treated as a literal.
+function resolveRefPath(refPath, root) {
+  var parts = refPath.split(".");
+  var node = root;
+  for (var i = 0; i < parts.length; i++) {
+    if (!node) return undefined;
+    node = node[parts[i]];
+  }
+  return node;
+}
+
+function resolveValue(value, root, seen) {
+  if (typeof value !== "string") return value;
+  var match = /^\{([^}]+)\}$/.exec(value);
+  if (!match) return value;
+  var refPath = match[1];
+  if (seen.indexOf(refPath) !== -1) {
+    throw new Error("Circular token reference: {" + refPath + "}");
+  }
+  var target = resolveRefPath(refPath, root);
+  if (!target || typeof target !== "object" || !("$value" in target)) {
+    throw new Error("Unresolved token reference: {" + refPath + "}");
+  }
+  return resolveValue(target.$value, root, seen.concat([refPath]));
+}
+
+function resolveTokens(node, root) {
+  if (node && typeof node === "object" && "$value" in node) {
+    node.$value = resolveValue(node.$value, root, []);
+    return;
+  }
+  if (node && typeof node === "object") {
+    for (var key in node) {
+      if (Object.prototype.hasOwnProperty.call(node, key)) {
+        resolveTokens(node[key], root);
+      }
+    }
+  }
+}
+
 function collectLeaves(node, path, out) {
   if (node && typeof node === "object" && "$value" in node) {
     out.push({ path: path, type: node.$type, value: node.$value });
@@ -72,7 +116,7 @@ async function buildVariableMap(collection) {
   var variables = await Promise.all(
     collection.variableIds.map(function (id) {
       return figma.variables.getVariableByIdAsync(id);
-    })
+    }),
   );
   var map = {};
   variables.forEach(function (v) {
@@ -100,7 +144,11 @@ async function syncCollection(name, entries) {
       variable = null;
     }
     if (!variable) {
-      variable = figma.variables.createVariable(entry.name, collection, entry.resolvedType);
+      variable = figma.variables.createVariable(
+        entry.name,
+        collection,
+        entry.resolvedType,
+      );
       existing[entry.name] = variable;
     }
     variable.setValueForMode(modeId, entry.value);
@@ -125,11 +173,19 @@ async function syncColors(colorTokens) {
   var leaves = collectLeaves(lightSource, [], []);
 
   var lightEntries = leaves.map(function (leaf) {
-    return { name: leaf.path.join("/"), resolvedType: "COLOR", value: hexToRgba(leaf.value) };
+    return {
+      name: leaf.path.join("/"),
+      resolvedType: "COLOR",
+      value: hexToRgba(leaf.value),
+    };
   });
   var darkEntries = leaves.map(function (leaf) {
     var name = leaf.path.join("/");
-    return { name: name, resolvedType: "COLOR", value: hexToRgba(darkOverrides[name] || leaf.value) };
+    return {
+      name: name,
+      resolvedType: "COLOR",
+      value: hexToRgba(darkOverrides[name] || leaf.value),
+    };
   });
 
   await syncCollection("Color", lightEntries);
@@ -160,7 +216,11 @@ async function syncPrimitives(tokens) {
           value = String(leaf.value);
         }
       }
-      entries.push({ name: [topKey].concat(leaf.path).join("/"), resolvedType: resolvedType, value: value });
+      entries.push({
+        name: [topKey].concat(leaf.path).join("/"),
+        resolvedType: resolvedType,
+        value: value,
+      });
     });
   });
 
@@ -171,6 +231,7 @@ figma.ui.onmessage = async function (msg) {
   if (msg.type !== "sync") return;
   try {
     var tokens = msg.tokens;
+    resolveTokens(tokens, tokens);
     var colorCount = tokens.color ? await syncColors(tokens.color) : 0;
     var primitiveCount = await syncPrimitives(tokens);
     figma.ui.postMessage({
