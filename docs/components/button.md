@@ -4,6 +4,14 @@ First component built end-to-end through the process in `docs/DESIGN_PROCESS.md`
 milestone (GitHub issue #17). Ported from albertcss's `_buttons.scss`, scoped down (see "Out of scope"
 below).
 
+This is the pre-build planning artifact — kept for the record. The published reference is
+`src/components/Button.mdx` (rendered in Storybook), which also links to the Figma frame below; treat
+that page as canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
+
+## Figma
+
+https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?node-id=48-1527
+
 ## Variants
 
 | Variant     | Figma variable(s)                                                                                     |

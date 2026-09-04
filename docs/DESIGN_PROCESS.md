@@ -100,6 +100,29 @@ dev builds 3." Cheap to write, and it's the artifact that actually de-risks the 
 - **Responsive behavior**: what changes across breakpoints, if anything
 - **Accessibility**: focus order, ARIA role, contrast requirements
 
+## Documentation site: MDX in Storybook, not a separate tool
+
+Decided 2026-09-04 (issue #7): published component documentation lives as MDX pages inside
+Storybook (`@storybook/addon-docs`), not a separate tool like Zeroheight. Zeroheight bridges
+Figma + code + voice/content guidelines in one place a designer, writer, and developer would all
+look — genuinely useful for a real multi-discipline team — but there's no separate UX writer or
+designer on this project yet to serve, so its main advantage sits unused. Storybook's MDX pages
+already cover "how does this component behave" and "when to use X vs Y" well enough at this scale,
+with zero new tooling. Revisit if this ever grows to actual multi-person, multi-discipline usage —
+same call already made on Tokens Studio (see CLAUDE.md).
+
+**The one gap this leaves**: no Figma-side presence — a designer browsing Figma doesn't see
+Storybook docs unless they leave Figma. Closed by a hard rule instead of a bridging tool: **every
+component's MDX doc page must link to its Figma frame/component**, so there's one canonical page —
+reachable from either side — that a designer, writer, or developer can be pointed to. Add the
+Figma link (right-click the frame in Figma → Copy link) to both the component contract
+(`docs/COMPONENT_CONTRACT_TEMPLATE.md`) when it's written, and the MDX page itself once built —
+see `src/components/Button.mdx` for the pattern.
+
+The pre-build **contract** (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) stays a lightweight markdown
+file — it's a planning artifact agreed _before_ a component exists, not the published reference.
+The MDX page is what's actually published and linked to once the component is built.
+
 ## Figma Dev Mode handoff
 
 Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic
