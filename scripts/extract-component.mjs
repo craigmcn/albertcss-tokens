@@ -123,6 +123,20 @@ function extractTree(rootSelector) {
     return false;
   }
 
+  // Actual rendered gap between the first two visible children, not the CSS
+  // `gap` property — button-group buttons use `margin-inline-start: -1px` to
+  // collapse shared borders instead of `gap` (_button-group.scss), so trusting
+  // column-gap/row-gap alone would report 0 and lose the overlap, doubling the
+  // border in Figma. Geometry catches this and any similar technique
+  // elsewhere without needing to special-case margin as its own concept.
+  function measuredGap(visibleChildren, isColumn) {
+    if (visibleChildren.length < 2) return 0;
+    const a = visibleChildren[0].getBoundingClientRect();
+    const b = visibleChildren[1].getBoundingClientRect();
+    const value = isColumn ? b.top - a.bottom : b.left - a.right;
+    return Math.round(value * 100) / 100;
+  }
+
   function walk(el) {
     const cs = getComputedStyle(el);
     const rect = el.getBoundingClientRect();
@@ -132,9 +146,15 @@ function extractTree(rootSelector) {
     const borderColor = normalizeColor(cs.borderTopColor);
     const hasBorder = px(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none";
 
-    const children = Array.from(el.children)
-      .filter((child) => !isVisuallyHidden(child))
-      .map(walk);
+    const visibleChildren = Array.from(el.children).filter(
+      (child) => !isVisuallyHidden(child),
+    );
+    const isFlex = cs.display.indexOf("flex") !== -1;
+    const isColumn = cs.flexDirection === "column";
+    const gap = isFlex
+      ? measuredGap(visibleChildren, isColumn)
+      : px(cs.columnGap);
+    const children = visibleChildren.map(walk);
 
     return {
       tag: el.tagName.toLowerCase(),
@@ -147,7 +167,7 @@ function extractTree(rootSelector) {
         flexDirection: cs.flexDirection,
         justifyContent: cs.justifyContent,
         alignItems: cs.alignItems,
-        gap: px(cs.columnGap),
+        gap: gap,
         paddingTop: px(cs.paddingTop),
         paddingRight: px(cs.paddingRight),
         paddingBottom: px(cs.paddingBottom),
