@@ -4,9 +4,16 @@ Fill this in and agree it — with whoever's wearing the design hat, even if tha
 Craig — before building the component. This is the artifact that stops "designer ships 6 button
 states, dev builds 3." See `docs/DESIGN_PROCESS.md` for how this fits into the wider process.
 
-Copy this file to `docs/components/[name].md` (or a Storybook doc page, once Storybook exists)
-and fill in every section — an empty section means it hasn't been decided yet, not that it doesn't
-apply.
+Copy this file to `docs/components/[name].md` and fill in every section — an empty section means it
+hasn't been decided yet, not that it doesn't apply. This contract is the pre-build planning
+artifact; the published reference is an MDX page in Storybook once the component is built (see
+`docs/DESIGN_PROCESS.md` — "Documentation site").
+
+## Figma
+
+Link to the component's Figma frame (right-click it in Figma → Copy link) once one exists — this
+is what the published MDX page links back to, so leave a placeholder here if the Figma component
+isn't built yet rather than skipping this section.
 
 ## Variants
 

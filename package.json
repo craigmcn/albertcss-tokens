@@ -31,6 +31,7 @@
     "eslint-plugin-storybook": "^10.6.0",
     "playwright": "^1.62.1",
     "prettier": "^3.9.6",
+    "remark-gfm": "^4.0.1",
     "storybook": "^10.6.0",
     "style-dictionary": "^4.4.0",
     "typescript": "~6.0.2",
