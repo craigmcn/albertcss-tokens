@@ -1,0 +1,31 @@
+{
+  "name": "buttons",
+  "source": "/Users/craigmcnaughton/Web/albertcss/dist/index.html",
+  "out": "figma-import",
+  "targets": [
+    {
+      "name": "outlined",
+      "selector": "#buttons p:has(> .button--link) > .button"
+    },
+    {
+      "name": "dark",
+      "selector": "#buttons p:has(> .button--dark) > .button"
+    },
+    {
+      "name": "sizes",
+      "selector": "#buttons p:has(> .button--lg) > .button, #buttons p:has(> .button--lg) + p > .button, #buttons p:has(> .button--lg) + p + p > .button"
+    },
+    {
+      "name": "group-plain",
+      "selector": "#buttons .button-group[aria-label='Text formatting'], #buttons .button-group[aria-label='Primary actions'], #buttons .button-group[aria-label='Mixed']"
+    },
+    {
+      "name": "group-radio",
+      "selector": "#buttons .button-group[aria-label='Text alignment']"
+    },
+    {
+      "name": "group-checkbox",
+      "selector": "#buttons .button-group[aria-label='Text style']"
+    }
+  ]
+}

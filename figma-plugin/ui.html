@@ -40,17 +40,34 @@
       .success {
         color: #0f9d58;
       }
+      hr {
+        border: none;
+        border-top: 1px solid #e5e5e5;
+        margin: 20px 0;
+      }
     </style>
   </head>
   <body>
     <p>
       Select all of the JSON files from <code>tokens/</code> in the
-      albertcss-tokens repo (color, spacing, radius, typography, breakpoint),
-      then sync.
+      albertcss-tokens repo (color, spacing, radius, typography, breakpoint,
+      border), then sync.
     </p>
     <input type="file" id="fileInput" accept=".json" multiple />
     <button id="syncButton" disabled>Sync to Figma Variables</button>
     <div id="status"></div>
+
+    <hr />
+
+    <p>
+      Select a component JSON file produced by
+      <code>scripts/extract-component.mjs</code> (in
+      <code>figma-import/</code>), then import it as Auto Layout frames bound to
+      your synced Variables — one row per light/dark theme, per component group.
+    </p>
+    <input type="file" id="componentInput" accept=".json" />
+    <button id="importButton" disabled>Import component</button>
+    <div id="importStatus"></div>
 
     <script>
       var fileInput = document.getElementById("fileInput");
@@ -100,6 +117,54 @@
         );
       });
 
+      var componentInput = document.getElementById("componentInput");
+      var importButton = document.getElementById("importButton");
+      var importStatusEl = document.getElementById("importStatus");
+      var componentData = null;
+
+      componentInput.addEventListener("change", function () {
+        var file = componentInput.files[0];
+        if (!file) {
+          importButton.disabled = true;
+          return;
+        }
+        file
+          .text()
+          .then(function (text) {
+            componentData = JSON.parse(text);
+            var componentCount = 0;
+            componentData.groups.forEach(function (group) {
+              Object.keys(group.themes).forEach(function (theme) {
+                componentCount += group.themes[theme].length;
+              });
+            });
+            importStatusEl.textContent =
+              "Loaded " +
+              componentData.groups.length +
+              " group(s), " +
+              componentCount +
+              " component(s). Ready to import.";
+            importStatusEl.className = "";
+            importButton.disabled = false;
+          })
+          .catch(function (err) {
+            importStatusEl.textContent = "Failed to parse JSON: " + err.message;
+            importStatusEl.className = "error";
+            importButton.disabled = true;
+          });
+      });
+
+      importButton.addEventListener("click", function () {
+        if (!componentData) return;
+        importButton.disabled = true;
+        importStatusEl.textContent = "Importing...";
+        importStatusEl.className = "";
+        parent.postMessage(
+          { pluginMessage: { type: "import-component", data: componentData } },
+          "*",
+        );
+      });
+
       onmessage = function (event) {
         var msg = event.data.pluginMessage;
         if (!msg) return;
@@ -116,6 +181,15 @@
           statusEl.textContent = "Error: " + msg.message;
           statusEl.className = "error";
           syncButton.disabled = false;
+        } else if (msg.type === "import-complete") {
+          importStatusEl.textContent =
+            "Done. Imported " + msg.count + " component(s).";
+          importStatusEl.className = "success";
+          importButton.disabled = false;
+        } else if (msg.type === "import-error") {
+          importStatusEl.textContent = "Error: " + msg.message;
+          importStatusEl.className = "error";
+          importButton.disabled = false;
         }
       };
     </script>

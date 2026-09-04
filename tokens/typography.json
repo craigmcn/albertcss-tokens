@@ -1,5 +1,19 @@
 {
   "font": {
+    "family": {
+      "body": { "$type": "fontFamily", "$value": ["system-ui", "sans-serif"] },
+      "heading": {
+        "$type": "fontFamily",
+        "$value": [
+          "Outfit",
+          "Futura",
+          "Avenir",
+          "Century Gothic",
+          "Candara",
+          "sans-serif"
+        ]
+      }
+    },
     "size": {
       "base": { "$type": "dimension", "$value": "1rem" },
       "lg": { "$type": "dimension", "$value": "1.25rem" },
