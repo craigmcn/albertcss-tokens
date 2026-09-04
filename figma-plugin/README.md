@@ -48,17 +48,40 @@ built because the design work this repo exists to fix started from designer-mana
 had to be reverse-engineered back into CSS. Two steps, since the extractor needs a real browser
 (Playwright) and can't run inside Figma's plugin sandbox:
 
-1. **Extract.** From this repo's root:
+1. **Extract.** Two CLI modes, from this repo's root:
 
-   ```
-   yarn extract-component --source /path/to/albertcss/dist/index.html \
-     --selector "#buttons p:has(> .button--link) > .button" --name button
-   ```
+   - **Single selector**, for a one-off:
+     ```
+     yarn extract-component --source /path/to/albertcss/dist/index.html \
+       --selector "#buttons p:has(> .button--link) > .button" --name button
+     ```
+   - **Batch**, for a whole section's worth of variants/groups in one page load — see
+     `component-configs/buttons.json` for a worked example (outlined/dark/sizes/plain groups/radio
+     group/checkbox group):
+     ```
+     yarn extract-component --config component-configs/buttons.json
+     ```
+     A config is `{ "name", "source", "out", "targets": [{ "name", "selector" }, ...] }`; each target
+     becomes one named group in the output. `--source` on the CLI overrides the config's `source`.
 
-   This renders the page in headless Chromium and walks the DOM under `--selector`, recording layout
-   (Auto Layout–relevant: flex direction/gap/alignment, padding, border-radius) and computed style
-   (fill, border, font) for each matched element and its children, into
-   `figma-import/<name>.json` (gitignored — regenerate from source rather than committing).
+   Either mode renders the page in headless Chromium and walks the DOM under each selector, recording
+   layout (Auto Layout–relevant: flex direction/gap/alignment, padding, border-radius) and computed
+   style (fill, border, font) for every matched element and its children — **once per theme**
+   (`--themes light,dark` by default) — into `figma-import/<name>.json` (gitignored — regenerate from
+   source rather than committing). Output shape: `{ source, extractedAt, groups: [{ name, selector,
+themes: { light: [...], dark: [...] } }] }`.
+
+   Elements that are visually hidden (`display:none`, `visibility:hidden`, zero opacity, zero area, or
+   the `clip-path` sr-only trick albertcss uses to hide native `<input>`s behind styled
+   `.button-group__input` labels) are skipped during the walk rather than imported as empty nodes — this
+   also means a `[data-color="light"/"dark"]` + `.d-none` swatch pair (as in the Cards section) resolves
+   correctly per theme with no special-casing: whichever swatch is hidden for the active theme is simply
+   never walked.
+
+   Dark mode here isn't a live CSS media query — albertcss's `darkMode.js` reads
+   `matchMedia('(prefers-color-scheme: dark)')` once at load and bakes the result into an
+   `html[data-mode]` attribute the CSS keys off — so the extractor sets Playwright's `colorScheme`
+   emulation **before navigating**, and reloads the page per theme rather than re-querying in place.
 
    `--source` must point at a **built** page (e.g. `albertcss`'s `dist/`, not `src/`) since Albert CSS's
    own SCSS isn't compiled there. A local static server is spun up automatically to serve it — plain
@@ -66,15 +89,17 @@ had to be reverse-engineered back into CSS. Two steps, since the extractor needs
 
 2. **Import.** In the plugin panel (**Plugins → Development → Albert CSS Token Sync**), scroll to
    "Import component", pick the `figma-import/<name>.json` file, and click **Import component**. Each
-   matched element becomes a frame (or text node, for a plain leaf) with Auto Layout mirroring its
-   flexbox layout; any fill, border color, corner radius, padding, gap, or font size that matches an
-   already-synced Variable is bound to it rather than set as a flat literal — sync tokens first, or the
-   import falls back to literals for everything.
+   group becomes a section frame with one row per captured theme; each matched element in a row becomes
+   a frame (or text node, for a plain leaf) with Auto Layout mirroring its flexbox layout. Any fill,
+   border color, corner radius, padding, gap, or font size that matches an already-synced Variable is
+   bound to it rather than set as a flat literal — light-themed components bind against the "Color"
+   collection, dark-themed components against "Color Dark" — so sync tokens first, or the import falls
+   back to literals for everything.
 
 **Known limitations:** flex layouts only (block/grid containers fall back to a vertical stack, no real
-grid support); pseudo-states (`:hover`, `:focus`, dark mode) aren't captured, only the element's resting
-computed style; system fonts (`system-ui` etc.) aren't installed in Figma so text always renders in
-Inter instead.
+grid support); only the resting computed style is captured, not interactive pseudo-states
+(`:hover`/`:focus`/`:active`); system fonts (`system-ui` etc.) aren't installed in Figma so text always
+renders in Inter instead.
 
 ## Workflow
 

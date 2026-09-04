@@ -246,13 +246,18 @@ function colorsClose(a, b, eps) {
   );
 }
 
-async function buildLookups() {
-  var colorCollection = await findCollection("Color");
-  var colorVars = colorCollection
-    ? await buildVariableMap(colorCollection)
-    : {};
-  var colorModeId = colorCollection ? colorCollection.modes[0].modeId : null;
+// A component walked under the dark theme should bind to the "Color Dark"
+// collection rather than "Color" — same shape, different source of truth —
+// so light- and dark-themed imports of the same component stay visually
+// correct if the underlying token values ever change.
+async function loadColorLookup(collectionName) {
+  var collection = await findCollection(collectionName);
+  var vars = collection ? await buildVariableMap(collection) : {};
+  var modeId = collection ? collection.modes[0].modeId : null;
+  return { colorVars: vars, colorModeId: modeId };
+}
 
+async function buildLookups() {
   var primitivesCollection = await findCollection("Primitives");
   var primitiveVars = primitivesCollection
     ? await buildVariableMap(primitivesCollection)
@@ -262,20 +267,21 @@ async function buildLookups() {
     : null;
 
   return {
-    colorVars: colorVars,
-    colorModeId: colorModeId,
+    light: await loadColorLookup("Color"),
+    dark: await loadColorLookup("Color Dark"),
     primitiveVars: primitiveVars,
     primitivesModeId: primitivesModeId,
   };
 }
 
-function findColorVariable(rgba, lookups) {
-  if (!rgba || !lookups.colorModeId) return null;
-  for (var name in lookups.colorVars) {
-    if (!Object.prototype.hasOwnProperty.call(lookups.colorVars, name))
+function findColorVariable(rgba, lookups, theme) {
+  var colorLookup = lookups[theme] || lookups.light;
+  if (!rgba || !colorLookup.colorModeId) return null;
+  for (var name in colorLookup.colorVars) {
+    if (!Object.prototype.hasOwnProperty.call(colorLookup.colorVars, name))
       continue;
-    var variable = lookups.colorVars[name];
-    var value = variable.valuesByMode[lookups.colorModeId];
+    var variable = colorLookup.colorVars[name];
+    var value = variable.valuesByMode[colorLookup.colorModeId];
     if (value && colorsClose(value, rgba, 0.015)) return variable;
   }
   return null;
@@ -369,7 +375,7 @@ async function loadFont(weight) {
   return fontName;
 }
 
-async function buildTextNode(compNode, lookups) {
+async function buildTextNode(compNode, lookups, theme) {
   var fontName = await loadFont(compNode.style.fontWeight);
   var text = figma.createText();
   text.fontName = fontName;
@@ -379,13 +385,13 @@ async function buildTextNode(compNode, lookups) {
 
   text.characters = compNode.text || "";
   if (compNode.style.color) {
-    var colorVar = findColorVariable(compNode.style.color, lookups);
+    var colorVar = findColorVariable(compNode.style.color, lookups, theme);
     text.fills = [solidPaint(compNode.style.color, colorVar)];
   }
   return text;
 }
 
-async function buildFrameNode(compNode, lookups) {
+async function buildFrameNode(compNode, lookups, theme) {
   var frame = figma.createFrame();
   frame.name = compNode.classes.join(" ") || compNode.tag;
 
@@ -447,25 +453,33 @@ async function buildFrameNode(compNode, lookups) {
   setScalar(frame, "cornerRadius", compNode.style.borderRadius || 0, radiusVar);
 
   if (compNode.style.backgroundColor) {
-    var bgVar = findColorVariable(compNode.style.backgroundColor, lookups);
+    var bgVar = findColorVariable(
+      compNode.style.backgroundColor,
+      lookups,
+      theme,
+    );
     frame.fills = [solidPaint(compNode.style.backgroundColor, bgVar)];
   } else {
     frame.fills = [];
   }
 
   if (compNode.style.border) {
-    var strokeVar = findColorVariable(compNode.style.border.color, lookups);
+    var strokeVar = findColorVariable(
+      compNode.style.border.color,
+      lookups,
+      theme,
+    );
     frame.strokes = [solidPaint(compNode.style.border.color, strokeVar)];
     frame.strokeWeight = compNode.style.border.width;
     frame.strokeAlign = "INSIDE";
   }
 
   if (compNode.children.length === 0 && compNode.text) {
-    var textNode = await buildTextNode(compNode, lookups);
+    var textNode = await buildTextNode(compNode, lookups, theme);
     frame.appendChild(textNode);
   } else {
     for (var i = 0; i < compNode.children.length; i++) {
-      var child = await buildNode(compNode.children[i], lookups);
+      var child = await buildNode(compNode.children[i], lookups, theme);
       frame.appendChild(child);
     }
   }
@@ -473,47 +487,72 @@ async function buildFrameNode(compNode, lookups) {
   return frame;
 }
 
-async function buildNode(compNode, lookups) {
+async function buildNode(compNode, lookups, theme) {
   if (
     compNode.children.length === 0 &&
     compNode.text &&
     !compNode.style.backgroundColor &&
     !compNode.style.border
   ) {
-    return buildTextNode(compNode, lookups);
+    return buildTextNode(compNode, lookups, theme);
   }
-  return buildFrameNode(compNode, lookups);
+  return buildFrameNode(compNode, lookups, theme);
 }
 
+function newAutoLayoutFrame(name, layoutMode) {
+  var frame = figma.createFrame();
+  frame.name = name;
+  frame.layoutMode = layoutMode;
+  if (layoutMode === "HORIZONTAL") frame.layoutWrap = "WRAP";
+  frame.itemSpacing = 24;
+  frame.counterAxisSpacing = 24;
+  frame.primaryAxisSizingMode = "AUTO";
+  frame.counterAxisSizingMode = "AUTO";
+  frame.paddingTop =
+    frame.paddingRight =
+    frame.paddingBottom =
+    frame.paddingLeft =
+      24;
+  frame.fills = [];
+  return frame;
+}
+
+// data shape (from scripts/extract-component.mjs):
+// { source, extractedAt, groups: [ { name, selector, themes: { light: [...], dark: [...] } } ] }
 async function importComponents(data) {
   var lookups = await buildLookups();
 
-  var root = figma.createFrame();
-  root.name = "Import: " + (data.selector || "components");
-  root.layoutMode = "HORIZONTAL";
-  root.layoutWrap = "WRAP";
-  root.itemSpacing = 24;
-  root.counterAxisSpacing = 24;
-  root.primaryAxisSizingMode = "AUTO";
-  root.counterAxisSizingMode = "AUTO";
-  root.paddingTop =
-    root.paddingRight =
-    root.paddingBottom =
-    root.paddingLeft =
-      24;
-  root.fills = [];
+  var root = newAutoLayoutFrame(
+    "Import: " + (data.source || "components"),
+    "VERTICAL",
+  );
 
-  for (var i = 0; i < data.components.length; i++) {
-    var entry = data.components[i];
-    var node = await buildFrameNode(entry.node, lookups);
-    node.name = entry.name;
-    root.appendChild(node);
+  var componentCount = 0;
+  for (var g = 0; g < data.groups.length; g++) {
+    var group = data.groups[g];
+    var groupFrame = newAutoLayoutFrame(group.name, "VERTICAL");
+
+    for (var theme in group.themes) {
+      if (!Object.prototype.hasOwnProperty.call(group.themes, theme)) continue;
+      var entries = group.themes[theme];
+      var themeRow = newAutoLayoutFrame(theme, "HORIZONTAL");
+      for (var i = 0; i < entries.length; i++) {
+        var entry = entries[i];
+        var node = await buildFrameNode(entry.node, lookups, theme);
+        node.name = entry.name;
+        themeRow.appendChild(node);
+        componentCount++;
+      }
+      groupFrame.appendChild(themeRow);
+    }
+
+    root.appendChild(groupFrame);
   }
 
   figma.currentPage.appendChild(root);
   figma.viewport.scrollAndZoomIntoView([root]);
 
-  return data.components.length;
+  return componentCount;
 }
 
 figma.ui.onmessage = async function (msg) {

@@ -63,7 +63,7 @@
       Select a component JSON file produced by
       <code>scripts/extract-component.mjs</code> (in
       <code>figma-import/</code>), then import it as Auto Layout frames bound to
-      your synced Variables.
+      your synced Variables — one row per light/dark theme, per component group.
     </p>
     <input type="file" id="componentInput" accept=".json" />
     <button id="importButton" disabled>Import component</button>
@@ -132,9 +132,17 @@
           .text()
           .then(function (text) {
             componentData = JSON.parse(text);
+            var componentCount = 0;
+            componentData.groups.forEach(function (group) {
+              Object.keys(group.themes).forEach(function (theme) {
+                componentCount += group.themes[theme].length;
+              });
+            });
             importStatusEl.textContent =
               "Loaded " +
-              componentData.components.length +
+              componentData.groups.length +
+              " group(s), " +
+              componentCount +
               " component(s). Ready to import.";
             importStatusEl.className = "";
             importButton.disabled = false;
