@@ -1,8 +1,8 @@
 /*
- * Ported from albertcss's _buttons.scss (default/primary/secondary/danger
- * only — see docs/components/button.md for what's deliberately out of
- * scope for this first pass: warning/success/info/link variants, the
- * "-dark" forced-dark-style variant, and :visited).
+ * Ported from albertcss's _buttons.scss (default/primary/secondary/danger/
+ * info/success/warning — see docs/components/button.md for what's
+ * deliberately out of scope: the link variant, the "-dark" forced-dark-style
+ * variant, and :visited).
  */
 .button {
   align-items: center;
@@ -54,7 +54,10 @@
 
 .button--primary,
 .button--secondary,
-.button--danger {
+.button--danger,
+.button--info,
+.button--success,
+.button--warning {
   background-color: transparent;
 }
 
@@ -142,6 +145,93 @@
     light-dark(
       var(--color-semantic-button-danger-focus-ring),
       var(--color-dark-mode-semantic-button-danger-focus-ring)
+    );
+}
+
+.button--info {
+  border-color: light-dark(
+    var(--color-semantic-button-info-border),
+    var(--color-dark-mode-semantic-button-info-border)
+  );
+  color: light-dark(
+    var(--color-semantic-button-info-text),
+    var(--color-dark-mode-semantic-button-info-text)
+  );
+}
+
+.button--info:hover,
+.button--info:focus {
+  background-color: var(--color-semantic-button-info-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-info-hover-border),
+    var(--color-dark-mode-semantic-button-info-hover-border)
+  );
+  color: var(--color-semantic-button-info-hover-text);
+}
+
+.button--info:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-info-focus-ring),
+      var(--color-dark-mode-semantic-button-info-focus-ring)
+    );
+}
+
+.button--success {
+  border-color: light-dark(
+    var(--color-semantic-button-success-border),
+    var(--color-dark-mode-semantic-button-success-border)
+  );
+  color: light-dark(
+    var(--color-semantic-button-success-text),
+    var(--color-dark-mode-semantic-button-success-text)
+  );
+}
+
+.button--success:hover,
+.button--success:focus {
+  background-color: var(--color-semantic-button-success-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-success-hover-border),
+    var(--color-dark-mode-semantic-button-success-hover-border)
+  );
+  color: var(--color-semantic-button-success-hover-text);
+}
+
+.button--success:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-success-focus-ring),
+      var(--color-dark-mode-semantic-button-success-focus-ring)
+    );
+}
+
+.button--warning {
+  border-color: light-dark(
+    var(--color-semantic-button-warning-border),
+    var(--color-dark-mode-semantic-button-warning-border)
+  );
+  color: light-dark(
+    var(--color-semantic-button-warning-text),
+    var(--color-dark-mode-semantic-button-warning-text)
+  );
+}
+
+.button--warning:hover,
+.button--warning:focus {
+  background-color: var(--color-semantic-button-warning-hover-bg);
+  border-color: light-dark(
+    var(--color-semantic-button-warning-hover-border),
+    var(--color-dark-mode-semantic-button-warning-hover-border)
+  );
+  color: var(--color-semantic-button-warning-hover-text);
+}
+
+.button--warning:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-button-warning-focus-ring),
+      var(--color-dark-mode-semantic-button-warning-focus-ring)
     );
 }
 

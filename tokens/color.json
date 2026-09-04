@@ -57,6 +57,30 @@
           "hoverText": { "$type": "color", "$value": "{color.white}" },
           "hoverBorder": { "$type": "color", "$value": "#510101" },
           "focusRing": { "$type": "color", "$value": "#b6020280" }
+        },
+        "info": {
+          "text": { "$type": "color", "$value": "{color.info}" },
+          "border": { "$type": "color", "$value": "{color.info}" },
+          "hoverBg": { "$type": "color", "$value": "{color.info}" },
+          "hoverText": { "$type": "color", "$value": "{color.white}" },
+          "hoverBorder": { "$type": "color", "$value": "#011319" },
+          "focusRing": { "$type": "color", "$value": "#03607d80" }
+        },
+        "success": {
+          "text": { "$type": "color", "$value": "{color.green}" },
+          "border": { "$type": "color", "$value": "{color.green}" },
+          "hoverBg": { "$type": "color", "$value": "{color.green}" },
+          "hoverText": { "$type": "color", "$value": "{color.white}" },
+          "hoverBorder": { "$type": "color", "$value": "#000500" },
+          "focusRing": { "$type": "color", "$value": "#03680380" }
+        },
+        "warning": {
+          "text": { "$type": "color", "$value": "{color.warning}" },
+          "border": { "$type": "color", "$value": "{color.warning}" },
+          "hoverBg": { "$type": "color", "$value": "{color.warning}" },
+          "hoverText": { "$type": "color", "$value": "{color.white}" },
+          "hoverBorder": { "$type": "color", "$value": "#050400" },
+          "focusRing": { "$type": "color", "$value": "#69580280" }
         }
       }
     },
@@ -103,6 +127,36 @@
             "border": { "$type": "color", "$value": "{color.dark-mode.red}" },
             "hoverBorder": { "$type": "color", "$value": "#eb3333" },
             "focusRing": { "$type": "color", "$value": "#f4909080" }
+          },
+          "info": {
+            "text": { "$type": "color", "$value": "{color.dark-mode.info}" },
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.info}"
+            },
+            "hoverBorder": { "$type": "color", "$value": "#076e8d" },
+            "focusRing": { "$type": "color", "$value": "#0bbaef80" }
+          },
+          "success": {
+            "text": { "$type": "color", "$value": "{color.dark-mode.green}" },
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.green}"
+            },
+            "hoverBorder": { "$type": "color", "$value": "#056605" },
+            "focusRing": { "$type": "color", "$value": "#09c80980" }
+          },
+          "warning": {
+            "text": {
+              "$type": "color",
+              "$value": "{color.dark-mode.warning}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.warning}"
+            },
+            "hoverBorder": { "$type": "color", "$value": "#a48b04" },
+            "focusRing": { "$type": "color", "$value": "#f9d61580" }
           }
         }
       }
