@@ -17,7 +17,7 @@ variable collections (Light/Dark as modes) to paid plans, and this is meant to s
 - **Color Dark** — tokens under `color.dark-mode.*` supply the value for the handful of colors that have
   one (`primary`, `secondary`, `green`, `info`, `red`, `warning`, `pink`); everything else falls back to
   the same value as `Color`.
-- **Primitives** — everything else (`spacing`, `radius`, `font`, `breakpoint`). Figma's numeric
+- **Primitives** — everything else (`spacing`, `radius`, `font`, `breakpoint`, `border`). Figma's numeric
   properties (corner radius, auto-layout gap/padding, etc.) only bind to FLOAT variables in px with no
   unit, so `rem`/`px` dimensions are converted to a plain px number (16px base) rather than kept as a
   unit string. The one exception is `radius.circle` (`50%`) — a percentage has no static px equivalent
@@ -37,8 +37,9 @@ sync repeatedly as `tokens/*.json` changes.
 
 1. Open the Figma file you want variables in.
 2. **Plugins → Development → Albert CSS Token Sync**.
-3. In the plugin panel, select all five files from `tokens/` (`color.json`, `spacing.json`,
-   `radius.json`, `typography.json`, `breakpoint.json`) — multi-select in the file picker.
+3. In the plugin panel, select all six files from `tokens/` (`color.json`, `spacing.json`,
+   `radius.json`, `typography.json`, `breakpoint.json`, `border.json`) — multi-select in the file
+   picker.
 4. Click **Sync to Figma Variables**.
 
 ## Importing components

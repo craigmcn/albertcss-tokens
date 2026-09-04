@@ -38,6 +38,22 @@ No token round-trips from Figma back to code (see CLAUDE.md — Tokens Studio's 
 rejected). If a value is explored in Figma first, it gets ported back into `tokens/*.json` by
 hand and the plugin re-run.
 
+### Derived values aren't tokens
+
+Not every consistent number is its own token. A grouped/connected control (e.g. Button Group)
+collapses each shared border by offsetting the next item by `-border.width.base` instead of using
+`gap` — that -1px is a _function of_ the border-width primitive, not an independent value, so it
+doesn't get its own token. Giving it one would let it silently drift out of sync with
+`border.width.base` if that value ever changed.
+
+The rule: if a value can be stated as "= -X" or "= X × N" of an existing primitive, document the
+relationship (here, and/or as a code comment where it's used) rather than adding a second token
+for it. The one wrinkle is Figma itself — Variables can't bind to "the negative of another
+variable," so a Button Group's Auto Layout item-spacing in Figma has to be set as the literal
+value (currently -1, i.e. `-border.width.base` at 1px) rather than bound to a Variable. If
+`border.width.base` ever changes, that literal needs updating by hand alongside it — call this out
+in review rather than expecting the binding to catch it.
+
 ## Atomic Design mapping
 
 A shared vocabulary across Figma and code so "Button" and "primary" mean the same thing on both

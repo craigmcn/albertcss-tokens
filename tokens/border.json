@@ -1,0 +1,7 @@
+{
+  "border": {
+    "width": {
+      "base": { "$type": "dimension", "$value": "0.0625rem" }
+    }
+  }
+}
