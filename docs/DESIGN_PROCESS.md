@@ -100,6 +100,34 @@ dev builds 3." Cheap to write, and it's the artifact that actually de-risks the 
 - **Responsive behavior**: what changes across breakpoints, if anything
 - **Accessibility**: focus order, ARIA role, contrast requirements
 
+## Governance
+
+Decided 2026-09-04 (issue #8). Sized for where this project actually is (one contributor) while
+staying the shape that'd generalize to a real team, per CLAUDE.md's stated goal — the checklist gets
+followed explicitly rather than skipped just because both hats currently belong to the same person.
+
+**Who can propose a token or component**: anyone. A change starts as a GitHub Issue or directly as a
+PR with the component contract (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) filled out. No gatekept
+"design system team" role required to propose.
+
+**Two review gates for a component, staged across the pipeline rather than both piled onto one
+final PR** — each maps onto a step in the [status taxonomy](#status-taxonomy) below:
+
+1. Contract written and agreed (`Proposed`).
+2. Tokens added/updated if the component needs new ones (`Tokens ready`).
+3. Figma component built or updated, bound to those tokens (`Figma ready`).
+4. **Design review** — does the Figma component actually match the contract? Sign-off from
+   whoever owns "the design hat" for that component. Gates the Figma → code handoff, so nobody
+   builds against a design that isn't settled yet.
+5. Code built (`Building`).
+6. **Code review** — correct implementation, binds to semantic tokens (never a primitive
+   directly), passes lint/typecheck/a11y checks. Normal GitHub PR review. Gates the code → merge
+   handoff (`In Storybook` once merged).
+7. Documented — MDX page with the Figma link, per "Documentation site" below (`Documented`).
+
+**Token-only changes** (no new component): code review only — matches "Changing a token" above,
+since no new design surface is being introduced.
+
 ## Documentation site: MDX in Storybook, not a separate tool
 
 Decided 2026-09-04 (issue #7): published component documentation lives as MDX pages inside
