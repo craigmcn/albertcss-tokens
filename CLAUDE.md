@@ -38,14 +38,14 @@ original problem — someone still has to eyeball values).
 
 Pipeline:
 
-1. **`tokens/*.json`** — canonical token source, DTCG format (`$type`/`$value`), seeded from Albert CSS's
+1. **`packages/tokens/tokens/*.json`** — canonical token source, DTCG format (`$type`/`$value`), seeded from Albert CSS's
    actual `_variables.scss` values (colour palette incl. dark-mode pairs, spacing base, border-radius
    scale, font sizes/line-height, breakpoints).
-2. **Style Dictionary** (`style-dictionary.config.js`) transforms `tokens/*.json` → `dist/css/tokens.css`
+2. **Style Dictionary** (`packages/tokens/style-dictionary.config.js`) transforms `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css`
    (CSS custom properties). This is the mechanism that will eventually feed Albert CSS's own
    `_root.scss` pattern, rather than hand-writing `--primary: #005b99;` again.
 3. **`figma-plugin/`** — a small local Figma plugin (see `figma-plugin/README.md`) that reads the same
-   `tokens/*.json` and creates/updates Figma Variables across three single-mode collections — "Color",
+   `packages/tokens/tokens/*.json` and creates/updates Figma Variables across three single-mode collections — "Color",
    "Color Dark", "Primitives" (Light/Dark as separate collections rather than modes within one, since
    Figma gates multi-mode collections behind paid plans). Figma components should bind to variables,
    never to raw hex/px values, so Figma and code cannot silently drift apart.
@@ -55,11 +55,11 @@ Pipeline:
 ### Rejected: Tokens Studio for Figma
 
 Originally planned (see git history / early README) to use the Tokens Studio plugin, which supports a
-full GitHub round-trip (push Figma edits back as a PR against `tokens/*.json`). Rejected once it became
+full GitHub round-trip (push Figma edits back as a PR against `packages/tokens/tokens/*.json`). Rejected once it became
 clear that GitHub sync and multi-file storage are gated behind Tokens Studio's paid Pro tier
 (~$250/yr) — not worth it for a personal project. The custom plugin in `figma-plugin/` covers the
 code → Figma direction for free using Figma's own Plugin API; if a value is explored in Figma first, it
-has to be ported back into `tokens/*.json` by hand and the plugin re-run — no PR-based round-trip.
+has to be ported back into `packages/tokens/tokens/*.json` by hand and the plugin re-run — no PR-based round-trip.
 Revisit Tokens Studio only if the round-trip direction becomes a real pain point worth paying for.
 
 ## Designer/developer handoff process
@@ -100,7 +100,7 @@ above — these are likely the same eventual piece of work, not two.
 
 Until then, treat **token/variable de-duplication as a standing principle for all work in this
 repo**, not just a one-off goal: whenever a value could reasonably be expressed as a design token
-(`tokens/*.json`) with SCSS variables and CSS custom properties all deriving from — or at least
+(`packages/tokens/tokens/*.json`) with SCSS variables and CSS custom properties all deriving from — or at least
 documented as equal to — that one source, prefer that over a fresh hardcoded literal, even for
 small or seemingly one-off values. See `docs/DESIGN_PROCESS.md` ("Derived values aren't tokens")
 for how to judge when something _shouldn't_ get its own token (e.g. a value that's provably derived
@@ -117,3 +117,7 @@ from another one, like the button-group border-collapse offset) versus when it s
 - Node 24.14.1 (matches `albertcss`'s `.node-version`), Yarn 4.14.1 via Corepack — consistent with the
   rest of Craig's repos even though this repo's toolchain (Style Dictionary, no Gulp/Vite) is otherwise
   new.
+- Yarn workspaces monorepo (`packages/tokens`, `packages/components`), decided 2026-09-05 (issue
+  #10) — not a flat single package, not separate repos. Lets tokens and components version
+  independently later without cross-repo coordination overhead. See `docs/DESIGN_PROCESS.md`
+  ("Package/repo structure") for the full reasoning.
