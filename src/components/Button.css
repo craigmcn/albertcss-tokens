@@ -25,7 +25,10 @@
   font: inherit;
   justify-content: center;
   padding: 0.5em 1em;
-  transition: all 0.15s ease-in-out;
+  /* Exit timing here (reverting to default) — the enter timing on
+   * :hover/:focus below applies whenever a variant's hover/focus state is
+   * entered, since no variant-specific rule redeclares transition. */
+  transition: all var(--motion-duration-fast) var(--motion-semantic-exit);
 }
 
 .button:hover,
@@ -36,6 +39,7 @@
     var(--color-dark-mode-semantic-button-default-hover-border)
   );
   color: var(--color-semantic-button-default-hover-text);
+  transition: all var(--motion-duration-fast) var(--motion-semantic-enter);
 }
 
 .button:focus {

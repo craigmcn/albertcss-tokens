@@ -121,6 +121,24 @@ Values are kept as ready-to-use CSS strings (`$type: "string"` for shadow/easing
 stricter composite `shadow`/`cubicBezier` types — consistent with this repo's existing pragmatic
 convention (`radius.circle`, `font.family.*`).
 
+### Motion easing rule: `ease-out` on enter, `ease-in` on exit
+
+Decided 2026-09-05. Rather than assign the two primitive easings (`ease`, `ease-in-out`) to roles
+retroactively, added `motion.easing.easeIn`/`easeOut` as two more primitives, and a semantic pair —
+`motion.semantic.enter` (→ `easeOut`) and `motion.semantic.exit` (→ `easeIn`) — for the actual rule:
+**an element appearing decelerates into place (fast → slow, feels responsive); one disappearing
+accelerates away (slow → fast, feels like it's actually leaving).** This is established motion-design
+convention (e.g. Material Design's rationale for its own enter/exit curves), and it maps directly
+onto every current transition in albertcss (button hover/focus, dropdown/accordion open-close,
+tooltip show/hide) — all of them are enter/exit pairs, not a genuinely one-way transition, so a
+one-way/two-way split wouldn't have had a real example to anchor `ease` to.
+
+Wired into `Button.css`: the base `.button` rule uses `motion.semantic.exit` (reverting to default),
+and the shared `.button:hover, .button:focus` rule uses `motion.semantic.enter` — one pair of rules
+covers every variant, since no variant-specific block redeclares `transition`. Apply the same split
+to any future component with a hover/focus/open-close transition, rather than a single symmetric
+`transition` value.
+
 **Still not audited**: the remaining utility files (`_display`, `_flex`, `_position`, `_overflow`,
 `_aspect-ratio`) were spot-checked and appear to be CSS mechanism only, no new values — but not
 verified as thoroughly as the ones above. `_text.scss`/`_background.scss` were checked and only

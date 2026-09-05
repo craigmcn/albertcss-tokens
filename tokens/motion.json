@@ -6,7 +6,13 @@
     },
     "easing": {
       "ease": { "$type": "string", "$value": "ease" },
-      "easeInOut": { "$type": "string", "$value": "ease-in-out" }
+      "easeInOut": { "$type": "string", "$value": "ease-in-out" },
+      "easeIn": { "$type": "string", "$value": "ease-in" },
+      "easeOut": { "$type": "string", "$value": "ease-out" }
+    },
+    "semantic": {
+      "enter": { "$type": "string", "$value": "{motion.easing.easeOut}" },
+      "exit": { "$type": "string", "$value": "{motion.easing.easeIn}" }
     }
   }
 }
