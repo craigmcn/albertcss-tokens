@@ -1,0 +1,10 @@
+{
+  "container": {
+    "maxWidth": {
+      "sm": { "$type": "dimension", "$value": "540px" },
+      "md": { "$type": "dimension", "$value": "720px" },
+      "lg": { "$type": "dimension", "$value": "960px" },
+      "xl": { "$type": "dimension", "$value": "1140px" }
+    }
+  }
+}

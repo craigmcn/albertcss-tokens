@@ -1,0 +1,42 @@
+{
+  "elevation": {
+    "zIndex": {
+      "above": { "$type": "number", "$value": 10 },
+      "raised": { "$type": "number", "$value": 100 },
+      "dropdown": { "$type": "number", "$value": 1000 },
+      "sticky": { "$type": "number", "$value": 1020 },
+      "fixed": { "$type": "number", "$value": 1030 },
+      "backdrop": { "$type": "number", "$value": 1040 },
+      "modal": { "$type": "number", "$value": 1050 },
+      "popover": { "$type": "number", "$value": 1060 },
+      "tooltip": { "$type": "number", "$value": 1070 }
+    },
+    "shadow": {
+      "none": { "$type": "string", "$value": "none" },
+      "sm": {
+        "$type": "string",
+        "$value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)"
+      },
+      "base": {
+        "$type": "string",
+        "$value": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)"
+      },
+      "md": {
+        "$type": "string",
+        "$value": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)"
+      },
+      "lg": {
+        "$type": "string",
+        "$value": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)"
+      },
+      "xl": {
+        "$type": "string",
+        "$value": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)"
+      },
+      "inner": {
+        "$type": "string",
+        "$value": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)"
+      }
+    }
+  }
+}

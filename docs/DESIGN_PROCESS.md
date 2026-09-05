@@ -73,6 +73,82 @@ utilities, with no `$border-width` variable tying them together (unlike `$border
 already matches `radius.md` by explicit reference) — introducing that variable, and pointing it and
 the utility scale at these tokens, is planned for when this repo and albertcss are synced.
 
+### Motion, elevation, spacing, and layout tokens (2026-09-05 audit, issue #9)
+
+**The first pass at this audit was wrong about grid/layout, and incomplete on elevation.** It only
+searched `src/css/scss/*.scss` — albertcss actually keeps most of its utility and layout CSS in two
+subdirectories that grep didn't reach, `src/css/scss/utilities/` (12 files, including `_grid.scss`,
+`_spacing.scss`, `_shadows.scss`) and `src/css/scss/layouts/` (6 files, including `_container.scss`).
+Corrected after Craig caught the false "no grid system" claim by pointing at
+[albertcss.craigmcn.com/#grid](https://albertcss.craigmcn.com/#grid). Re-audited against the full
+file set below; still not fully audited (see "Still not audited" at the end).
+
+- **Motion** (`tokens/motion.json`) — two durations in use (150ms: buttons, tooltips, tabs; 200ms:
+  dropdown, accordion). Two easing keywords too: `ease` (most transitions) and `ease-in-out`
+  (buttons only) — initially guessed to be drift, but there's no actual evidence either way, so
+  **both are tokenized as primitives named after their value** (`motion.easing.ease`,
+  `motion.easing.easeInOut`), not by an assumed role — consistent with how color primitives are
+  named by identity, not intended use. A semantic layer can name _why_ each is used later, same as
+  colors did.
+- **Elevation** (`tokens/elevation.json`) — two sub-scales:
+  - `zIndex.*` — albertcss's 8-value named `$z-index-*` scale from `_variables.scss` (unchanged
+    from the first pass). `utilities/_zindex.scss` also has a separate raw numeric scale
+    (`.z-0`/`.z-10`/`.z-20`.../`.z-50`) — not tokenized, since the utility class name already _is_
+    the value (`z-10` → `z-index: 10`), nothing to name.
+  - `shadow.*` — the first pass tokenized two one-off values pulled from component usage
+    (dropdown/popover/modal). That was the wrong source: `utilities/_shadows.scss` has the actual
+    canonical scale (`none`/`sm`/`base`/`md`/`lg`/`xl`/`inner`, Tailwind-shaped), which is now what's
+    tokenized instead. Component shadows (dropdown, popover, modal, alerts) don't match any step of
+    this scale exactly — an inconsistency in albertcss itself between its utility scale and its
+    component usage, out of scope to fix there, but worth knowing before assuming a component's
+    shadow traces back to a token.
+- **Spacing** (`tokens/spacing.json`) — was previously just a single `base: 1rem` value. The real
+  scale (`utilities/_spacing.scss`, the current "Bootstrap-compatible" system — a separate
+  `@deprecated` xs/sm/md/lg/xl scale also exists but isn't ported, since it's marked legacy in the
+  source itself) is `spacing.{0-8}`, each step `n × 0.25rem`. `spacing.base` is kept as a literal
+  1rem entry alongside `spacing.4` (same value), matching the existing `radius.md`/`border.width.base`
+  precedent — a named "the foundational unit" entry distinct from its position in the numeric scale.
+- **Grid** (`tokens/grid.json`) — real system, `utilities/_grid.scss`: CSS Grid, 12-column template,
+  generated `.col-{1-12}`/`.grid-cols-{1-12}`/`.row-span-{1-6}` utility classes. Only `grid.columns`
+  (12) is tokenized — the generated utility classes are CSS mechanism, not a value scale, same
+  reasoning as the raw z-index utilities.
+- **Container** (`tokens/container.json`) — `layouts/_container.scss`'s Bootstrap-5-compatible
+  responsive container max-widths (540px/720px/960px/1140px at sm/md/lg/xl). Conceptually paired
+  with `breakpoint.*` but not equal to it (Bootstrap's containers are narrower than their matching
+  breakpoint by design) — kept as its own token set rather than folded into `breakpoint.json`.
+
+Values are kept as ready-to-use CSS strings (`$type: "string"` for shadow/easing) rather than DTCG's
+stricter composite `shadow`/`cubicBezier` types — consistent with this repo's existing pragmatic
+convention (`radius.circle`, `font.family.*`).
+
+### Motion easing rule: `ease-out` on enter, `ease-in` on exit
+
+Decided 2026-09-05. Rather than assign the two primitive easings (`ease`, `ease-in-out`) to roles
+retroactively, added `motion.easing.easeIn`/`easeOut` as two more primitives, and a semantic pair —
+`motion.semantic.enter` (→ `easeOut`) and `motion.semantic.exit` (→ `easeIn`) — for the actual rule:
+**an element appearing decelerates into place (fast → slow, feels responsive); one disappearing
+accelerates away (slow → fast, feels like it's actually leaving).** This is established motion-design
+convention (e.g. Material Design's rationale for its own enter/exit curves), and it maps directly
+onto every current transition in albertcss (button hover/focus, dropdown/accordion open-close,
+tooltip show/hide) — all of them are enter/exit pairs, not a genuinely one-way transition, so a
+one-way/two-way split wouldn't have had a real example to anchor `ease` to.
+
+Wired into `Button.css`: the base `.button` rule uses `motion.semantic.exit` (reverting to default),
+and the shared `.button:hover, .button:focus` rule uses `motion.semantic.enter` — one pair of rules
+covers every variant, since no variant-specific block redeclares `transition`. Apply the same split
+to any future component with a hover/focus/open-close transition, rather than a single symmetric
+`transition` value.
+
+**Still not audited**: the remaining utility files (`_display`, `_flex`, `_position`, `_overflow`,
+`_aspect-ratio`) were spot-checked and appear to be CSS mechanism only, no new values — but not
+verified as thoroughly as the ones above. `_text.scss`/`_background.scss` were checked and only
+reuse existing color primitives. The `layouts/` files beyond `_container.scss`
+(`_header`/`_main`/`_sections`/`_sidebar-layout`/`_toolbar`), and every component file beyond
+buttons (accordion, alerts, badges, cards, dropdown, forms, modal, navigation, popovers, tables,
+tabs, tooltips) haven't been audited for token needs at all. Treat as real remaining scope, not
+"done" — open a new issue per component/category as it's actually tackled, rather than assuming
+this pass covered everything.
+
 ## Atomic Design mapping
 
 A shared vocabulary across Figma and code so "Button" and "primary" mean the same thing on both
