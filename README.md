@@ -50,7 +50,7 @@ docs/                   # Process docs, component contracts
 
 ```bash
 yarn install
-yarn build            # tokens/*.json → dist/css/tokens.css
+yarn build            # packages/tokens/tokens/*.json → packages/tokens/dist/css/tokens.css
 yarn storybook        # dev server, http://localhost:6007
 yarn build-storybook  # static Storybook build
 yarn typecheck
