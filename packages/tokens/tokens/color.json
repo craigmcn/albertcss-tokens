@@ -24,11 +24,29 @@
     },
     "silver": { "$type": "color", "$value": "#ebebef" },
     "semantic": {
+      "surface": {
+        "default": { "$type": "color", "$value": "{color.white}" }
+      },
+      "text": {
+        "default": { "$type": "color", "$value": "{color.black}" }
+      },
+      "border": {
+        "default": { "$type": "color", "$value": "{color.grey.400}" }
+      },
       "button": {
         "default": {
-          "bg": { "$type": "color", "$value": "{color.white}" },
-          "text": { "$type": "color", "$value": "{color.black}" },
-          "border": { "$type": "color", "$value": "{color.grey.400}" },
+          "bg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.semantic.text.default}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.semantic.border.default}"
+          },
           "hoverBg": { "$type": "color", "$value": "{color.grey.700}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
           "hoverBorder": { "$type": "color", "$value": "{color.black}" },
@@ -82,6 +100,71 @@
           "hoverBorder": { "$type": "color", "$value": "#050400" },
           "focusRing": { "$type": "color", "$value": "#69580280" }
         }
+      },
+      "card": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.semantic.surface.default}"
+        },
+        "default": {
+          "border": {
+            "$type": "color",
+            "$value": "{color.semantic.border.default}"
+          },
+          "titleBg": { "$type": "color", "$value": "{color.silver}" },
+          "titleText": {
+            "$type": "color",
+            "$value": "{color.semantic.text.default}"
+          }
+        },
+        "primary": {
+          "border": { "$type": "color", "$value": "{color.primary}" },
+          "titleBg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "titleText": { "$type": "color", "$value": "{color.primary}" }
+        },
+        "secondary": {
+          "border": { "$type": "color", "$value": "{color.secondary}" },
+          "titleBg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "titleText": { "$type": "color", "$value": "{color.secondary}" }
+        },
+        "danger": {
+          "border": { "$type": "color", "$value": "{color.red}" },
+          "titleBg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "titleText": { "$type": "color", "$value": "{color.red}" }
+        },
+        "info": {
+          "border": { "$type": "color", "$value": "{color.info}" },
+          "titleBg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "titleText": { "$type": "color", "$value": "{color.info}" }
+        },
+        "success": {
+          "border": { "$type": "color", "$value": "{color.green}" },
+          "titleBg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "titleText": { "$type": "color", "$value": "{color.green}" }
+        },
+        "warning": {
+          "border": { "$type": "color", "$value": "{color.warning}" },
+          "titleBg": {
+            "$type": "color",
+            "$value": "{color.semantic.surface.default}"
+          },
+          "titleText": { "$type": "color", "$value": "{color.warning}" }
+        }
       }
     },
     "dark-mode": {
@@ -93,11 +176,29 @@
       "warning": { "$type": "color", "$value": "#f9d615" },
       "pink": { "$type": "color", "$value": "#f28cbc" },
       "semantic": {
+        "surface": {
+          "default": { "$type": "color", "$value": "{color.black}" }
+        },
+        "text": {
+          "default": { "$type": "color", "$value": "{color.white}" }
+        },
+        "border": {
+          "default": { "$type": "color", "$value": "{color.grey.500}" }
+        },
         "button": {
           "default": {
-            "bg": { "$type": "color", "$value": "{color.black}" },
-            "text": { "$type": "color", "$value": "{color.white}" },
-            "border": { "$type": "color", "$value": "{color.grey.500}" },
+            "bg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.text.default}"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.border.default}"
+            },
             "hoverBorder": { "$type": "color", "$value": "{color.white}" },
             "focusRing": { "$type": "color", "$value": "#c3c3c780" }
           },
@@ -157,6 +258,94 @@
             },
             "hoverBorder": { "$type": "color", "$value": "#a48b04" },
             "focusRing": { "$type": "color", "$value": "#f9d61580" }
+          }
+        },
+        "card": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.dark-mode.semantic.surface.default}"
+          },
+          "default": {
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.border.default}"
+            },
+            "titleText": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.text.default}"
+            }
+          },
+          "primary": {
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.primary}"
+            },
+            "titleBg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "titleText": {
+              "$type": "color",
+              "$value": "{color.dark-mode.primary}"
+            }
+          },
+          "secondary": {
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.secondary}"
+            },
+            "titleBg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "titleText": {
+              "$type": "color",
+              "$value": "{color.dark-mode.secondary}"
+            }
+          },
+          "danger": {
+            "border": { "$type": "color", "$value": "{color.dark-mode.red}" },
+            "titleBg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "titleText": { "$type": "color", "$value": "{color.dark-mode.red}" }
+          },
+          "info": {
+            "border": { "$type": "color", "$value": "{color.dark-mode.info}" },
+            "titleBg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "titleText": {
+              "$type": "color",
+              "$value": "{color.dark-mode.info}"
+            }
+          },
+          "success": {
+            "border": { "$type": "color", "$value": "{color.dark-mode.green}" },
+            "titleBg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "titleText": {
+              "$type": "color",
+              "$value": "{color.dark-mode.green}"
+            }
+          },
+          "warning": {
+            "border": {
+              "$type": "color",
+              "$value": "{color.dark-mode.warning}"
+            },
+            "titleBg": {
+              "$type": "color",
+              "$value": "{color.dark-mode.semantic.surface.default}"
+            },
+            "titleText": {
+              "$type": "color",
+              "$value": "{color.dark-mode.warning}"
+            }
           }
         }
       }
