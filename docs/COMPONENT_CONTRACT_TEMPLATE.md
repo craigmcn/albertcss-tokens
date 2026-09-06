@@ -53,6 +53,23 @@ if that's the answer — don't leave this blank meaning "undecided."
   text/UI components) using the actual token values, not eyeballed.
 - **Keyboard interaction**: what keys does this respond to beyond Tab/Enter/Space, if any?
 
+## Using outside React
+
+The CSS behind every component here is meant to work with zero React coupling — same portability
+that makes albertcss itself usable anywhere (see `docs/DESIGN_PROCESS.md` — "Component framework
+scope"). Fill this in once the component is built, mirroring `Button.mdx`'s "Using outside React"
+section:
+
+- The plain CSS class names (base class, variant modifiers, size modifiers) and any that are
+  no-ops (e.g. a "default size" modifier with no actual CSS rule).
+- Anything needed beyond the component's own stylesheet — e.g. `color-scheme: light dark;` for
+  `light-dark()` to resolve correctly, or any other global rule the component silently depends on.
+- Which states are classes vs. native HTML attributes/pseudo-classes (e.g. `disabled` is an
+  attribute, not a class).
+
+Don't skip this because "it's just React right now" — writing it down is what proves the CSS is
+actually portable rather than assumed to be.
+
 ## Status
 
 Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19) — this section

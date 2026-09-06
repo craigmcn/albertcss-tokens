@@ -257,6 +257,36 @@ path — the real intended dependency, not an implementation-detail path referen
 packages (or, for `figma-plugin`, on neither directly — it just reads whichever token/component-
 config files are handed to it), not something either package owns or would publish.
 
+## Component framework scope: React is the built layer, not the only usable one
+
+Decided 2026-09-06 (issue #11). React/TS/Storybook is the officially built, tested, and documented
+component layer (`packages/components`) — matches Craig's proven stack everywhere else, and Button
+is already built against it. But that's not the same as "React-only," because of something already
+true in this repo's architecture: the CSS itself (e.g. `Button.css`) has **zero React coupling** —
+plain CSS classes bound to token custom properties, consumable from any framework or vanilla HTML
+today, with no extra work. `Button.tsx` is a thin wrapper that applies those class names; the
+styling logic doesn't live inside it.
+
+That portability matters here specifically because it's the same property that made albertcss
+itself org-wide-usable in the first place — pure CSS, no JS framework dependency at all. A
+React-_only_ component library (i.e. no usable artifact without React) would be a narrowing from
+that, not full parity with what albertcss already provides — but since the CSS layer is already
+framework-agnostic by construction, there's no real gap to close right now, and nothing to build to
+close it.
+
+**Not investing in an actual web-components compile target** (e.g. Lit wrappers,
+`react-to-webcomponent`) — real tooling work for zero current non-React consumers, same reasoning
+already applied to Zeroheight (#7) and CI (#18). Revisit only if a genuine non-React consumer
+actually shows up, at which point the CSS is already there waiting to be wrapped — the React layer
+doesn't need to change to make that possible.
+
+**The portability claim needed backing by an actual doc, not just true-in-theory source code** —
+caught immediately after this was decided: nothing explained the raw class-name usage pattern
+anywhere a non-React consumer would find it, so the claim was correct but unusable in practice. Every
+component contract now has a required "Using outside React" section
+(`docs/COMPONENT_CONTRACT_TEMPLATE.md`) — see `Button.mdx` for the pattern. Don't let this decision
+stay theoretical for the next component either.
+
 ## Figma Dev Mode handoff
 
 Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic

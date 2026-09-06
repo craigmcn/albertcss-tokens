@@ -52,6 +52,11 @@ No change across breakpoints — matches albertcss (buttons aren't breakpoint-de
   once wired into this story.
 - **Keyboard interaction**: standard button semantics (Space/Enter activate) — no custom key handling.
 
+## Using outside React
+
+See `Button.mdx`'s "Using outside React" section (the published reference — this file just points
+to it, per the note at the top).
+
 ## Out of scope for this pass
 
 Deliberately not ported, to keep this milestone about proving the pipeline rather than full parity:
