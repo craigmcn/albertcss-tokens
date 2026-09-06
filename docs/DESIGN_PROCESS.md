@@ -10,11 +10,11 @@ not cleaning it up after the fact in code.
 
 Three layers, each with a single owner and a clear direction of change:
 
-| Tier          | Example                                | Owner                                                                              | Lives in                                  |
-| ------------- | -------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------- |
-| **Primitive** | `color.blue.500`, `spacing.4`          | This repo (code)                                                                   | `tokens/*.json`                           |
-| **Semantic**  | `color.bg.surface`, `color.text.error` | This repo (code)                                                                   | `tokens/*.json` (aliases onto primitives) |
-| **Component** | `button.primary.bg`                    | This repo (code), added only when a component's needs diverge from semantic tokens | `tokens/*.json`                           |
+| Tier          | Example                                | Owner                                                                              | Lives in                                                  |
+| ------------- | -------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **Primitive** | `color.blue.500`, `spacing.4`          | This repo (code)                                                                   | `packages/tokens/tokens/*.json`                           |
+| **Semantic**  | `color.bg.surface`, `color.text.error` | This repo (code)                                                                   | `packages/tokens/tokens/*.json` (aliases onto primitives) |
+| **Component** | `button.primary.bg`                    | This repo (code), added only when a component's needs diverge from semantic tokens | `packages/tokens/tokens/*.json`                           |
 
 Primitives are raw values ported from albertcss. Semantic tokens name a _role_, not a value, and
 are what makes re-theming (e.g. dark mode) possible without touching components. **Figma
@@ -30,12 +30,12 @@ each new component rather than pre-building semantic tokens speculatively.
 
 ### Changing a token
 
-1. Need a new value or role? PR against `tokens/*.json` in this repo, reviewed like code.
+1. Need a new value or role? PR against `packages/tokens/tokens/*.json` in this repo, reviewed like code.
 2. Merge, then re-run the Figma plugin sync (`figma-plugin/`) to push the new/changed Variable.
 3. Only after the Variable exists in Figma can a designer bind to it.
 
 No token round-trips from Figma back to code (see CLAUDE.md — Tokens Studio's paid tier was
-rejected). If a value is explored in Figma first, it gets ported back into `tokens/*.json` by
+rejected). If a value is explored in Figma first, it gets ported back into `packages/tokens/tokens/*.json` by
 hand and the plugin re-run.
 
 ### Derived values aren't tokens
@@ -54,7 +54,7 @@ value (currently -1, i.e. `-border.width.base` at 1px) rather than bound to a Va
 `border.width.base` ever changes, that literal needs updating by hand alongside it — call this out
 in review rather than expecting the binding to catch it.
 
-`tokens/border.json` has two related but distinct entries under `border.width`:
+`packages/tokens/tokens/border.json` has two related but distinct entries under `border.width`:
 
 - **`base`** (1px) — the default border width, for `.border` and for components that just draw a
   plain 1px border (buttons, cards, etc.).
@@ -83,14 +83,14 @@ Corrected after Craig caught the false "no grid system" claim by pointing at
 [albertcss.craigmcn.com/#grid](https://albertcss.craigmcn.com/#grid). Re-audited against the full
 file set below; still not fully audited (see "Still not audited" at the end).
 
-- **Motion** (`tokens/motion.json`) — two durations in use (150ms: buttons, tooltips, tabs; 200ms:
+- **Motion** (`packages/tokens/tokens/motion.json`) — two durations in use (150ms: buttons, tooltips, tabs; 200ms:
   dropdown, accordion). Two easing keywords too: `ease` (most transitions) and `ease-in-out`
   (buttons only) — initially guessed to be drift, but there's no actual evidence either way, so
   **both are tokenized as primitives named after their value** (`motion.easing.ease`,
   `motion.easing.easeInOut`), not by an assumed role — consistent with how color primitives are
   named by identity, not intended use. A semantic layer can name _why_ each is used later, same as
   colors did.
-- **Elevation** (`tokens/elevation.json`) — two sub-scales:
+- **Elevation** (`packages/tokens/tokens/elevation.json`) — two sub-scales:
   - `zIndex.*` — albertcss's 8-value named `$z-index-*` scale from `_variables.scss` (unchanged
     from the first pass). `utilities/_zindex.scss` also has a separate raw numeric scale
     (`.z-0`/`.z-10`/`.z-20`.../`.z-50`) — not tokenized, since the utility class name already _is_
@@ -102,17 +102,17 @@ file set below; still not fully audited (see "Still not audited" at the end).
     this scale exactly — an inconsistency in albertcss itself between its utility scale and its
     component usage, out of scope to fix there, but worth knowing before assuming a component's
     shadow traces back to a token.
-- **Spacing** (`tokens/spacing.json`) — was previously just a single `base: 1rem` value. The real
+- **Spacing** (`packages/tokens/tokens/spacing.json`) — was previously just a single `base: 1rem` value. The real
   scale (`utilities/_spacing.scss`, the current "Bootstrap-compatible" system — a separate
   `@deprecated` xs/sm/md/lg/xl scale also exists but isn't ported, since it's marked legacy in the
   source itself) is `spacing.{0-8}`, each step `n × 0.25rem`. `spacing.base` is kept as a literal
   1rem entry alongside `spacing.4` (same value), matching the existing `radius.md`/`border.width.base`
   precedent — a named "the foundational unit" entry distinct from its position in the numeric scale.
-- **Grid** (`tokens/grid.json`) — real system, `utilities/_grid.scss`: CSS Grid, 12-column template,
+- **Grid** (`packages/tokens/tokens/grid.json`) — real system, `utilities/_grid.scss`: CSS Grid, 12-column template,
   generated `.col-{1-12}`/`.grid-cols-{1-12}`/`.row-span-{1-6}` utility classes. Only `grid.columns`
   (12) is tokenized — the generated utility classes are CSS mechanism, not a value scale, same
   reasoning as the raw z-index utilities.
-- **Container** (`tokens/container.json`) — `layouts/_container.scss`'s Bootstrap-5-compatible
+- **Container** (`packages/tokens/tokens/container.json`) — `layouts/_container.scss`'s Bootstrap-5-compatible
   responsive container max-widths (540px/720px/960px/1140px at sm/md/lg/xl). Conceptually paired
   with `breakpoint.*` but not equal to it (Bootstrap's containers are narrower than their matching
   breakpoint by design) — kept as its own token set rather than folded into `breakpoint.json`.
@@ -154,13 +154,13 @@ this pass covered everything.
 A shared vocabulary across Figma and code so "Button" and "primary" mean the same thing on both
 sides. Templates and pages are Figma-only compositions — not componentized in code.
 
-| Layer             | Figma                                                   | Code / Storybook                        |
-| ----------------- | ------------------------------------------------------- | --------------------------------------- |
-| Tokens            | Variables (Color / Color Dark / Primitives collections) | `tokens/*.json` → `dist/css/tokens.css` |
-| Atoms             | Base components (Button, Input, Badge)                  | Leaf components                         |
-| Molecules         | Composed components (Form Field, Card header)           | Composed components                     |
-| Organisms         | Sections (Nav, Data table)                              | Composed components                     |
-| Templates / Pages | Figma pages                                             | — (app-level, not built here)           |
+| Layer             | Figma                                                   | Code / Storybook                                                        |
+| ----------------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Tokens            | Variables (Color / Color Dark / Primitives collections) | `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css` |
+| Atoms             | Base components (Button, Input, Badge)                  | Leaf components                                                         |
+| Molecules         | Composed components (Form Field, Card header)           | Composed components                                                     |
+| Organisms         | Sections (Nav, Data table)                              | Composed components                                                     |
+| Templates / Pages | Figma pages                                             | — (app-level, not built here)                                           |
 
 Component and variant/prop names must match exactly between the Figma library and Storybook
 (e.g. "Button / variant=primary / state=disabled" in both places).
@@ -221,11 +221,41 @@ component's MDX doc page must link to its Figma frame/component**, so there's on
 reachable from either side — that a designer, writer, or developer can be pointed to. Add the
 Figma link (right-click the frame in Figma → Copy link) to both the component contract
 (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) when it's written, and the MDX page itself once built —
-see `src/components/Button.mdx` for the pattern.
+see `packages/components/src/components/Button.mdx` for the pattern.
 
 The pre-build **contract** (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) stays a lightweight markdown
 file — it's a planning artifact agreed _before_ a component exists, not the published reference.
 The MDX page is what's actually published and linked to once the component is built.
+
+## Package/repo structure: Yarn workspaces, not a flat package or separate repos
+
+Decided 2026-09-05 (issue #10). Versioning _policy_ is still deferred (see issue #20 — Craig is
+researching that separately: does a screen get a design update automatically, or pin an old
+version?), but the structural question underneath it — do tokens and components live as separate
+publishable packages vs. one monolith vs. separate repos — needed deciding now, since restructuring
+later is far more disruptive than deciding up front.
+
+**Not separate repos** (`albertcss-tokens` + a hypothetical `albertcss-components`): this project's
+whole point is one place demonstrating the pipeline end-to-end. Splitting would mean cross-repo
+coordination every time a component needs a new token, plus doubling CI/project-board/branch-
+protection overhead for zero current benefit.
+
+**Not one flat package** (the structure through 2026-09-05): tokens and components have different
+natural release cadences — a components bugfix shouldn't force a token version bump and vice versa.
+A single package can't give them independent version numbers at all, which is exactly what issue
+#20's question needs an answer to.
+
+**Yarn workspaces** (`packages/tokens`, `packages/components`) gets independent versioning without
+repo-splitting overhead — one repo, one CI, one PR flow, but `@albertcss/tokens` and
+`@albertcss/components` can version independently once publishing actually starts. `packages/components`
+depends on `packages/tokens` via `"@albertcss/tokens": "workspace:*"`, and
+`packages/components/.storybook/preview.ts` imports the compiled tokens CSS as
+`@albertcss/tokens/dist/css/tokens.css` (resolved through the workspace symlink), not a relative
+path — the real intended dependency, not an implementation-detail path reference.
+
+`figma-plugin/` and `scripts/` stay at the repo root — they're tooling that operates _on_ both
+packages (or, for `figma-plugin`, on neither directly — it just reads whichever token/component-
+config files are handed to it), not something either package owns or would publish.
 
 ## Figma Dev Mode handoff
 
@@ -242,9 +272,9 @@ fixes below):
 
 **The actual handoff workflow**, given that: read the bound Variable's name off the Inspect panel,
 then either (a) find the already-implemented binding in the component's own CSS in this repo (e.g.
-`src/components/Button.css` already encodes `semantic/button/primary/border` as
+`packages/components/src/components/Button.css` already encodes `semantic/button/primary/border` as
 `var(--color-semantic-button-primary-border)`) if the component exists in code, or (b) look up the
-matching `--custom-property` name directly in `dist/css/tokens.css` (Variable path `a/b/c` →
+matching `--custom-property` name directly in `packages/tokens/dist/css/tokens.css` (Variable path `a/b/c` →
 custom property `--a-b-c`) if it doesn't yet.
 
 **Getting the binding itself right depends on the import pipeline, not just Dev Mode.** Two real bugs
@@ -273,12 +303,12 @@ and its Figma library entry has all values bound to Variables.
 
 ## Source of truth by question
 
-| Question                                         | Answer lives in                         |
-| ------------------------------------------------ | --------------------------------------- |
-| What's the current value of a token?             | `tokens/*.json` / `dist/css/tokens.css` |
-| What does a component look like, in every state? | Storybook                               |
-| Is this component ready to use?                  | GitHub Project board status             |
-| How should I use this component?                 | Storybook doc page (component contract) |
+| Question                                         | Answer lives in                                                         |
+| ------------------------------------------------ | ----------------------------------------------------------------------- |
+| What's the current value of a token?             | `packages/tokens/tokens/*.json` / `packages/tokens/dist/css/tokens.css` |
+| What does a component look like, in every state? | Storybook                                                               |
+| Is this component ready to use?                  | GitHub Project board status                                             |
+| How should I use this component?                 | Storybook doc page (component contract)                                 |
 
 ## Open items
 

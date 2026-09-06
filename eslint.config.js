@@ -5,7 +5,13 @@ import storybook from "eslint-plugin-storybook";
 import prettier from "eslint-config-prettier";
 
 export default tseslint.config(
-  { ignores: ["dist", "storybook-static", "figma-plugin"] },
+  {
+    ignores: [
+      "packages/*/dist",
+      "packages/components/storybook-static",
+      "figma-plugin",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...storybook.configs["flat/recommended"],

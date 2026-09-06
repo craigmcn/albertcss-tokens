@@ -2,7 +2,7 @@
 
 A small local Figma plugin with two jobs:
 
-1. Reads this repo's `tokens/*.json` (DTCG format) and creates/updates Figma Variables from it. Built
+1. Reads this repo's `packages/tokens/tokens/*.json` (DTCG format) and creates/updates Figma Variables from it. Built
    instead of Tokens Studio because Tokens Studio's GitHub/multi-file sync is a paid feature
    (~$250/yr) — not worth it for a personal project.
 2. Imports real HTML/CSS components (e.g. from `albertcss`'s style guide) as Auto Layout frames, bound
@@ -25,7 +25,7 @@ variable collections (Light/Dark as modes) to paid plans, and this is meant to s
   option on corner radius.
 
 Re-running the plugin updates existing variables by name rather than duplicating them, so it's safe to
-sync repeatedly as `tokens/*.json` changes.
+sync repeatedly as `packages/tokens/tokens/*.json` changes.
 
 ## Install (local dev plugin, one-time)
 
@@ -37,8 +37,9 @@ sync repeatedly as `tokens/*.json` changes.
 
 1. Open the Figma file you want variables in.
 2. **Plugins → Development → Albert CSS Token Sync**.
-3. In the plugin panel, select all six files from `tokens/` (`color.json`, `spacing.json`,
-   `radius.json`, `typography.json`, `breakpoint.json`, `border.json`) — multi-select in the file
+3. In the plugin panel, select all the JSON files from `packages/tokens/tokens/` (`color.json`,
+   `spacing.json`, `radius.json`, `typography.json`, `breakpoint.json`, `border.json`,
+   `motion.json`, `elevation.json`, `grid.json`, `container.json`) — multi-select in the file
    picker.
 4. Click **Sync to Figma Variables**.
 
@@ -106,6 +107,6 @@ renders in Inter instead.
 
 Token sync only pushes **code → Figma**, one direction. There's no automated Figma → GitHub push
 (that's the part Tokens Studio's paid tier would have handled). If a value gets explored in Figma first,
-port the change back into `tokens/*.json` by hand, then re-run the plugin so both stay in sync.
+port the change back into `packages/tokens/tokens/*.json` by hand, then re-run the plugin so both stay in sync.
 Component import is one-shot/one-directional too — re-running it creates new frames rather than
 updating previously imported ones.

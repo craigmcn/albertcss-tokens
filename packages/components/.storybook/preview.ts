@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/react-vite";
-import "../dist/css/tokens.css";
+import "@albertcss/tokens/dist/css/tokens.css";
 import "../src/index.css";
 
 const preview: Preview = {

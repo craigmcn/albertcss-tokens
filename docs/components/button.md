@@ -5,7 +5,7 @@ milestone (GitHub issue #17). Ported from albertcss's `_buttons.scss`, scoped do
 below).
 
 This is the pre-build planning artifact — kept for the record. The published reference is
-`src/components/Button.mdx` (rendered in Storybook), which also links to the Figma frame below; treat
+`packages/components/src/components/Button.mdx` (rendered in Storybook), which also links to the Figma frame below; treat
 that page as canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 
 ## Figma
@@ -25,7 +25,7 @@ https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?nod
 | `warning`   | `semantic/button/warning/*`                                                                           |
 
 Each variant binds `bg`/`text`/`border`/`hoverBg`/`hoverText`/`hoverBorder`/`focusRing` — see
-`tokens/color.json`'s `color.semantic.button` tree for the exact token names.
+`packages/tokens/tokens/color.json`'s `color.semantic.button` tree for the exact token names.
 
 ## States
 
