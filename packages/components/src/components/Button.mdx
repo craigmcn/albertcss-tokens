@@ -59,6 +59,36 @@ No change across breakpoints — matches albertcss (buttons aren't breakpoint-de
 - **Keyboard interaction**: standard button semantics (Space/Enter activate) — no custom key
   handling.
 
+## Using outside React
+
+`Button.tsx` is a thin wrapper — it just concatenates class names and renders a `<button>`. All the
+actual styling lives in plain `Button.css` (`light-dark()` + `var(--color-...)` custom properties,
+no React), so it works in any HTML/JS project with no build step and no framework:
+
+1. Load both stylesheets, in this order — `Button.css` references custom properties `tokens.css`
+   defines, so `tokens.css` has to come first:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link
+     rel="stylesheet"
+     href="packages/components/src/components/Button.css"
+   />
+   ```
+2. Set `color-scheme: light dark;` on `:root` (or an ancestor of every button) — without it,
+   `light-dark()` always resolves to the light value, regardless of the user's actual OS/browser
+   preference. `packages/components/src/index.css` does this for Storybook; a standalone consumer
+   needs the same rule themselves, it isn't bundled into `Button.css`.
+3. Apply classes directly — no JS required:
+   ```html
+   <button class="button button--primary button--sm">Save</button>
+   ```
+   - Base class: `button` (always).
+   - Variant: `button--{default|primary|secondary|danger|info|success|warning}`.
+   - Size: `button--{sm|lg}` — omit entirely for the base size (`button--base` isn't a real CSS
+     rule; `Button.tsx` still emits that class name, it's just a harmless no-op).
+   - Disabled: the native `disabled` attribute (`<button disabled>`), not a class — `:disabled` is a
+     CSS pseudo-class in `Button.css`.
+
 ## Out of scope for this pass
 
 Deliberately not ported, to keep this milestone about proving the pipeline rather than full parity:

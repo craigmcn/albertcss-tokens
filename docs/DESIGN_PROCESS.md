@@ -280,6 +280,13 @@ already applied to Zeroheight (#7) and CI (#18). Revisit only if a genuine non-R
 actually shows up, at which point the CSS is already there waiting to be wrapped — the React layer
 doesn't need to change to make that possible.
 
+**The portability claim needed backing by an actual doc, not just true-in-theory source code** —
+caught immediately after this was decided: nothing explained the raw class-name usage pattern
+anywhere a non-React consumer would find it, so the claim was correct but unusable in practice. Every
+component contract now has a required "Using outside React" section
+(`docs/COMPONENT_CONTRACT_TEMPLATE.md`) — see `Button.mdx` for the pattern. Don't let this decision
+stay theoretical for the next component either.
+
 ## Figma Dev Mode handoff
 
 Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic
