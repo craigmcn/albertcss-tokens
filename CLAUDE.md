@@ -121,3 +121,7 @@ from another one, like the button-group border-collapse offset) versus when it s
   #10) — not a flat single package, not separate repos. Lets tokens and components version
   independently later without cross-repo coordination overhead. See `docs/DESIGN_PROCESS.md`
   ("Package/repo structure") for the full reasoning.
+- React/TS/Storybook is the built component layer, not a React-only mandate, decided 2026-09-06
+  (issue #11) — the CSS underneath each component has no React coupling and is already usable from
+  any framework, same as albertcss itself; no web-components compile target investment until an
+  actual non-React consumer exists. See `docs/DESIGN_PROCESS.md` ("Component framework scope").
