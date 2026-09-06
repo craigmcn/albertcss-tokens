@@ -287,6 +287,37 @@ component contract now has a required "Using outside React" section
 (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) — see `Button.mdx` for the pattern. Don't let this decision
 stay theoretical for the next component either.
 
+## Testing strategy beyond a11y: deferred, but the order is decided
+
+Decided 2026-09-06 (issue #16). Evaluated three options for "does this component actually look and
+behave right across changes" (a11y checking is separate and already in place — `@storybook/addon-a11y`
+runs against every story):
+
+- **Chromatic** — purpose-built for Storybook, real value (automated visual-diff review on every
+  PR), but that value depends entirely on CI actually running it, and CI itself is deferred (#18).
+  Also another external account/cost to evaluate, same shape as the Zeroheight call (#7).
+- **Playwright screenshot testing** — free, and `playwright` is already a devDependency here (used
+  by `scripts/extract-component.mjs`). Same problem as Chromatic though: its value is catching
+  regressions automatically on every PR, which needs CI to matter. Run manually/ad hoc, it's "take a
+  screenshot, eyeball it" with extra steps on top of what already happens today (checking
+  `yarn storybook` by hand before each merge).
+- **`@storybook/test` interaction tests** — a different axis entirely (behavior, not pixels — does a
+  disabled button actually block clicks, does hover apply the right classes). Cheap, runs locally, no
+  CI dependency to _write_. But this is exactly what issue #19 ("Add a test suite," already deferred)
+  covers — deciding it here would just be re-deciding #19 early.
+
+**Decision: defer all three**, same reasoning as CI, Zeroheight, and the web-components question —
+each one's value is either gated on CI existing or already scoped under the general test suite. But
+the eventual **order** is decided now, so it's not an open question again later:
+
+1. `@storybook/test` interaction tests first, whenever #19 (test suite) is picked up — cheapest, no
+   CI needed, direct functional value.
+2. Playwright screenshot testing second, whenever #18 (CI) exists to run it automatically — free,
+   the dependency is already here.
+3. Chromatic only if this ever becomes a real multi-contributor project, where automated PR visual
+   review actually earns its cost against a team, not a solo contributor already checking Storybook
+   by hand.
+
 ## Figma Dev Mode handoff
 
 Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic
