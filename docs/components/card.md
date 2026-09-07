@@ -9,9 +9,7 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 
 ## Figma
 
-Not yet built — no Figma frame exists for Card. Extract/import via the same pipeline used for
-Button (`scripts/extract-component.mjs` + `figma-plugin/`'s "Import component") once ready, then
-add the link here and to `Card.mdx`.
+https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?node-id=66-1924
 
 ## Variants
 
