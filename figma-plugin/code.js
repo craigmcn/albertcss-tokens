@@ -549,7 +549,18 @@ async function buildTextNode(compNode, lookups, theme) {
   return text;
 }
 
-async function buildFrameNode(compNode, lookups, theme) {
+// Only the root of a captured tree needs an independent width anchor — a
+// nested block-level child fills whatever width its containing block ends
+// up being in real CSS flow, it doesn't carry its own snapshot width (see
+// the STRETCH handling in the child-building loop below). A small buffer is
+// added on top of the captured width: Figma substitutes Inter for
+// system-ui text (a known limitation — see figma-plugin/README.md), and
+// Inter typically renders a little wider per character, so text that fit
+// exactly in the original browser capture can overflow at the exact same
+// pixel width here.
+var ROOT_WIDTH_BUFFER = 24;
+
+async function buildFrameNode(compNode, lookups, theme, isRoot) {
   var frame = figma.createFrame();
   frame.name = compNode.classes.join(" ") || compNode.tag;
 
@@ -562,16 +573,23 @@ async function buildFrameNode(compNode, lookups, theme) {
   frame.primaryAxisSizingMode = "AUTO";
   if (isFlex) {
     frame.counterAxisSizingMode = "AUTO";
-  } else {
+  } else if (isRoot) {
     // A block-level element fills its parent's width in normal CSS flow —
-    // AUTO (hug content) would collapse it to its content's width instead
-    // (e.g. a card title bar shrinking to just the heading text's width).
-    // Pin it to the width actually captured at render time instead.
+    // AUTO (hug content) would collapse it to its content's width instead.
+    // The root has nothing above it in the captured tree to fill, so it
+    // needs an actual width anchor: the width captured at render time,
+    // plus a buffer (see ROOT_WIDTH_BUFFER above).
     frame.counterAxisSizingMode = "FIXED";
     frame.resize(
-      compNode.width || frame.width,
+      (compNode.width || frame.width) + ROOT_WIDTH_BUFFER,
       compNode.height || frame.height,
     );
+  } else {
+    // Non-root block children stretch to fill the root's width instead of
+    // each carrying their own independent captured width — set by the
+    // parent in the child-building loop below (frame.layoutAlign there),
+    // same as real nested block elements filling their containing block.
+    frame.counterAxisSizingMode = "AUTO";
   }
   frame.primaryAxisAlignItems =
     JUSTIFY_MAP[compNode.style.justifyContent] || "MIN";
@@ -605,6 +623,17 @@ async function buildFrameNode(compNode, lookups, theme) {
   for (var i = 0; i < compNode.children.length; i++) {
     var child = await buildNode(compNode.children[i], lookups, theme);
     frame.appendChild(child);
+    // Block-level (non-flex) parent: fill its width rather than hugging
+    // content — see the isRoot branch above for why nested children don't
+    // carry their own captured width. A stretched text node also needs
+    // textAutoResize switched from the default single-line grow to HEIGHT
+    // (fixed width, wraps to multiple lines) or it would just overflow the
+    // fixed width its frame ancestor established, clipped by Figma's
+    // default content-clipping on frames.
+    if (!isFlex) {
+      child.layoutAlign = "STRETCH";
+      if (child.type === "TEXT") child.textAutoResize = "HEIGHT";
+    }
   }
   // Direct text is appended on top of any element children, not instead of
   // them — an icon-plus-label button (`<button><i/> Save</button>`) needs a
@@ -612,6 +641,10 @@ async function buildFrameNode(compNode, lookups, theme) {
   // with no children at all.
   if (compNode.text) {
     var textNode = await buildTextNode(compNode, lookups, theme);
+    if (!isFlex) {
+      textNode.layoutAlign = "STRETCH";
+      textNode.textAutoResize = "HEIGHT";
+    }
     frame.appendChild(textNode);
   }
 
@@ -669,7 +702,7 @@ async function importComponents(data) {
       var themeRow = newAutoLayoutFrame(theme, "HORIZONTAL");
       for (var i = 0; i < entries.length; i++) {
         var entry = entries[i];
-        var node = await buildFrameNode(entry.node, lookups, theme);
+        var node = await buildFrameNode(entry.node, lookups, theme, true);
         node.name = entry.name;
         themeRow.appendChild(node);
         componentCount++;
