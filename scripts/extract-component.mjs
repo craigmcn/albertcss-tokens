@@ -140,8 +140,34 @@ function extractTree(rootSelector) {
 
     const bgColor = normalizeColor(cs.backgroundColor);
     const textColor = normalizeColor(cs.color);
-    const borderColor = normalizeColor(cs.borderTopColor);
-    const hasBorder = px(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none";
+    // Per side, not just top — a bottom-only border (e.g. a card title's
+    // rule under the heading) is invisible if only the top side is checked,
+    // same blind spot the per-corner radius capture below already avoids.
+    function sideBorder(widthProp, styleProp, colorProp) {
+      const width = px(cs[widthProp]);
+      if (width <= 0 || cs[styleProp] === "none") return null;
+      return { width, color: normalizeColor(cs[colorProp]) };
+    }
+    const border = {
+      top: sideBorder("borderTopWidth", "borderTopStyle", "borderTopColor"),
+      right: sideBorder(
+        "borderRightWidth",
+        "borderRightStyle",
+        "borderRightColor",
+      ),
+      bottom: sideBorder(
+        "borderBottomWidth",
+        "borderBottomStyle",
+        "borderBottomColor",
+      ),
+      left: sideBorder("borderLeftWidth", "borderLeftStyle", "borderLeftColor"),
+    };
+    const hasBorder = !!(
+      border.top ||
+      border.right ||
+      border.bottom ||
+      border.left
+    );
 
     const visibleChildren = Array.from(el.children).filter(
       (child) => !isVisuallyHidden(child),
@@ -182,9 +208,7 @@ function extractTree(rootSelector) {
           bottomRight: px(cs.borderBottomRightRadius),
           bottomLeft: px(cs.borderBottomLeftRadius),
         },
-        border: hasBorder
-          ? { width: px(cs.borderTopWidth), color: borderColor }
-          : null,
+        border: hasBorder ? border : null,
         backgroundColor: bgColor,
         color: textColor,
         fontFamily: cs.fontFamily.split(",")[0].replace(/["']/g, "").trim(),

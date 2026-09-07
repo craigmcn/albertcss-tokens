@@ -388,6 +388,65 @@ function setScalar(node, field, value, variable) {
   }
 }
 
+function hasAnyBorder(border) {
+  return !!(
+    border &&
+    (border.top || border.right || border.bottom || border.left)
+  );
+}
+
+function bordersEqual(a, b) {
+  if (!a && !b) return true;
+  if (!a || !b) return false;
+  return a.width === b.width && a.color === b.color;
+}
+
+var BORDER_WEIGHT_FIELDS = {
+  top: "strokeTopWeight",
+  right: "strokeRightWeight",
+  bottom: "strokeBottomWeight",
+  left: "strokeLeftWeight",
+};
+
+// A card title's rule under the heading (bottom-only) is a real case, not a
+// hypothetical — Figma strokes share one paint across all sides, so per-side
+// color can't be represented; per-side *weight* can, via strokeTopWeight etc.
+// Only fall back to the simpler uniform strokeWeight when all four sides
+// genuinely match, same reasoning as setCornerRadii below.
+function setBorders(frame, border, lookups, theme) {
+  if (!hasAnyBorder(border)) return;
+
+  var colorSource = border.top || border.right || border.bottom || border.left;
+  var strokeVar = findColorVariable(colorSource.color, lookups, theme, [
+    "border",
+  ]);
+  frame.strokes = [solidPaint(colorSource.color, strokeVar)];
+  frame.strokeAlign = "INSIDE";
+
+  var allEqual =
+    bordersEqual(border.top, border.right) &&
+    bordersEqual(border.right, border.bottom) &&
+    bordersEqual(border.bottom, border.left);
+
+  if (allEqual) {
+    var strokeWeightVar = findFloatVariable(
+      colorSource.width,
+      "border/width",
+      lookups,
+    );
+    setScalar(frame, "strokeWeight", colorSource.width, strokeWeightVar);
+    return;
+  }
+
+  for (var side in BORDER_WEIGHT_FIELDS) {
+    if (!Object.prototype.hasOwnProperty.call(BORDER_WEIGHT_FIELDS, side))
+      continue;
+    var width = border[side] ? border[side].width : 0;
+    var variable = findFloatVariable(width, "border/width", lookups);
+    setScalar(frame, BORDER_WEIGHT_FIELDS[side], width, variable);
+  }
+}
+
 // A button-group's outer buttons round only their outer corners (see
 // extract-component.mjs's borderRadius comment) — a single cornerRadius
 // would flatten that back to uniform. Only fall back to the simpler uniform
@@ -501,7 +560,19 @@ async function buildFrameNode(compNode, lookups, theme) {
       : "HORIZONTAL"
     : "VERTICAL"; // best-effort fallback for block-level containers (no grid support)
   frame.primaryAxisSizingMode = "AUTO";
-  frame.counterAxisSizingMode = "AUTO";
+  if (isFlex) {
+    frame.counterAxisSizingMode = "AUTO";
+  } else {
+    // A block-level element fills its parent's width in normal CSS flow —
+    // AUTO (hug content) would collapse it to its content's width instead
+    // (e.g. a card title bar shrinking to just the heading text's width).
+    // Pin it to the width actually captured at render time instead.
+    frame.counterAxisSizingMode = "FIXED";
+    frame.resize(
+      compNode.width || frame.width,
+      compNode.height || frame.height,
+    );
+  }
   frame.primaryAxisAlignItems =
     JUSTIFY_MAP[compNode.style.justifyContent] || "MIN";
   frame.counterAxisAlignItems = ALIGN_MAP[compNode.style.alignItems] || "MIN";
@@ -529,27 +600,7 @@ async function buildFrameNode(compNode, lookups, theme) {
     frame.fills = [];
   }
 
-  if (compNode.style.border) {
-    var strokeVar = findColorVariable(
-      compNode.style.border.color,
-      lookups,
-      theme,
-      ["border"],
-    );
-    frame.strokes = [solidPaint(compNode.style.border.color, strokeVar)];
-    var strokeWeightVar = findFloatVariable(
-      compNode.style.border.width,
-      "border/width",
-      lookups,
-    );
-    setScalar(
-      frame,
-      "strokeWeight",
-      compNode.style.border.width,
-      strokeWeightVar,
-    );
-    frame.strokeAlign = "INSIDE";
-  }
+  setBorders(frame, compNode.style.border, lookups, theme);
 
   for (var i = 0; i < compNode.children.length; i++) {
     var child = await buildNode(compNode.children[i], lookups, theme);
