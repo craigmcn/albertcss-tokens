@@ -60,11 +60,19 @@ had to be reverse-engineered back into CSS. Two steps, since the extractor needs
    - **Batch**, for a whole section's worth of variants/groups in one page load — see
      `component-configs/buttons.json` for a worked example (outlined/dark/sizes/plain groups/radio
      group/checkbox group):
+
      ```
      yarn extract-component --config component-configs/buttons.json
      ```
+
      A config is `{ "name", "source", "out", "targets": [{ "name", "selector" }, ...] }`; each target
      becomes one named group in the output. `--source` on the CLI overrides the config's `source`.
+
+     Config `source` paths are relative, resolved against this repo's root, on the convention that
+     `albertcss` is checked out as a **sibling directory** (e.g. `../albertcss/dist/index.html`,
+     matching `active_projects.md`'s repo layout under `~/Web/`) — run `yarn extract-component` from
+     the repo root, not a subdirectory. If your checkout doesn't follow that layout, pass `--source`
+     on the CLI to override rather than editing the committed config.
 
    Either mode renders the page in headless Chromium and walks the DOM under each selector, recording
    layout (Auto Layout–relevant: flex direction/gap/alignment, padding, border-radius) and computed
