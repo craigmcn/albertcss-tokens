@@ -318,6 +318,25 @@ the eventual **order** is decided now, so it's not an open question again later:
    review actually earns its cost against a team, not a solo contributor already checking Storybook
    by hand.
 
+## CI: workflow added, branch ruleset blocked on the private-repo Pro gate
+
+Decided 2026-09-11 (issue #18). `.github/workflows/test.yml` runs on push to `main` and on all PRs:
+`format:check` → `lint` → `typecheck` → `build` (tokens) → `build-storybook`, matching the pattern in
+`active_projects.md`. No `test` step yet — issue #19 (test suite) is still deferred, nothing to run.
+`.github/CODEOWNERS` (`* @craigmcn`) added alongside it.
+
+The branch **ruleset** half of the usual pattern (1 required code-owner review, stale-review dismissal,
+status check required, no force-push/delete) is not applied here, unlike the public repos in
+`active_projects.md` — both the rulesets API and the classic branch-protection API return "Upgrade to
+GitHub Pro or make this repository public" for this repo specifically, because it's **private** and
+those features are gated behind GitHub Pro for private repos (free on public ones, which is why
+`colours`/`sudoku`/etc. have it). Confirmed via `gh api repos/craigmcn/albertcss-tokens/rulesets` and
+`.../branches/main/protection`, both 403.
+
+Decision: ship the CI workflow now, leave the ruleset out rather than make the repo public or pay for
+Pro just to unlock it. Revisit if/when the repo goes public or a Pro upgrade happens for other reasons —
+not worth a standalone future issue on its own.
+
 ## Figma Dev Mode handoff
 
 Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic
