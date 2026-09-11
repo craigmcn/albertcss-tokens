@@ -1,0 +1,182 @@
+/*
+ * Ported from albertcss's _alerts.scss (default/info/success/danger/warning,
+ * sm size — see docs/components/alert.md for what's deliberately out of
+ * scope: the "-overlay" variant and the DOM-removal vs. hide distinction of
+ * `alert--removable`, both replaced by React's own render/dismiss model).
+ */
+.alert {
+  align-items: flex-start;
+  background-color: light-dark(
+    var(--color-semantic-alert-default-bg),
+    var(--color-dark-mode-semantic-alert-default-bg)
+  );
+  border: solid 1px
+    light-dark(
+      var(--color-semantic-alert-default-border),
+      var(--color-dark-mode-semantic-alert-default-border)
+    );
+  border-radius: var(--radius-md);
+  color: light-dark(
+    var(--color-semantic-alert-default-text),
+    var(--color-dark-mode-semantic-alert-default-text)
+  );
+  display: flex;
+  justify-content: space-between;
+  /* Vertical padding is font-relative (0.5em) in the source, not the rem-based
+   * spacing scale — kept as a literal for that reason, see spacing.json. */
+  padding: 0.5em var(--spacing-2);
+}
+
+.alert__text {
+  line-height: 1.6;
+  margin-right: auto;
+  padding: 0.25em 0;
+}
+
+.alert__text > *:last-child {
+  margin-bottom: 0;
+}
+
+.alert__icon {
+  margin-right: 0.5em;
+  opacity: 0.5;
+}
+
+.alert__close {
+  align-self: baseline;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  margin-left: auto;
+  opacity: 0.5;
+  outline: none;
+  padding: 0;
+}
+
+.alert__close:focus,
+.alert__close:hover {
+  opacity: 1;
+}
+
+.alert__close:focus {
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-alert-default-focus-ring),
+      var(--color-dark-mode-semantic-alert-default-focus-ring)
+    );
+}
+
+.alert a {
+  color: inherit;
+  font-weight: bold;
+}
+
+.alert a:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-alert-default-focus-ring),
+      var(--color-dark-mode-semantic-alert-default-focus-ring)
+    );
+}
+
+.alert--info {
+  border-color: light-dark(
+    var(--color-semantic-alert-info-border),
+    var(--color-dark-mode-semantic-alert-info-border)
+  );
+  color: light-dark(
+    var(--color-semantic-alert-info-text),
+    var(--color-dark-mode-semantic-alert-info-text)
+  );
+}
+
+.alert--info a:focus,
+.alert--info .alert__close:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-alert-info-focus-ring),
+      var(--color-dark-mode-semantic-alert-info-focus-ring)
+    );
+}
+
+.alert--success {
+  border-color: light-dark(
+    var(--color-semantic-alert-success-border),
+    var(--color-dark-mode-semantic-alert-success-border)
+  );
+  color: light-dark(
+    var(--color-semantic-alert-success-text),
+    var(--color-dark-mode-semantic-alert-success-text)
+  );
+}
+
+.alert--success a:focus,
+.alert--success .alert__close:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-alert-success-focus-ring),
+      var(--color-dark-mode-semantic-alert-success-focus-ring)
+    );
+}
+
+.alert--danger {
+  border-color: light-dark(
+    var(--color-semantic-alert-danger-border),
+    var(--color-dark-mode-semantic-alert-danger-border)
+  );
+  color: light-dark(
+    var(--color-semantic-alert-danger-text),
+    var(--color-dark-mode-semantic-alert-danger-text)
+  );
+}
+
+.alert--danger a:focus,
+.alert--danger .alert__close:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-alert-danger-focus-ring),
+      var(--color-dark-mode-semantic-alert-danger-focus-ring)
+    );
+}
+
+.alert--warning {
+  border-color: light-dark(
+    var(--color-semantic-alert-warning-border),
+    var(--color-dark-mode-semantic-alert-warning-border)
+  );
+  color: light-dark(
+    var(--color-semantic-alert-warning-text),
+    var(--color-dark-mode-semantic-alert-warning-text)
+  );
+}
+
+.alert--warning a:focus,
+.alert--warning .alert__close:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-alert-warning-focus-ring),
+      var(--color-dark-mode-semantic-alert-warning-focus-ring)
+    );
+}
+
+.alert--sm {
+  padding: 0 var(--spacing-2);
+}
+
+.alert--sm .alert__text {
+  line-height: normal;
+}
+
+.alert--sm .alert__icon {
+  margin-right: 0.25em;
+}
+
+.alert--sm .alert__icon,
+.alert--sm .alert__close {
+  margin-top: 0.125em;
+  opacity: 0.75;
+}

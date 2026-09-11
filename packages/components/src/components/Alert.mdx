@@ -1,0 +1,98 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as AlertStories from "./Alert.stories";
+
+<Meta of={AlertStories} />
+
+# Alert
+
+Third component built through the process in `docs/DESIGN_PROCESS.md`. Ported from albertcss's
+`_alerts.scss`, scoped down (see "Out of scope" below).
+
+Not built in Figma yet — see `docs/components/alert.md`'s "Figma" section.
+
+<Canvas of={AlertStories.AllVariants} />
+
+## Props
+
+<Controls of={AlertStories.Default} />
+
+## Variants
+
+| Variant   | Figma variable(s)                                                                         |
+| --------- | ----------------------------------------------------------------------------------------- |
+| `default` | `semantic/alert/default/*` + shared `semantic/surface/default`, `semantic/border/default` |
+| `info`    | `semantic/alert/info/*`                                                                   |
+| `success` | `semantic/alert/success/*`                                                                |
+| `danger`  | `semantic/alert/danger/*`                                                                 |
+| `warning` | `semantic/alert/warning/*`                                                                |
+
+Each variant binds `border`/`text`/`focusRing` — see `packages/tokens/tokens/color.json`'s
+`color.semantic.alert` tree for the exact token names. `alert.default.bg` is a single shared value
+across every variant, not per-variant.
+
+**New this component**: `semantic.focusRing.{danger,info,success,warning}` are shared semantic
+tokens — Button's and Alert's per-variant focus-ring values were byte-for-byte identical for those
+four variants, so both now alias the same token instead of duplicating it. Alert's `default` focus
+ring stays its own token, since it's a genuinely different value from Button's `default` focus
+ring (grey-800- vs. grey-700-based).
+
+## States
+
+Alert has one interactive element — the optional close button. Everything else is static, driven by
+the variant table above.
+
+## Responsive behavior
+
+No change across breakpoints — matches albertcss (aside from the out-of-scope `alert--overlay`
+variant).
+
+## Accessibility
+
+- **Focus order**: not itself focusable; the optional close button and any links inside follow
+  normal DOM order.
+- **ARIA role**: `role="alert"` by default — overridable via the standard `role` prop.
+- **Contrast requirements**: not yet formally checked against WCAG AA for every variant pairing —
+  the a11y addon (`@storybook/addon-a11y`) runs against every story here; check its panel.
+- **Keyboard interaction**: the close button is a native `<button>` — no custom key handling.
+
+## Using outside React
+
+`Alert.tsx` is a thin wrapper — it renders a `<div class="alert alert--{variant}" role="alert">`
+with an optional `.alert__icon`, an always-present `.alert__text`, and an optional `.alert__close`
+button. All styling lives in plain `Alert.css` (no React):
+
+1. Load both stylesheets, in this order:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Alert.css" />
+   ```
+2. Set `color-scheme: light dark;` on `:root` — same requirement as Button/Card, not bundled into
+   `Alert.css` itself.
+3. Apply classes directly:
+   ```html
+   <div class="alert alert--info" role="alert">
+     <div class="alert__icon"><!-- your icon markup --></div>
+     <div class="alert__text">Informational message</div>
+     <button type="button" class="alert__close" aria-label="Close">
+       &times;
+     </button>
+   </div>
+   ```
+   - Base class: `alert` (always).
+   - Variant: `alert--{default|info|success|danger|warning}` — `alert--default` isn't a real CSS
+     rule (same no-op pattern as Button's `button--base`).
+   - Size: `alert--sm` is the only size modifier (no `alert--base`, same no-op pattern).
+   - `.alert__icon` and `.alert__close` are optional structural classes; `.alert__text` is always
+     present.
+
+## Out of scope for this pass
+
+- The `alert--overlay` variant (positioned/fixed-width overlay banner)
+- albertcss's `alert--removable` class and vanilla-JS close handler — replaced by a single
+  `onClose` callback; React's conditional rendering already covers hide-vs-remove
+- A bundled close icon — renders a plain `&times;` character, matching Button/Card's no-icon-dependency
+  pattern
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19).
