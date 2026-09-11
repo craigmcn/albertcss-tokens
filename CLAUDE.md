@@ -125,3 +125,8 @@ from another one, like the button-group border-collapse offset) versus when it s
   (issue #11) — the CSS underneath each component has no React coupling and is already usable from
   any framework, same as albertcss itself; no web-components compile target investment until an
   actual non-React consumer exists. See `docs/DESIGN_PROCESS.md` ("Component framework scope").
+- CI added 2026-09-11 (issue #18): `.github/workflows/test.yml` (format:check → lint → typecheck →
+  build → build-storybook) + `.github/CODEOWNERS`. The usual branch-ruleset half of this pattern is
+  **not** applied — this repo is private, and branch protection is gated behind GitHub Pro for
+  private repos (free only on public repos, unlike `colours`/`sudoku`). See `docs/DESIGN_PROCESS.md`
+  ("CI: workflow added, branch ruleset blocked on the private-repo Pro gate").
