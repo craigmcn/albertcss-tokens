@@ -1,0 +1,11 @@
+{
+  "name": "cards",
+  "source": "/Users/craigmcnaughton/Web/albertcss/dist/index.html",
+  "out": "figma-import",
+  "targets": [
+    {
+      "name": "colors",
+      "selector": "#cards > .flex.flex--grid:has(.card--primary):not(:has(.card--primary-dark)) > .card"
+    }
+  ]
+}

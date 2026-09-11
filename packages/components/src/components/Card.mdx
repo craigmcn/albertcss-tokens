@@ -1,0 +1,93 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as CardStories from "./Card.stories";
+
+<Meta of={CardStories} />
+
+# Card
+
+Second component built through the process in `docs/DESIGN_PROCESS.md`. Ported from albertcss's
+`_cards.scss`, scoped down (see "Out of scope" below).
+
+**[View in Figma](https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?node-id=66-1924)**
+— the canonical place to see this component's design, bound to the same tokens as the code below.
+
+<Canvas of={CardStories.AllVariants} />
+
+## Props
+
+<Controls of={CardStories.Default} />
+
+## Variants
+
+| Variant     | Figma variable(s)                                                                                                 |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `default`   | `semantic/card/default/*` + shared `semantic/surface/default`, `semantic/text/default`, `semantic/border/default` |
+| `primary`   | `semantic/card/primary/*`                                                                                         |
+| `secondary` | `semantic/card/secondary/*`                                                                                       |
+| `danger`    | `semantic/card/danger/*`                                                                                          |
+| `info`      | `semantic/card/info/*`                                                                                            |
+| `success`   | `semantic/card/success/*`                                                                                         |
+| `warning`   | `semantic/card/warning/*`                                                                                         |
+
+Each variant binds `border`/`titleBg`/`titleText` — see `packages/tokens/tokens/color.json`'s `color.semantic.card`
+tree for the exact token names. `card.bg` (the outer card background) is a single shared value
+across every variant, not per-variant.
+
+**New this component**: `semantic/surface/default`, `semantic/text/default`, `semantic/border/default`
+are shared semantic tokens (not nested under `button` or `card`) — Button's `default` variant and
+Card's `default` variant needed the identical light/dark swap values, so `button.default.{bg,text,border}`
+now alias these shared tokens too, rather than duplicating them under a `card`-only namespace.
+
+## States
+
+Card isn't interactive — no hover/focus/active states exist in albertcss's source. Its background,
+border, title background, and title text all come from the variant table above; there's no state
+beyond that.
+
+## Responsive behavior
+
+No change across breakpoints — matches albertcss (cards aren't breakpoint-dependent).
+
+## Accessibility
+
+- **Focus order**: not itself focusable; interactive content placed inside follows normal DOM order.
+- **ARIA role**: plain `<div>` — a visual grouping, not a landmark or widget. `Card` renders whatever
+  `title` is given as-is; wrap it in an actual heading element yourself if it should be announced as
+  one — the right heading level depends on the surrounding page, which `Card` doesn't know.
+- **Contrast requirements**: not yet formally checked against WCAG AA for every variant pairing —
+  the a11y addon (`@storybook/addon-a11y`) runs against every story here; check its panel.
+- **Keyboard interaction**: none — not an interactive element itself.
+
+## Using outside React
+
+`Card.tsx` is a thin wrapper — it renders a `<div class="card card--{variant}">` with an optional
+`.card__title` and a `.card__body`. All styling lives in plain `Card.css` (no React):
+
+1. Load both stylesheets, in this order:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Card.css" />
+   ```
+2. Set `color-scheme: light dark;` on `:root` — same requirement as Button, not bundled into
+   `Card.css` itself.
+3. Apply classes directly:
+   ```html
+   <div class="card card--primary">
+     <div class="card__title"><h3>Card title</h3></div>
+     <div class="card__body">Body content.</div>
+   </div>
+   ```
+   - Base class: `card` (always).
+   - Variant: `card--{default|primary|secondary|danger|info|success|warning}` — `card--default`
+     isn't a real CSS rule (same no-op pattern as Button's `button--base`).
+   - `.card__title` and `.card__body` are optional structural classes — omit `.card__title` for a
+     title-less card.
+
+## Out of scope for this pass
+
+- The `--dark` forced-dark-style variant (same distinct-from-color-scheme-dark-mode concept
+  excluded from Button)
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19).
