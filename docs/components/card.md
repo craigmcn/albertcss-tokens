@@ -23,7 +23,7 @@ https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?nod
 | `success`   | `semantic/card/success/*`                                                                                         |
 | `warning`   | `semantic/card/warning/*`                                                                                         |
 
-Each variant binds `border`/`titleBg`/`titleText` — see `tokens/color.json`'s `color.semantic.card`
+Each variant binds `border`/`titleBg`/`titleText` — see `packages/tokens/tokens/color.json`'s `color.semantic.card`
 tree for the exact token names. `card.bg` (the outer card background) is a single shared value
 across every variant, not per-variant.
 
