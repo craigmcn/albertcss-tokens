@@ -1,6 +1,6 @@
 {
   "name": "buttons",
-  "source": "/Users/craigmcnaughton/Web/albertcss/dist/index.html",
+  "source": "../albertcss/dist/index.html",
   "out": "figma-import",
   "targets": [
     {
