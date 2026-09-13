@@ -99,12 +99,31 @@ function extractTree(rootSelector) {
     return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
   }
 
+  // `inline-block` is included alongside plain `inline` because albertcss's
+  // own `code { display: inline-block; }` (_base.scss) is exactly this case
+  // in practice — a small inline badge inside a sentence, not a standalone
+  // layout block. `inline-flex` is deliberately excluded: nothing in this
+  // codebase uses it for inline text content, and folding a flex container's
+  // own children into a flat string would be a much bigger loss.
+  function isInlineDisplay(el) {
+    const display = getComputedStyle(el).display;
+    return display === "inline" || display === "inline-block";
+  }
+
+  // Figma text nodes can't hold per-run rich styling, so an inline `<code>`/
+  // `<a>` inside a sentence (e.g. Alert's "...using `alert--sm` modifier")
+  // flattens into the surrounding plain text instead of becoming its own
+  // sibling frame — see "Known limitations" in figma-plugin/README.md.
   function directText(el) {
     let text = "";
     el.childNodes.forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) text += node.textContent;
+      if (node.nodeType === Node.TEXT_NODE) {
+        text += node.textContent;
+      } else if (node.nodeType === Node.ELEMENT_NODE && isInlineDisplay(node)) {
+        text += node.textContent;
+      }
     });
-    text = text.trim();
+    text = text.replace(/\s+/g, " ").trim();
     return text || null;
   }
 
@@ -112,6 +131,14 @@ function extractTree(rootSelector) {
   // display:none/visibility:hidden, zero-opacity, a zero-area box, and the
   // clip-path sr-only trick (`.button-group__input`'s `clip-path: inset(50%)`)
   // used to hide native radio/checkbox inputs behind styled labels.
+  //
+  // Either dimension being zero (not just both) counts as hidden — an icon
+  // wrapper with real height (from flex cross-axis stretch) but zero width
+  // is just as invisible as a 0x0 box. This matters in practice for Font
+  // Awesome icons specifically: the kit script is domain-restricted and
+  // 404s when loaded from a local extraction server, so `<i class="fa-...">`
+  // never gets swapped for its sized SVG and stays at its intrinsic
+  // (zero) width — see "Known limitations" in figma-plugin/README.md.
   function isVisuallyHidden(el) {
     const cs = getComputedStyle(el);
     if (cs.display === "none") return true;
@@ -119,7 +146,7 @@ function extractTree(rootSelector) {
     if (parseFloat(cs.opacity) === 0) return true;
     if (cs.clipPath && cs.clipPath !== "none") return true;
     const rect = el.getBoundingClientRect();
-    if (rect.width === 0 && rect.height === 0) return true;
+    if (rect.width === 0 || rect.height === 0) return true;
     return false;
   }
 
@@ -170,7 +197,7 @@ function extractTree(rootSelector) {
     );
 
     const visibleChildren = Array.from(el.children).filter(
-      (child) => !isVisuallyHidden(child),
+      (child) => !isVisuallyHidden(child) && !isInlineDisplay(child),
     );
     const isFlex = cs.display.indexOf("flex") !== -1;
     const isColumn = cs.flexDirection === "column";
@@ -236,7 +263,7 @@ function extractTree(rootSelector) {
 // the attribute stuck at whatever it was on first load.
 async function extractForTheme(page, sourceUrl, theme, targets) {
   await page.emulateMedia({ colorScheme: theme });
-  await page.goto(sourceUrl);
+  await page.goto(sourceUrl, { waitUntil: "networkidle" });
   const results = {};
   for (const target of targets) {
     results[target.name] = await page.evaluate(extractTree, target.selector);

@@ -1,0 +1,11 @@
+{
+  "name": "alerts",
+  "source": "../albertcss/dist/index.html",
+  "out": "figma-import",
+  "targets": [
+    {
+      "name": "variants",
+      "selector": "#alerts .alert"
+    }
+  ]
+}

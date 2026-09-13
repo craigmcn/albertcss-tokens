@@ -23,7 +23,11 @@ export default meta;
 type Story = StoryObj<typeof Alert>;
 
 export const Default: Story = {
-  args: { variant: "default" },
+  args: {
+    variant: "default",
+    size: "sm",
+    children: "Alert message",
+  },
 };
 
 export const Info: Story = {

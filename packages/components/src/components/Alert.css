@@ -48,7 +48,12 @@
   border: none;
   color: inherit;
   cursor: pointer;
-  font: inherit;
+  font-family: inherit;
+  /* albertcss's close button holds a Font Awesome fa-xl icon (1.5em of the
+   * alert's own font-size); matching that scale here so the plain "&times;"
+   * character we render instead (see docs/components/alert.md) reads at the
+   * same visual weight rather than looking undersized. */
+  font-size: 1.5em;
   line-height: 1;
   margin-left: auto;
   opacity: 0.5;

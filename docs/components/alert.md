@@ -12,6 +12,16 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 Not built yet — placeholder per `docs/COMPONENT_CONTRACT_TEMPLATE.md`. Add the frame link here once
 it exists.
 
+Extraction config: `component-configs/alerts.json` (selector `#alerts .alert`, scoped to the Alerts
+gallery — an earlier unscoped `.alert` attempt also pulled in an unrelated alert used as an example
+inside the Spacing section's "Legacy utilities" note). Building this config was also what surfaced
+three real `scripts/extract-component.mjs` bugs, now fixed: inline `<code>`/`<a>` content inside
+`.alert__text` was walked as a separate sibling frame instead of staying part of the sentence (see
+`figma-plugin/README.md`'s "Known limitations"); and Font Awesome icon elements (`.alert__icon`,
+`.alert__close`) captured as empty, zero-content frames instead of being excluded, since the icon
+kit script is domain-restricted and never resolves against a local server — both are now dropped
+from extraction rather than importing as blank space.
+
 ## Variants
 
 | Variant   | Figma variable(s)                                                                         |

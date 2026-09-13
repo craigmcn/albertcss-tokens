@@ -109,7 +109,13 @@ themes: { light: [...], dark: [...] } }] }`.
 **Known limitations:** flex layouts only (block/grid containers fall back to a vertical stack, no real
 grid support); only the resting computed style is captured, not interactive pseudo-states
 (`:hover`/`:focus`/`:active`); system fonts (`system-ui` etc.) aren't installed in Figma so text always
-renders in Inter instead.
+renders in Inter instead; an inline `<code>`/`<a>` inside a sentence (e.g. Alert's "...using
+`alert--sm` modifier") flattens into the surrounding plain text rather than keeping its own styling,
+since a single Figma text node can't hold per-run rich formatting; Font Awesome icons never appear —
+albertcss's icon kit script is domain-restricted (allowlisted to `albertcss.craigmcn.com`) and 404s
+when requested from the extractor's local server, so any element whose only content is a Font Awesome
+glyph (an alert's icon, its close button) renders with zero width and is dropped entirely rather than
+importing as an empty frame — add the glyph by hand in Figma after import.
 
 ## Workflow
 
