@@ -110,35 +110,45 @@ props, descriptions, examples ([docs](https://storybook.js.org/docs/ai/mcp/overv
 "org-wide design system" portfolio piece this matters: the system is usable by people in Figma and
 Storybook, and by their AI tools through Figma MCP and Storybook MCP.
 
-## Decisions needed from the product owner
+## Product owner decisions (2026-12-04)
 
-These block or shape later phases. My recommendation is first in each.
+1. **Figma: done.** Professional plan, one Full seat.
+2. **Repo shape: this repo becomes Albert CSS.** Add `packages/css`, a framework-agnostic CSS build
+   generated from tokens. Publish it as `albertcss@1.0.0` on npm. The name is unclaimed today: 0.x
+   was only ever released through the CDN, so its version history lives in git tags and
+   `versions.json`, not on npm. Archive the old `albertcss` repo with a pointer here, and rename this
+   repo to `albertcss` at release.
+3. **CDN: pin to major, minor or exact version, and patches never break.** This builds on what
+   albertcss's release workflow already does on `albertcss.craigmcn.com` (gh-pages): an immutable
+   `/vX.Y.Z/` path for each release, SRI hashes, and a `versions.json` index. 1.0 adds two moving
+   aliases:
 
-1. **Buy Figma Professional, one Full seat.** Needed before Phase 0 can start.
-2. **The end-state repo shape**, still open since 2026-09-04. Recommendation: **this repo becomes
-   Albert CSS.** Add `packages/css`, a framework-agnostic CSS build generated from tokens. At 1.0,
-   publish it as `albertcss@1.0.0` so the existing package name keeps its version history. Archive the
-   old `albertcss` repo with a pointer here, and rename this repo to `albertcss` at release. The
-   alternative, moving this pipeline into the old repo, means retrofitting Yarn workspaces, Storybook and
-   CI into a Gulp project for no gain.
-3. **CDN compatibility.** About 12 of your apps load `https://www.craigmcn.com/albertcss/` directly, so
-   a 1.0 that renames classes would break them without warning. Recommendation: serve 1.0 at a
-   versioned path (`/albertcss/1/`), freeze the current URL at 0.18, and move apps over one by one as
-   part of Phase 6.
-4. **Vanilla JS behaviours.** albertcss ships JS for accordion, dropdown, modal, tabs, tooltip, popover,
-   dark mode and the menu toggle. Recommendation: **replace JS with native HTML where the platform now
-   does the job**: `<dialog>` for modals, `<details name="…">` for exclusive accordions, the Popover
-   API for dropdowns, tooltips and popovers, and CSS anchor positioning if it's Baseline by then. Keep a
-   small `packages/behaviors` for the rest (tabs' arrow-key roving focus, dark-mode toggle). This cuts
-   code we'd otherwise have to test and document twice (vanilla and React).
-5. **Make the repo public before 1.0.** A portfolio piece has to be viewable. Being public also gives
-   free branch rulesets and free Actions minutes, which closes the "ruleset blocked on Pro" note in
-   `DESIGN_PROCESS.md`. Scan history for secrets first, as we did for the other repos.
-6. **Fonts in Figma.** Recommendation: choose one real webfont (or keep the system stack and accept
-   Inter in Figma) and record it as a token decision, rather than leaving it as an extractor quirk.
-7. **Which utilities survive.** albertcss has 12 utility partials. Recommendation: keep only the ones
-   that map 1:1 to tokens (spacing, colour, text, display/flex/grid basics) and cut the rest. Every
-   utility is public API we'd have to keep stable after 1.0.
+   | URL                          | Moves when                | SRI | Use it for                          |
+   | ---------------------------- | ------------------------- | --- | ----------------------------------- |
+   | `/v1/css/albert.min.css`     | any 1.x release           | No  | Apps that want features and fixes   |
+   | `/v1.2/css/albert.min.css`   | 1.2.x patch releases only | No  | Apps that want fixes only (default) |
+   | `/v1.2.3/css/albert.min.css` | never                     | Yes | Apps that need byte-for-byte stable |
+   - SRI can only go on exact-version URLs, because the files behind an alias change.
+   - The root URL (`/css/albert.min.css`) and the legacy `www.craigmcn.com/albertcss/` stay
+     **frozen at the last 0.x release.** Otherwise 1.0 would reach every app that uses them, all at once.
+   - **How patch and minor releases are kept non-breaking** (Phase 5 and Phase 6). The release is
+     blocked if any of these fail:
+     - **Public API diff.** CI extracts token names, class names, `data-` attributes and React props,
+       and diffs them against the last release. Removing or renaming anything needs a major
+       changeset. Additions need at least a minor one.
+     - **Visual regression.** Every story is screenshotted. Any pixel change in a patch release fails
+       unless it's the bug being fixed.
+     - **Changesets bump type** must match what the two checks above found.
+
+4. **JS: native HTML first.** Use `<dialog>`, `<details name="…">`, the Popover API, and CSS anchor
+   positioning if it's Baseline by then. Keep a small `packages/behaviors` for the rest (tabs'
+   arrow-key roving focus, dark-mode toggle).
+5. **Go public once Alert, Button and Card are cleaned up.** Scan history for secrets first. This
+   also unlocks branch rulesets.
+6. **Fonts: Inter in Figma for now.** CSS keeps the system font stack, and Figma shows Inter. The
+   difference is accepted and noted on each component's Figma page. May change later.
+7. **Utilities: keep only those that map 1:1 to tokens** (spacing, colour, text, display/flex/grid
+   basics). Cut the rest.
 
 ## Phases
 
@@ -243,7 +253,7 @@ Batches, ordered so dependencies come first:
 
 1. Atoms: form controls, badge, text
 2. Static molecules: button group, form field, lists
-3. Overlay molecules: tooltip, popover, dropdown (needs decision 4)
+3. Overlay molecules: tooltip, popover, dropdown (native Popover API, decision 4)
 4. Organisms: modal, tabs, accordion, table, navigation
 5. Templates and the kitchen-sink page
 
@@ -294,5 +304,5 @@ canvas may move to usage-based pricing after its beta; we'll check monthly.
 | 200 calls/day MCP limit                    | Build in batches. `generate_figma_design` is exempt from the limit                            |
 | Code Connect blocked on Professional       | Treat it as optional for 1.0. The Inspect panel's variable names already give a handoff route |
 | Write to canvas becomes paid (usage-based) | Most components will be built by then. Watch Figma's announcements                            |
-| 1.0 breaks the apps that use the CDN       | Versioned CDN path and staged migration (decision 3)                                          |
+| 1.0 breaks the apps that use the CDN       | Root URL frozen at 0.x, pinned 1.x paths, staged migration (decision 3)                       |
 | Scope creep from "best practice" tooling   | Anything not in "Done for 1.0" goes to a post-1.0 milestone on the board                      |
