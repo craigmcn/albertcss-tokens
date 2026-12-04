@@ -2,12 +2,13 @@
   "name": "@albertcss/tokens",
   "version": "0.1.0",
   "private": true,
-  "description": "Design tokens for Albert CSS — DTCG source, compiled to CSS custom properties via Style Dictionary.",
+  "description": "Design tokens for Albert CSS \u2014 DTCG source, compiled to CSS custom properties via Style Dictionary.",
   "type": "module",
   "scripts": {
-    "build": "style-dictionary build --config style-dictionary.config.js"
+    "validate": "node scripts/validate-tokens.js",
+    "build": "yarn validate && style-dictionary build --config style-dictionary.config.js"
   },
   "devDependencies": {
-    "style-dictionary": "^4.4.0"
+    "style-dictionary": "^5.8.0"
   }
 }

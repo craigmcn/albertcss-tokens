@@ -1,8 +1,8 @@
 {
   "breakpoint": {
-    "sm": { "$type": "dimension", "$value": "544px" },
-    "md": { "$type": "dimension", "$value": "768px" },
-    "lg": { "$type": "dimension", "$value": "1012px" },
-    "xl": { "$type": "dimension", "$value": "1280px" }
+    "sm": { "$type": "dimension", "$value": { "value": 544, "unit": "px" } },
+    "md": { "$type": "dimension", "$value": { "value": 768, "unit": "px" } },
+    "lg": { "$type": "dimension", "$value": { "value": 1012, "unit": "px" } },
+    "xl": { "$type": "dimension", "$value": { "value": 1280, "unit": "px" } }
   }
 }

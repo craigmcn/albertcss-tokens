@@ -36,6 +36,14 @@ each new component rather than pre-building semantic tokens speculatively.
    below).
 3. Only after the Variable exists in Figma can a designer bind to it.
 
+Values use DTCG 2025.10 shapes (#50): colours as
+`{ "colorSpace": "srgb", "components": [r, g, b], "alpha": 0.5, "hex": "#rrggbb" }` with channels
+from 0 to 1 (`alpha` only when it isn't 1), dimensions as `{ "value": 0.5, "unit": "rem" }` (`px` or
+`rem`), durations as `{ "value": 150, "unit": "ms" }`. Aliases stay `"{color.primary}"`. Values with
+no 2025.10 shape yet (shadows, easing keywords, `50%`) are typed `string` for now. `yarn build` runs
+`packages/tokens/scripts/validate-tokens.js` first, which fails on a wrong shape, a hex that doesn't
+match its components, or an alias to a missing token or one of another type.
+
 No token round-trips from Figma back to code (see CLAUDE.md — Tokens Studio's paid tier was
 rejected). If a value is explored in Figma first, it gets ported back into `packages/tokens/tokens/*.json` by
 hand and the plugin re-run.

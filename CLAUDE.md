@@ -120,6 +120,8 @@ from another one, like the button-group border-collapse offset) versus when it s
 - DTCG token format (`$type`/`$value`) chosen over a flatter custom JSON shape because it's what Style
   Dictionary v4 (and Tokens Studio, had it been used) consume natively — avoids writing a translation
   layer, and keeps the door open to Tokens Studio later without reshaping the source files.
+- Style Dictionary v5 and DTCG 2025.10 value shapes (colour and dimension objects), 2026-12-04 (#50):
+  Figma's native variable import accepts only these. `validate-tokens.js` checks them on every build.
 - Token values are direct ports of `albertcss`'s `_variables.scss` (not `_root.scss`'s semantic/light-dark
   pairs) — this repo starts at the primitive-token layer; semantic tokens (e.g. `bodyBg`, `focusShadow`
   light/dark pairs) are a later layer once the primitive sync is proven out.
