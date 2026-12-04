@@ -291,6 +291,20 @@ bound, Code Connect mapped (if available), and an MDX doc page.
 - Portfolio case study: a write-up of the token → Figma → Storybook → release lifecycle, linking to
   the public repo, Storybook and the Figma community file.
 
+## Carried over from storybook-lab (retired 2026-12-04)
+
+`storybook-lab` was a Storybook feature testbed. It was deleted once this repo covered its purpose.
+What it had that this plan didn't:
+
+| Item                                                                                | Where it went                             |
+| ----------------------------------------------------------------------------------- | ----------------------------------------- |
+| Theme toolbar global + `data-theme` decorator, mirrored onto `body`                 | #83 (new, pairs with #54)                 |
+| `@storybook/addon-vitest` running every story as a test (`test.projects` split)     | #19 comment                               |
+| `a11y.test: "error"` to fail CI on axe violations; `eslint-plugin-jsx-a11y`         | #73 comment                               |
+| Hand-written Introduction MDX page and contributor onboarding doc                   | #75 comment                               |
+| Generic `Table<T>` story typing, mobile-viewport stories, Modal focus/Escape `play` | #66 comment                               |
+| Toast with a `role="status"` live region and enter animation                        | Post-1.0 candidate (not on the demo page) |
+
 ## Rough timeline and cost
 
 About 14 to 18 weeks of part-time work if PO reviews happen within a few days. The component port is
