@@ -70,6 +70,15 @@ the Atomic Design mapping between Figma and Storybook, the component contract te
 Drafted 2026-09-04, before the semantic token tier or Storybook exist — the doc's "Open items" section
 tracks what it still assumes.
 
+## Road to 1.0.0
+
+`docs/ROADMAP-1.0.md` (2026-12-04) is the plan from albertcss `0.18` to AlbertCSS `1.0.0`. It covers
+what 1.0 promises as public API, the research that reverses earlier free-plan workarounds (Figma
+Professional plus the Figma MCP server's `use_figma` writes, DTCG 2025.10, Style Dictionary v5,
+Storybook MCP), the PO decisions (all seven made 2026-12-04, including the pinned major/minor/exact CDN scheme), and the phases. Delivery order: Alert is the
+pilot through the new process, then Button and Card are reworked, then the remaining atoms and
+molecules. Figma Professional (one Full seat) was bought 2026-12-04, so the free-plan workarounds in "Chosen approach" below (split Light/Dark collections, no MCP writes) are now due to be replaced.
+
 ## Open work — tracked in the GitHub Project
 
 As of 2026-09-04, outstanding work is tracked as GitHub Issues on this repo's

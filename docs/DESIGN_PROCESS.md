@@ -162,6 +162,11 @@ sides. Templates and pages are Figma-only compositions — not componentized in 
 | Organisms         | Sections (Nav, Data table)                              | Composed components                                                     |
 | Templates / Pages | Figma pages                                             | — (app-level, not built here)                                           |
 
+**Navigation names (decided 2026-12-04, see `docs/ROADMAP-1.0.md`):** the levels above stay the
+classification model, but the Storybook sidebar and Figma pages group by plain names instead:
+Foundations (tokens), Components (atoms and molecules), Patterns (organisms), Layouts (templates),
+Examples (pages). Story titles move to these groups as each component is reworked.
+
 Component and variant/prop names must match exactly between the Figma library and Storybook
 (e.g. "Button / variant=primary / state=disabled" in both places).
 
