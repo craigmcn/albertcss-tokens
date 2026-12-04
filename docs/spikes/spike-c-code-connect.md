@@ -5,13 +5,15 @@ Run 2026-12-04 for #47. Sandbox file:
 Compare with [Spike A](spike-a-use-figma-alert.md) and [Spike B](spike-b-generate-figma-design.md).
 Feeds the Phase 0 ADR.
 
-**Result so far: the MCP route is rejected, and the UI and CLI routes are still to test.** Figma
-answered on the forum (2026-12-04): "On the Professional plan, creating Code Connect connections
-with MCP is not supported at this time. You can create connections through the Code Connect UI or
-the CLI for Professional teams. Figma MCP can then use those active connections, but it currently
-doesn't support creating them." So the rejection below applies to `add_code_connect_map` only.
+**Result: works on Professional through the CLI. Only the MCP server can't create mappings.**
+The CLI published a template for the Alert component set, and Dev Mode and the MCP server both read
+it back with correct snippets for every variant. Figma's forum answer (2026-12-04) explains the
+first attempt's rejection: "On the Professional plan, creating Code Connect connections with MCP is
+not supported at this time. You can create connections through the Code Connect UI or the CLI for
+Professional teams. Figma MCP can then use those active connections, but it currently doesn't
+support creating them."
 
-## What was tried
+## First attempt: MCP (rejected)
 
 The mapping target was the Alert component set from Spike A (`2003:62`). Button has no component
 in the sandbox, only frames made by the extractor, so it couldn't be mapped. Alert has the same
@@ -31,29 +33,45 @@ Error from step 4:
 
 4 tool calls, no changes to the Figma file.
 
-## Next: the CLI and UI routes
+## Second attempt: CLI (works)
 
-Both need the Alert component published to a team library first. The template is ready:
-`packages/components/src/components/Alert.figma.ts` (parserless, maps all six Figma properties)
-with `packages/components/figma.config.json`. The CLI needs a personal access token with the
-Code Connect write scope; the forum thread said that scope was missing on Professional, so check
-for it when creating the token.
+1. Wrote a parserless template, `packages/components/src/components/Alert.figma.ts`, mapping all six
+   Figma properties, plus `packages/components/figma.config.json`. `tsconfig.app.json` excludes
+   `*.figma.ts`, since the `figma` module only exists in Figma's template runtime.
+2. `npx @figma/code-connect connect parse` (CLI 2.1.1): valid, `isParserless: true`.
+3. Published the sandbox file as a library, and created a personal access token.
+4. `npx @figma/code-connect connect publish`: uploaded. The CLI also reported:
 
-## Fallback if the CLI and UI also fail (proposed for the ADR)
+   > Code Connect active selection set. Library: Albert CSS Design System (Copy). Framework: React.
+   > If this wasn't intentional, a plan admin can change the active library and framework in
+   > Figma's Code Connect settings.
 
-The roadmap already decided to drop Code Connect rather than pay for Organization.
+5. `get_code_connect_map` (MCP, read-only) returned a mapping for all 10 variants. Snippets were
+   right, for example `<Alert variant="info" size="sm">`, and defaults were left out. For a wrapping
+   dismissible instance it gave `<Alert variant="success" onClose={() => {}}>` with the instance's
+   own message. `get_code_connect_suggestions` now reports everything connected.
 
-- **The Figma component description links to the code.** Each component's description names the
-  React component, its source path and its Storybook story. That's free and needs no Dev Mode
-  feature.
-- **Storybook stays the reference for code.** It already shows each prop with live controls.
-- **Matching names and properties.** The Figma properties (`Variant`, `Size`, `Message`,
-  `Dismissible`) map one to one onto the React props (`variant`, `size`, `children`, `onClose`),
-  so a developer can read them across without a mapping file. The build-component skill (#56)
-  should keep that rule.
+So the documented Professional limit is real but different from what the forum thread feared: **one
+active library and one framework per plan**, set by the first publish and changeable by a plan
+admin. The sandbox copy is the active library now. Switch it to the 1.0 library file once that
+exists, and stay with React as the one framework.
+
+## What it means for 1.0 (proposed for the ADR)
+
+- **Keep Code Connect.** The roadmap's fallback (drop it rather than pay for Organization) isn't
+  needed.
+- **Agents write the template, a person publishes it.** The build-component skill (#56) writes
+  `Component.figma.ts` and runs `connect parse`. The publish runs with the token in a person's
+  shell, or in CI with a repository secret, never through MCP.
+- **The Button-and-Card rework and later components** each add a template next to their
+  `.tsx` file. One `connect publish` uploads them all.
+- **Switch the active library** to the 1.0 library file when it's created (Figma's Code Connect
+  settings). The template `url=` comments then point at the new file's node IDs.
+- Keep Figma property names matched to React props anyway (`Variant` → `variant`, `Message` →
+  `children`, `Dismissible` → `onClose`). It keeps the templates simple.
 
 ## Follow-up
 
-- No support ticket needed: Figma's forum answer explains the rejection.
-- Agents can still read connections through MCP once they exist, so a CLI-published mapping
-  serves both Dev Mode and agent workflows.
+- No support ticket needed.
+- Revoke the spike's personal access token, or use a short-lived one for each publish until a CI
+  secret is set up.
