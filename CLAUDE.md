@@ -41,16 +41,21 @@ Pipeline:
 1. **`packages/tokens/tokens/*.json`** — canonical token source, DTCG format (`$type`/`$value`), seeded from Albert CSS's
    actual `_variables.scss` values (colour palette incl. dark-mode pairs, spacing base, border-radius
    scale, font sizes/line-height, breakpoints).
-2. **Style Dictionary** (`packages/tokens/style-dictionary.config.js`) transforms `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css`
-   (CSS custom properties). This is the mechanism that will eventually feed Albert CSS's own
-   `_root.scss` pattern, rather than hand-writing `--primary: #005b99;` again.
-3. **`figma-plugin/`** — a small local Figma plugin (see `figma-plugin/README.md`) that reads the same
-   `packages/tokens/tokens/*.json` and creates/updates Figma Variables across three single-mode collections — "Color",
-   "Color Dark", "Primitives" (Light/Dark as separate collections rather than modes within one, since
-   Figma gates multi-mode collections behind paid plans). Figma components should bind to variables,
-   never to raw hex/px values, so Figma and code cannot silently drift apart.
-4. **One-directional only, for now** — the plugin only pushes code → Figma; there's no automated
-   Figma → GitHub round-trip. See "Rejected: Tokens Studio" below for why, and the manual fallback.
+2. **Style Dictionary v5** (`packages/tokens/style-dictionary.config.js`) builds two outputs:
+   `dist/css/tokens.css` (CSS custom properties) and `dist/figma/` (one DTCG 2025.10 file per Figma
+   mode, via the custom formats in `packages/tokens/figma-export.js`). `scripts/validate-tokens.js`
+   runs first on every build, so in CI too.
+3. **Figma's native variable import** loads `dist/figma/` into the
+   [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library) file:
+   `Primitives` (one mode) and `Color` (Light/Dark modes). A person runs it (UI only); scopes the
+   import loses are reapplied afterwards. Steps: "Importing variables" in `docs/DESIGN_PROCESS.md`.
+   The old `figma-plugin/` sync (split `Color` / `Color Dark` collections) still works on the new
+   value shapes but only serves the sandbox file, and retires with #59.
+4. **Components** are built in the library with the Figma MCP server's `use_figma`, bound to those
+   variables and audited by variable name; **Code Connect** templates (`*.figma.ts`) are published
+   with the CLI. Figma components bind to variables, never to raw values.
+5. **One-directional only** — code → Figma; no automated Figma → GitHub round-trip. See "Rejected:
+   Tokens Studio" below for why, and the manual fallback.
 
 ### Rejected: Tokens Studio for Figma
 
@@ -77,7 +82,21 @@ what 1.0 promises as public API, the research that reverses earlier free-plan wo
 Professional plus the Figma MCP server's `use_figma` writes, DTCG 2025.10, Style Dictionary v5,
 Storybook MCP), the PO decisions (all seven made 2026-12-04, including the pinned major/minor/exact CDN scheme), and the phases. Delivery order: Alert is the
 pilot through the new process, then Button and Card are reworked, then the remaining atoms and
-molecules. Figma Professional (one Full seat) was bought 2026-12-04, so the free-plan workarounds in "Chosen approach" below (split Light/Dark collections, no MCP writes) are being replaced: since #52, Style Dictionary writes `dist/figma/` for Figma's native import into the 1.0 library (Primitives, plus Color with Light/Dark modes); see "Importing variables" in `docs/DESIGN_PROCESS.md`.
+molecules. Figma Professional (one Full seat) was bought 2026-12-04, which replaced the free-plan
+workarounds (split Light/Dark collections, no MCP writes).
+
+Status (2026-12-04, branch `feat/alert-v1`):
+
+- **Done:** Phase 0 spikes A–D (`docs/spikes/`) and their ADR ("ADR: Figma build path for 1.0" in
+  `docs/DESIGN_PROCESS.md`); #50 (Style Dictionary v5, 2025.10 shapes, token validation); #52
+  (Light/Dark modes via native import); the Alert pilot (#41): component set in the library
+  (node `7:21`), Code Connect published, story renamed `Components/Alert`.
+- **Next:** Button and Card reworks (#60, #61) through the same path; the build-component skill
+  (#56, lessons from the pilot are on the issue); text and effect styles (#53); retire the extractor
+  and plugin import panel (#59).
+- **Open questions:** whether re-importing variables keeps component bindings and the reapplied
+  scopes (first real token change will show); Code Connect publishing from CI needs a repository
+  secret, until then a person runs `connect publish` with a short-lived token.
 
 ## Open work — tracked in the GitHub Project
 
@@ -122,6 +141,15 @@ from another one, like the button-group border-collapse offset) versus when it s
   layer, and keeps the door open to Tokens Studio later without reshaping the source files.
 - Style Dictionary v5 and DTCG 2025.10 value shapes (colour and dimension objects), 2026-12-04 (#50):
   Figma's native variable import accepts only these. `validate-tokens.js` checks them on every build.
+  Values with no 2025.10 shape yet (shadows, easing keywords, `50%`) are typed `string` for now.
+- Figma build path (ADR, 2026-12-04, #49): variables by native import, components by `use_figma`,
+  Code Connect by CLI, `generate_figma_design` captures for page references only. Code Connect is
+  kept on Professional: the MCP server can't create mappings, but the CLI can. Professional allows
+  one active Code Connect library (now the AlbertCSS Library) and one framework (React).
+- In the `Color` collection each semantic colour aliases the palette colour it resolves to in that
+  mode, never another semantic colour: matches the CSS, where a token with no dark-mode entry keeps
+  its light value (an alias inside a moded collection follows the mode instead). Cross-collection
+  aliases import by name (`com.figma.aliasData`), no IDs needed.
 - Token values are direct ports of `albertcss`'s `_variables.scss` (not `_root.scss`'s semantic/light-dark
   pairs) — this repo starts at the primitive-token layer; semantic tokens (e.g. `bodyBg`, `focusShadow`
   light/dark pairs) are a later layer once the primitive sync is proven out.
