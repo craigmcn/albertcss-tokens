@@ -18,18 +18,18 @@ Work on a branch named `feat/<component>-v1`. Everything below goes into one PR.
 
 ## Steps
 
-| #   | Step                     | Done when                                                                                | Board stage    |
-| --- | ------------------------ | ---------------------------------------------------------------------------------------- | -------------- |
-| 1   | Contract                 | `docs/components/<name>.md` filled in from the template and **agreed by the person**     | `Proposed`     |
-| 2   | Tokens                   | Semantic tokens exist for every value; `yarn build` passes                               | `Tokens ready` |
-| 3   | CSS and React            | `<Name>.css` uses only `var(--…)` from tokens (or a documented literal); `.tsx` is thin  | `Building`     |
-| 4   | Stories and MDX          | A story per variant, size and state, title `Components/<Name>`; a11y panel clean         | `Building`     |
-| 5   | Variables in Figma       | Only if step 2 changed tokens: **the person** imports `dist/figma/` and reapplies scopes |                |
-| 6   | Figma component set      | Built with `use_figma`, rewired, N/N bindings checked by name                            |                |
-| 7   | Visual check             | Review frame matches Storybook in Light and Dark; **the person** signs off on the design | `Figma ready`  |
-| 8   | Code Connect             | `<Name>.figma.ts` written; **the person** runs `connect parse` and `connect publish`     |                |
-| 9   | Docs, changelog, history | Contract and MDX link the Figma node; `CHANGELOG.md` `[Unreleased]`; `docs/HISTORY.md`   |                |
-| 10  | PR and merge             | CI green, PR merged by the person                                                        | `Documented`   |
+| #   | Step                     | Done when                                                                                                    | Board stage    |
+| --- | ------------------------ | ------------------------------------------------------------------------------------------------------------ | -------------- |
+| 1   | Contract                 | `docs/components/<name>.md` filled in from the template and **agreed by the person**                         | `Proposed`     |
+| 2   | Tokens                   | Semantic tokens exist for every value; `yarn build` passes                                                   | `Tokens ready` |
+| 3   | CSS and React            | `<Name>.css` uses only `var(--…)` from tokens (or a documented literal); `.tsx` is thin                      | `Building`     |
+| 4   | Stories and MDX          | A story per variant, size and state, title `Components/<Name>`; a11y panel clean; `play` test if interactive | `Building`     |
+| 5   | Variables in Figma       | Only if step 2 changed tokens: **the person** imports `dist/figma/` and reapplies scopes                     |                |
+| 6   | Figma component set      | Built with `use_figma`, rewired, N/N bindings checked by name                                                |                |
+| 7   | Visual check             | Review frame matches Storybook in Light and Dark; **the person** signs off on the design                     | `Figma ready`  |
+| 8   | Code Connect             | `<Name>.figma.ts` written; **the person** runs `connect parse` and `connect publish`                         |                |
+| 9   | Docs, changelog, history | Contract and MDX link the Figma node; `CHANGELOG.md` `[Unreleased]`; `docs/HISTORY.md`                       |                |
+| 10  | PR and merge             | CI green, PR merged by the person                                                                            | `Documented`   |
 
 Steps marked **the person** are hand-offs: stop, say exactly what to do, and wait. Don't work
 around them. Variable import is UI-only. Code Connect publishing needs a personal access token,
@@ -69,7 +69,7 @@ scripts for each part:
 3. Rewire every variant's property references and set hug height again: `clone()` drops both.
 4. Audit every binding against the variable name you expected.
 5. Build a review frame with a Light column and a Dark column, `get_screenshot` it, and compare it
-   with the measurements from step 4.
+   with the `measure-story.mjs` numbers from steps 3–4.
 
 Library file: [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library),
 one page per component, named like the story group. Call `create_session` first.
@@ -106,8 +106,9 @@ Project 19. Find the component's issue item, then set its stage as each step fin
 Atomic level once.
 
 ```sh
+ISSUE=<issue number>   # the component's own issue, e.g. 60 for Button
 ITEM=$(gh project item-list 19 --owner craigmcn --limit 200 --format json \
-  -q '.items[] | select(.content.number==60) | .id')
+  -q ".items[] | select(.content.number==$ISSUE) | .id")
 gh project item-edit --project-id PVT_kwHOAH_6ps4Bieam --id "$ITEM" \
   --field-id PVTSSF_lAHOAH_6ps4BieamzhhWXQ0 --single-select-option-id <stage>
 ```
@@ -117,9 +118,9 @@ gh project item-edit --project-id PVT_kwHOAH_6ps4Bieam --id "$ITEM" \
 | Proposed        | `202378c3` | Atom         | `3909c5cd` |
 | Tokens ready    | `d07e13b2` | Molecule     | `9e0b2c29` |
 | Figma ready     | `02741886` | Organism     | `be30f851` |
-| Building        | `aeb0c411` |              |            |
-| In Storybook    | `8ebb577e` |              |            |
-| Documented      | `a05c23d3` |              |            |
+| Building        | `aeb0c411` | Token        | `acb1f0af` |
+| In Storybook    | `8ebb577e` | Template     | `d9a262ad` |
+| Documented      | `a05c23d3` | Page         | `1c9e581a` |
 
 Atomic level field ID: `PVTSSF_lAHOAH_6ps4BieamzhsrjTQ`.
 
@@ -133,5 +134,6 @@ Atomic level field ID: `PVTSSF_lAHOAH_6ps4BieamzhsrjTQ`.
 | Binding an em-based CSS value to a spacing token that's equal at 16px | Keep it a literal and say so in the description                      |
 | Leaving out CSS opacities                                             | Copy every literal from the CSS, opacity included                    |
 | Checking only Light                                                   | Review frame with both modes, measure Storybook with `--dark` too    |
+| Calling `resize()` after setting hug sizing                           | `resize()` first: it resets both sizing modes to `FIXED`             |
 | Comparing screenshots by eye only                                     | Compare heights and widths with `measure-story.mjs`                  |
 | Story title `Atoms/…` or `Molecules/…`                                | `Components/<Name>`; the Atomic level goes on the board and contract |

@@ -76,7 +76,8 @@ function style(c, variant, size) {
   c.setBoundVariable("paddingRight", need("spacing/2"));
   // An em-based CSS value stays a literal; say so in the set's description.
   c.paddingTop = c.paddingBottom = sm ? 0 : 8;
-  // Opacities are CSS literals too, and easy to miss (Spike A did).
+  // Opacities are CSS literals too, and easy to miss (Spike A did): copy every one.
+  c.children.find((n) => n.name === "Icon").opacity = sm ? 0.75 : 0.5;
   c.children.find((n) => n.name === "alert__close").opacity = sm ? 0.75 : 0.5;
   c.findOne((n) => n.name === "Message").fills = [
     paint(`semantic/alert/${variant}/text`),
@@ -87,9 +88,9 @@ const c = figma.createComponent();
 page.appendChild(c);
 c.name = "Variant=default, Size=base";
 c.layoutMode = "HORIZONTAL";
+c.resize(488, 52); // resize() resets both sizing modes to FIXED, so it comes first
 c.primaryAxisSizingMode = "FIXED";
-c.counterAxisSizingMode = "AUTO"; // hug height
-c.resize(488, 52);
+c.counterAxisSizingMode = "AUTO"; // hug height; clones copy whatever this is
 
 const slot = c.createSlot();
 slot.name = "Icon"; // later lookups use the name: type is SLOT only until cloned
@@ -97,6 +98,11 @@ slot.name = "Icon"; // later lookups use the name: type is SLOT only until clone
 
 const pMsg = c.addComponentProperty("Message", "TEXT", "Alert message");
 const pDis = c.addComponentProperty("Dismissible", "BOOLEAN", false);
+const pIcon = c.addComponentProperty("Show icon", "BOOLEAN", false);
+slot.componentPropertyReferences = {
+  ...slot.componentPropertyReferences, // keeps the SLOT property createSlot() made
+  visible: pIcon,
+};
 c.findOne((n) => n.name === "Message").componentPropertyReferences = {
   characters: pMsg,
 };
@@ -119,6 +125,7 @@ set.description =
   "What it is, what each property does, and which values stay literal and why.";
 return {
   setId: set.id,
+  props: Object.keys(set.componentPropertyDefinitions), // check the slot's is "Icon#…"
   variants: set.children.map((v) => ({ id: v.id, name: v.name })),
 };
 ```
@@ -129,14 +136,20 @@ a read-only check of the page before retrying, in case it didn't.
 ## 3. Rewire every variant and re-assert hug sizing
 
 Property keys get a `#id` suffix, so find them by prefix on the set. Rewire every variant, including
-the base one. A slot that came back as a frame still takes `slotContentId`.
+the base one. A slot that came back as a frame still takes `slotContentId`. Replace `"7:21"` (Alert's
+set) with the `setId` step 2 returned, here and in steps 4 and 5.
 
 ```js
 const set = await figma.getNodeByIdAsync("7:21");
 const defs = Object.keys(set.componentPropertyDefinitions);
-const key = (p) => defs.find((k) => k.startsWith(p + "#"));
+const key = (p) => {
+  const k = defs.find((d) => d.startsWith(p + "#"));
+  if (!k) throw new Error("No component property " + p); // an undefined key unwires silently
+  return k;
+};
 for (const v of set.children) {
-  v.counterAxisSizingMode = "AUTO"; // clones keep a fixed height otherwise (sm Alert came out 52, not 29)
+  // Alert's resize() came after hug was set, so every clone was fixed at 52 (sm should be 29).
+  v.counterAxisSizingMode = "AUTO";
   v.findOne((n) => n.name === "Message").componentPropertyReferences = {
     characters: key("Message"),
   };
@@ -175,7 +188,9 @@ return {
 ## 4. Audit bindings by name
 
 Write the expected variable name for each property of each variant, then compare. "Is bound" isn't
-enough: value-matched bindings look complete and point at the wrong token.
+enough: value-matched bindings look complete and point at the wrong token. This sample checks one
+corner and one side; extend it to every field `style()` binds (all four corners and sides, both
+paddings, every child's fills) so "N/N" means all of them.
 
 ```js
 const set = await figma.getNodeByIdAsync("7:21");
@@ -230,8 +245,10 @@ const key = (p) =>
     k.startsWith(p + "#"),
   );
 
+const reviewName = "Alert — review (Light | Dark)";
+page.findChildren((n) => n.name === reviewName).forEach((n) => n.remove()); // safe to re-run
 const review = figma.createAutoLayout("HORIZONTAL");
-review.name = "Alert — review (Light | Dark)";
+review.name = reviewName;
 page.appendChild(review);
 review.x = set.x + set.width + 80; // clear of the set, never at 0,0
 for (const mode of color.modes) {
