@@ -1,0 +1,125 @@
+# History
+
+Dated narrative of what was built and why, moved out of `CLAUDE.md` on 2026-12-04 so it is no longer
+loaded into every Claude session. Read on demand, and before reopening a settled decision: the
+reasoning is recorded here. New checkpoint write-ups are appended at the end; `CLAUDE.md` holds
+current state only.
+
+## 2026-08-26 to 2026-08-27: origin and goal
+
+Spun out of a conversation in the `albertcss` repo (2026-08-26) about a recurring pain point from _other_
+projects (not albertcss itself): past design work elsewhere started from Figma files managed by a
+designer, requiring manual inspection of every layer (text, rectangle, etc.) to reverse-engineer
+colour/border/font values before hand-coding CSS. Albert CSS already centralizes its own values in
+`_variables.scss`/`_root.scss`, which made it the natural seed/reference for a project meant to fix that
+pattern generally — not because albertcss itself had the reverse-engineering problem.
+
+**The larger goal (stated explicitly 2026-08-27):** build a well-organized design-system project with
+best practices across Figma, code, Storybook, and any other tooling that best practice calls for — using
+albertcss's values as the starting seed and rough parity target for
+[albertcss.craigmcn.com](https://albertcss.craigmcn.com/)'s component surface, but not limited to
+copying it. Craig's own framing: this is explicitly a _learning exercise_ in how to build something like
+Albert CSS on an organization-wide basis, so that other developers and designers can access a
+de-facto-standard system through the tools they'd actually expect (Figma, Storybook, and whatever else
+turns out to matter — testing, accessibility tooling, documentation, versioning/release process), not
+just a CSS file someone hands them. That reframes the Storybook/demonstrable-component layer from a
+nice-to-have into one of the core deliverables, alongside the Figma variable sync — and means
+tooling/process choices in this repo should be made with an eye to "would this generalize to an
+org-wide design system," not just "does this work for one repo."
+
+Deliberately a **separate repo from `albertcss`**, not a branch or subfolder of it — this is a distinct
+mission (token pipeline + Figma sync + demonstrable design system) and the user did not want to risk
+working inside the `albertcss` codebase while figuring this out. This rules out both editing and
+forking `albertcss` directly — the parity component framework being built here is new work in this
+repo, informed by `albertcss`'s values and patterns, not a copy of its code.
+
+**Code-first.** The user's working preference is to define the system in code first (comfortable with
+SCSS/CSS custom properties already), even though their past working experience has been Figma-first,
+designer-managed. Considered and rejected: starting from a hand-authored Figma file with no code
+linkage (perpetuates the original problem — someone still has to eyeball values).
+
+### Rejected: Tokens Studio for Figma
+
+Originally planned (see git history / early README) to use the Tokens Studio plugin, which supports a
+full GitHub round-trip (push Figma edits back as a PR against the token JSON). Rejected once it became
+clear that GitHub sync and multi-file storage are gated behind Tokens Studio's paid Pro tier
+(~$250/yr) — not worth it for a personal project. A custom plugin in `figma-plugin/` covered the
+code → Figma direction for free using Figma's own Plugin API, as three single-mode collections
+(`Color`, `Color Dark`, `Primitives`), since the free plan had no multi-mode collections. If a value
+is explored in Figma first, it has to be ported back into the token JSON by hand — no PR-based
+round-trip. Revisit Tokens Studio only if the round-trip direction becomes a real pain point worth
+paying for.
+
+### Deferred: bridging into `albertcss`'s real SCSS
+
+Considered (2026-08-27) wiring `_variables.scss`/`_root.scss` in the actual `albertcss` repo to
+consume generated tokens instead of duplicating values, and backed off — that would mean editing (or
+forking) a live production CSS framework other work depends on, which reopens exactly the risk this
+repo was split out to avoid. No fork of `albertcss` either. Revisit only once this repo's own
+pipeline is further proven out, as a deliberate, separate, later piece of work. (Since 2026-12-04 the
+1.0 roadmap covers this as #80: rename this repo to `albertcss` and archive the old one.)
+
+## 2026-09-04: process doc, project board, end state
+
+- `docs/DESIGN_PROCESS.md` drafted (token tiers, Atomic Design mapping, component contract template,
+  status taxonomy), before the semantic token tier or Storybook existed.
+- Outstanding work moved to GitHub Issues on the
+  [project board](https://github.com/users/craigmcn/projects/19), the same pattern as Craig's other
+  repos.
+- **Eventual end state (stated explicitly):** the split from `albertcss` is a working scaffold, not
+  the permanent shape. At some point this repo and `albertcss` need to sync, merge, or otherwise
+  combine so that Albert CSS itself ends up managed through this project's tooling (Figma +
+  Storybook + token pipeline), rather than the two staying permanently parallel. Until then, token
+  de-duplication is a standing principle (now in `CLAUDE.md`).
+
+## Key decisions, 2026-08 to 2026-09
+
+- DTCG token format (`$type`/`$value`) chosen over a flatter custom JSON shape because it's what Style
+  Dictionary v4 (and Tokens Studio, had it been used) consume natively — avoids writing a translation
+  layer, and keeps the door open to Tokens Studio later without reshaping the source files.
+- Token values are direct ports of `albertcss`'s `_variables.scss` (not `_root.scss`'s
+  semantic/light-dark pairs) — the repo started at the primitive-token layer; semantic tokens came
+  later once the primitive sync was proven out.
+- Node 24.14.1 (matches `albertcss`'s `.node-version`), Yarn 4.14.1 via Corepack — consistent with
+  the rest of Craig's repos even though this repo's toolchain (Style Dictionary, no Gulp/Vite) is
+  otherwise new.
+- Yarn workspaces monorepo (`packages/tokens`, `packages/components`), decided 2026-09-05 (issue
+  #10) — not a flat single package, not separate repos. Lets tokens and components version
+  independently later without cross-repo coordination overhead. See `docs/DESIGN_PROCESS.md`
+  ("Package/repo structure").
+- React/TS/Storybook is the built component layer, not a React-only mandate, decided 2026-09-06
+  (issue #11) — the CSS underneath each component has no React coupling and is already usable from
+  any framework, same as albertcss itself; no web-components compile target until an actual
+  non-React consumer exists. See `docs/DESIGN_PROCESS.md` ("Component framework scope").
+- CI added 2026-09-11 (issue #18): `.github/workflows/test.yml` + `.github/CODEOWNERS`. The usual
+  branch-ruleset half of the pattern is **not** applied — the repo is private, and branch protection
+  is gated behind GitHub Pro for private repos. See `docs/DESIGN_PROCESS.md` ("CI: workflow added,
+  branch ruleset blocked on the private-repo Pro gate").
+
+## 2026-12-04: road to 1.0, Phase 0 and the Alert pilot
+
+- `docs/ROADMAP-1.0.md` written: the plan from albertcss `0.18` to AlbertCSS `1.0.0`, with all seven
+  PO decisions made (including the pinned major/minor/exact CDN scheme). Delivery order: Alert as the
+  pilot, then the Button and Card reworks, then the remaining atoms and molecules.
+- Figma Professional (one Full seat) bought, which retired the free-plan workarounds (split
+  Light/Dark collections, no MCP writes).
+- **Phase 0 spikes** (`docs/spikes/`): A, `use_figma` builds Alert as a bound component set; B,
+  `generate_figma_design` captures are good references but bind colours by value (27% correct); C,
+  Code Connect works on Professional through the CLI (only MCP-created mappings are blocked); D,
+  Figma's native DTCG import works once values use 2025.10 shapes. The ADR ("ADR: Figma build path
+  for 1.0" in `docs/DESIGN_PROCESS.md`, #49) records the result.
+- **#50:** Style Dictionary 4 → 5; colours, dimensions and durations as 2025.10 objects;
+  `validate-tokens.js` before every build. CSS output unchanged apart from `0` → `0px`, `150ms` →
+  `0.15s`, focus-ring alphas exactly 0.5.
+- **#52:** `dist/figma/` export, imported into the AlbertCSS Library as `Primitives` plus `Color`
+  with Light/Dark modes. Each semantic colour aliases the palette colour it resolves to in that mode,
+  never another semantic colour, because an alias inside a moded collection follows the mode while
+  the CSS keeps a token's light value when it has no dark entry. Cross-collection aliases import by
+  name (`com.figma.aliasData`); the import drops empty scope lists and `STROKE_COLOR`, so those are
+  reapplied afterwards.
+- **Alert pilot (#41):** close button centred on the first text line; component set built in the
+  library (node `7:21`, 80/80 bindings checked by name); Code Connect published after switching the
+  plan's one active library to the AlbertCSS Library; story renamed `Components/Alert`. Lessons for
+  the build-component skill are on #56. PR #85.
+- **Open questions then:** whether re-importing variables keeps component bindings and the
+  reapplied scopes; Code Connect publishing from CI needs a repository secret.

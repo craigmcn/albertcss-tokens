@@ -69,9 +69,9 @@ no 2025.10 shape yet (shadows, easing keywords, `50%`) are typed `string` for no
 `packages/tokens/scripts/validate-tokens.js` first, which fails on a wrong shape, a hex that doesn't
 match its components, or an alias to a missing token or one of another type.
 
-No token round-trips from Figma back to code (see CLAUDE.md — Tokens Studio's paid tier was
+No token round-trips from Figma back to code (see `docs/HISTORY.md`: Tokens Studio's paid tier was
 rejected). If a value is explored in Figma first, it gets ported back into `packages/tokens/tokens/*.json` by
-hand and the plugin re-run.
+hand and re-imported.
 
 ### Derived values aren't tokens
 
@@ -102,7 +102,7 @@ than folded into one, since `.border` and `.border-1` are conceptually distinct 
 vs. explicit width) that could diverge later even though they don't today.
 
 None of this is wired back into albertcss's SCSS yet — same deferred status as the rest of the
-token pipeline (see CLAUDE.md "Bridging into albertcss's real SCSS"). albertcss currently hardcodes
+token pipeline (see `docs/HISTORY.md`, "Deferred: bridging into `albertcss`'s real SCSS"). albertcss currently hardcodes
 `1px`/`2px`/`3px`/`4px` directly in both `.border`/components and the `.border-1`–`.border-4`
 utilities, with no `$border-width` variable tying them together (unlike `$border-radius`, which
 already matches `radius.md` by explicit reference) — introducing that variable, and pointing it and
@@ -219,7 +219,7 @@ dev builds 3." Cheap to write, and it's the artifact that actually de-risks the 
 ## Governance
 
 Decided 2026-09-04 (issue #8). Sized for where this project actually is (one contributor) while
-staying the shape that'd generalize to a real team, per CLAUDE.md's stated goal — the checklist gets
+staying the shape that'd generalize to a real team, per the stated goal in `docs/HISTORY.md` — the checklist gets
 followed explicitly rather than skipped just because both hats currently belong to the same person.
 
 **Who can propose a token or component**: anyone. A change starts as a GitHub Issue or directly as a
@@ -253,7 +253,7 @@ look — genuinely useful for a real multi-discipline team — but there's no se
 designer on this project yet to serve, so its main advantage sits unused. Storybook's MDX pages
 already cover "how does this component behave" and "when to use X vs Y" well enough at this scale,
 with zero new tooling. Revisit if this ever grows to actual multi-person, multi-discipline usage —
-same call already made on Tokens Studio (see CLAUDE.md).
+same call already made on Tokens Studio (see `docs/HISTORY.md`).
 
 **The one gap this leaves**: no Figma-side presence — a designer browsing Figma doesn't see
 Storybook docs unless they leave Figma. Closed by a hard rule instead of a bridging tool: **every
