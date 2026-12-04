@@ -31,10 +31,35 @@ each new component rather than pre-building semantic tokens speculatively.
 ### Changing a token
 
 1. Need a new value or role? PR against `packages/tokens/tokens/*.json` in this repo, reviewed like code.
-2. Merge, then re-run the Figma plugin sync (`figma-plugin/`) to push the new/changed Variable. Once
-   Phase 1's token export exists, import its files with Figma's native import instead (see the ADR
-   below).
+2. Merge, run `yarn build`, and import `packages/tokens/dist/figma/` into the
+   [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library) file
+   (Variables view, see "Importing variables" below). The old `figma-plugin/` sync still writes the
+   split `Color` / `Color Dark` collections, for the sandbox only.
 3. Only after the Variable exists in Figma can a designer bind to it.
+
+#### Importing variables
+
+`yarn build` writes three files, each one mode of one collection:
+
+| File                           | Collection   | Mode    | Holds                                                                                        |
+| ------------------------------ | ------------ | ------- | -------------------------------------------------------------------------------------------- |
+| `Primitives/Value.tokens.json` | `Primitives` | `Value` | Palette colours, and spacing, radius, border width, font size, breakpoints, containers in px |
+| `Color/Light.tokens.json`      | `Color`      | `Light` | Semantic colours                                                                             |
+| `Color/Dark.tokens.json`       | `Color`      | `Dark`  | Semantic colours                                                                             |
+
+1. Import `Primitives` first: the semantic colours alias it by name (`com.figma.aliasData` with
+   `targetVariableName` and `targetVariableSetName`, no IDs), so it must exist and keep that name.
+2. Import `Light` before `Dark` (or drag `Light` first afterwards). The first mode becomes the
+   collection's default, and a component with no explicit mode shows it. The Plugin API can't
+   reorder modes.
+3. Then reapply the scopes the import loses, with `use_figma` or a plugin: palette colours to `[]`
+   (hidden; an empty list imports as all scopes), `*border` to `STROKE_COLOR` and `focusRing` to
+   `STROKE_COLOR` + `EFFECT_COLOR` (the import drops `STROKE_COLOR`). Fills, text, effects and the
+   dimension scopes import correctly.
+
+Each semantic colour aliases the palette colour it resolves to in that mode, never another semantic
+colour. That matches the CSS, where a token with no dark-mode entry uses its light value in both
+modes; an alias inside `Color` would follow the mode instead (Spike D).
 
 Values use DTCG 2025.10 shapes (#50): colours as
 `{ "colorSpace": "srgb", "components": [r, g, b], "alpha": 0.5, "hex": "#rrggbb" }` with channels
@@ -401,10 +426,11 @@ Rules that come with it:
 - **Retired once Phase 1 and 2 land:** the plugin's variable sync (`figma-plugin/`) and the
   extractor with its import panel (`scripts/extract-component.mjs`). Until the new token export
   exists, the plugin stays the way to sync variables.
-- **Phase 1 work this creates:** move token values to 2025.10 shapes; add a Style Dictionary format
-  per Figma mode with `com.figma.scopes` and `com.figma.codeSyntax`; collapse `Color` and
-  `Color Dark` into one collection with modes (#52). Still to test then: aliases across collections
-  (`com.figma.aliasData`), and that re-importing keeps component bindings.
+- **Phase 1 work this creates:** move token values to 2025.10 shapes (done, #50); add a Style
+  Dictionary format per Figma mode with `com.figma.scopes` and `com.figma.codeSyntax`, and collapse
+  `Color` and `Color Dark` into one collection with modes (done, #52; see "Importing variables").
+  Aliases across collections import by name. Still to test: that re-importing keeps component
+  bindings and the reapplied scopes.
 - **Kept, contrary to the roadmap's fallback:** Code Connect. When the 1.0 library file is created,
   a plan admin makes it the active Code Connect library.
 - **A manual step remains:** a person imports variable files and publishes Code Connect. Both are

@@ -75,3 +75,12 @@ value.
 
 Test files were built by a scratch script from `packages/tokens/tokens/`. The five test
 collections were deleted after review.
+
+## Follow-up (#52, same day)
+
+Figma's own export showed the cross-collection format: the resolved value as `$value`, plus
+`com.figma.aliasData` with `targetVariableName`, `targetVariableSetName` and file-specific IDs. The
+Style Dictionary export writes the names only, and importing it into the 1.0 library linked all 132
+aliases to `Primitives`. Two scope gaps: an empty `com.figma.scopes` list imports as `ALL_SCOPES`,
+and `STROKE_COLOR` is dropped. Both are reapplied after import (see "Importing variables" in
+`docs/DESIGN_PROCESS.md`).

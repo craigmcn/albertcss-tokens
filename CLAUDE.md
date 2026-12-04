@@ -77,7 +77,7 @@ what 1.0 promises as public API, the research that reverses earlier free-plan wo
 Professional plus the Figma MCP server's `use_figma` writes, DTCG 2025.10, Style Dictionary v5,
 Storybook MCP), the PO decisions (all seven made 2026-12-04, including the pinned major/minor/exact CDN scheme), and the phases. Delivery order: Alert is the
 pilot through the new process, then Button and Card are reworked, then the remaining atoms and
-molecules. Figma Professional (one Full seat) was bought 2026-12-04, so the free-plan workarounds in "Chosen approach" below (split Light/Dark collections, no MCP writes) are now due to be replaced.
+molecules. Figma Professional (one Full seat) was bought 2026-12-04, so the free-plan workarounds in "Chosen approach" below (split Light/Dark collections, no MCP writes) are being replaced: since #52, Style Dictionary writes `dist/figma/` for Figma's native import into the 1.0 library (Primitives, plus Color with Light/Dark modes); see "Importing variables" in `docs/DESIGN_PROCESS.md`.
 
 ## Open work — tracked in the GitHub Project
 
