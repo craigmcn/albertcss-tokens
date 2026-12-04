@@ -43,7 +43,10 @@
 }
 
 .alert__close {
-  align-self: baseline;
+  /* Centre the × on the text's first line box (0.25em padding, 1.6em line),
+   * so it stays level with line one when the text wraps. Divided by 1.5 as em
+   * here is the button's own size; -0.09em because the glyph sits low. */
+  align-self: flex-start;
   background: none;
   border: none;
   color: inherit;
@@ -56,6 +59,7 @@
   font-size: 1.5em;
   line-height: 1;
   margin-left: auto;
+  margin-top: calc((0.25em + (1.6em - 1.5em) / 2) / 1.5 - 0.09em);
   opacity: 0.5;
   outline: none;
   padding: 0;
@@ -180,8 +184,16 @@
   margin-right: 0.25em;
 }
 
+.alert--sm .alert__icon {
+  margin-top: 0.125em;
+}
+
+.alert--sm .alert__close {
+  /* As above, with the "normal" line height (1.125em in system-ui) instead. */
+  margin-top: calc((0.25em + (1.125em - 1.5em) / 2) / 1.5 - 0.09em);
+}
+
 .alert--sm .alert__icon,
 .alert--sm .alert__close {
-  margin-top: 0.125em;
   opacity: 0.75;
 }

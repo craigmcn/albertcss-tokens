@@ -66,6 +66,20 @@ export const Dismissible: Story = {
   },
 };
 
+export const MultiLine: Story = {
+  args: {
+    variant: "success",
+    children:
+      "A longer success message that wraps onto more than one line, so the close button lines up with the first line of text",
+    onClose: () => {},
+  },
+  render: (args) => (
+    <div style={{ maxWidth: "24rem" }}>
+      <Alert {...args} />
+    </div>
+  ),
+};
+
 export const AllVariants: Story = {
   render: (args) => (
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
