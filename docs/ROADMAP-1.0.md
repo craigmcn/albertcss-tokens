@@ -114,9 +114,10 @@ Storybook, and by their AI tools through Figma MCP and Storybook MCP.
 
 1. **Figma: done.** Professional plan, one Full seat.
 2. **Repo shape: this repo becomes Albert CSS.** Add `packages/css`, a framework-agnostic CSS build
-   generated from tokens. Publish it as `albertcss@1.0.0` on npm. The name is unclaimed today: 0.x
-   was only ever released through the CDN, so its version history lives in git tags and
-   `versions.json`, not on npm. Archive the old `albertcss` repo with a pointer here, and rename this
+   generated from tokens. Publish it as `albertcss@1.0.0` on npm. 0.x was only ever released through
+   the CDN, so its version history lives in git tags and `versions.json`, not on npm. **npm names
+   claimed (2026-12-04):** `albertcss@0.0.1` is a placeholder pointing to the CDN site (deprecate it
+   at 1.0, never unpublish it), and the free `@albertcss` org reserves the scope. Archive the old `albertcss` repo with a pointer here, and rename this
    repo to `albertcss` at release.
 3. **CDN: pin to major, minor or exact version, and patches never break.** This builds on what
    albertcss's release workflow already does on `albertcss.craigmcn.com` (gh-pages): an immutable
