@@ -109,8 +109,8 @@ pipeline is further proven out, as a deliberate, separate, later piece of work. 
   Figma's native DTCG import works once values use 2025.10 shapes. The ADR ("ADR: Figma build path
   for 1.0" in `docs/DESIGN_PROCESS.md`, #49) records the result.
 - **#50:** Style Dictionary 4 → 5; colours, dimensions and durations as 2025.10 objects;
-  `validate-tokens.js` before every build. CSS output unchanged apart from `0` → `0px`, `150ms` →
-  `0.15s`, focus-ring alphas exactly 0.5.
+  `validate-tokens.js` before every build. CSS output unchanged apart from `0` → `0px` and `150ms` →
+  `0.15s`; the plugin's Figma focus-ring variables went from alpha 0.502 to 0.5.
 - **#52:** `dist/figma/` export, imported into the AlbertCSS Library as `Primitives` plus `Color`
   with Light/Dark modes. Each semantic colour aliases the palette colour it resolves to in that mode,
   never another semantic colour, because an alias inside a moded collection follows the mode while

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate-tokens.js",
-    "build": "yarn validate && style-dictionary build --config style-dictionary.config.js"
+    "build": "yarn validate && style-dictionary build --config style-dictionary.config.js && node scripts/check-figma-export.js"
   },
   "devDependencies": {
     "style-dictionary": "^5.8.0"

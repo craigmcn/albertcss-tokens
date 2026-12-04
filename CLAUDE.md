@@ -9,7 +9,7 @@ accessibility, docs, releases), seeded from `albertcss`'s values. The plan to 1.
 ## Commands
 
 ```sh
-yarn build             # validate tokens, then Style Dictionary → packages/tokens/dist/{css,figma}
+yarn build             # validate tokens, Style Dictionary → packages/tokens/dist/{css,figma}, check Figma = CSS
 yarn storybook         # build tokens, then Storybook on port 6007
 yarn build-storybook   # static Storybook build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
@@ -23,7 +23,8 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 ## Structure
 
 - `packages/tokens/`: `tokens/*.json` (DTCG 2025.10 source), `style-dictionary.config.js`,
-  `figma-export.js` (Figma import formats), `scripts/validate-tokens.js`.
+  `figma-export.js` (Figma import formats), `scripts/validate-tokens.js` (before the build) and
+  `scripts/check-figma-export.js` (after it: every Figma colour equals the CSS in its mode).
 - `packages/components/`: React + TS components, each with `.tsx`, `.css`, `.stories.tsx`, `.mdx`
   and, once built in Figma, a Code Connect `.figma.ts` (published with the CLI, see `figma.config.json`).
 - `docs/DESIGN_PROCESS.md`: the process (token tiers, changing a token, importing variables, the

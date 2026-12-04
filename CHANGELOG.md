@@ -25,8 +25,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 - Token values use DTCG 2025.10 shapes: colours are `{ colorSpace, components, alpha?, hex }`
   objects and dimensions and durations are `{ value, unit }`. Built on Style Dictionary 5.
-- `tokens.css`: zero dimensions are written as `0px` (was `0`), durations in seconds (`0.15s`, was
-  `150ms`), and the 50% focus-ring colours use an alpha of exactly `0.5` (was `0.502`).
+- `tokens.css`: zero dimensions are written as `0px` (was `0`), and durations in seconds (`0.15s` and
+  `0.2s`, were `150ms` and `200ms`).
 - `radius.circle` (`50%`) is typed `string`, since a DTCG dimension can't hold a percentage.
 - The Alert story moved from `Molecules/Alert` to `Components/Alert`.
 

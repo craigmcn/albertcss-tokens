@@ -14,8 +14,20 @@ const tokensDir = path.join(
 // "string" isn't a DTCG type. It covers values with no 2025.10 shape yet
 // (shadows until #53, easing keywords, radius.circle's 50%): listed, not failed.
 const NON_DTCG_TYPES = new Set(["string"]);
-const GROUP_PROPS = new Set(["$type", "$description", "$extensions"]);
-const TOKEN_PROPS = new Set(["$type", "$value", "$description", "$extensions"]);
+const GROUP_PROPS = new Set([
+  "$type",
+  "$description",
+  "$extensions",
+  "$deprecated",
+  "$extends",
+]);
+const TOKEN_PROPS = new Set([
+  "$type",
+  "$value",
+  "$description",
+  "$extensions",
+  "$deprecated",
+]);
 const ALIAS = /^\{([^{}]+)\}$/;
 
 const isNum = (n) => typeof n === "number" && Number.isFinite(n);
@@ -60,15 +72,27 @@ const checkValue = {
   string: (v) => (typeof v === "string" ? null : "expected a string"),
 };
 
+// Style Dictionary deep-merges files, but a shallow merge here would silently
+// drop a group split across files, so a shared top-level key is an error.
 const tree = {};
-for (const file of fs.readdirSync(tokensDir).filter((f) => f.endsWith(".json")))
-  Object.assign(
-    tree,
-    JSON.parse(fs.readFileSync(path.join(tokensDir, file), "utf8")),
-  );
+const fileOf = {};
+const fileErrors = [];
+for (const file of fs
+  .readdirSync(tokensDir)
+  .filter((f) => f.endsWith(".json"))) {
+  const json = JSON.parse(fs.readFileSync(path.join(tokensDir, file), "utf8"));
+  for (const key of Object.keys(json)) {
+    if (key in tree)
+      fileErrors.push(
+        `top-level group "${key}" is in both ${fileOf[key]} and ${file}`,
+      );
+    tree[key] = json[key];
+    fileOf[key] = file;
+  }
+}
 
 const tokens = new Map();
-const errors = [];
+const errors = [...fileErrors];
 
 function collect(node, parts, inheritedType) {
   const where = parts.join(".");

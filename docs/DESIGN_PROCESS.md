@@ -58,7 +58,7 @@ each new component rather than pre-building semantic tokens speculatively.
    dimension scopes import correctly.
 
 Each semantic colour aliases the palette colour it resolves to in that mode, never another semantic
-colour. That matches the CSS, where a token with no dark-mode entry uses its light value in both
+colour; the few that hold a literal (focus rings, some hover borders) keep it as a fixed value. That matches the CSS, where a token with no dark-mode entry uses its light value in both
 modes; an alias inside `Color` would follow the mode instead (Spike D).
 
 Values use DTCG 2025.10 shapes (#50): colours as
@@ -191,7 +191,7 @@ sides. Templates and pages are Figma-only compositions — not componentized in 
 
 | Layer             | Figma                                                   | Code / Storybook                                                        |
 | ----------------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Tokens            | Variables (Color / Color Dark / Primitives collections) | `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css` |
+| Tokens            | Variables (`Color` with Light/Dark modes, `Primitives`) | `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css` |
 | Atoms             | Base components (Button, Input, Badge)                  | Leaf components                                                         |
 | Molecules         | Composed components (Form Field, Card header)           | Composed components                                                     |
 | Organisms         | Sections (Nav, Data table)                              | Composed components                                                     |

@@ -69,6 +69,15 @@ export const figmaPrimitives = ({ dictionary }) => {
   const tree = {};
   for (const t of dictionary.allTokens) {
     const original = t.original.$value;
+    // Primitives are written as literals; an alias here would be dropped or
+    // written raw, so fail until the export resolves them.
+    if (
+      isAlias(original) &&
+      (isPalette(t) || (t.$type === "dimension" && DIMENSION_SCOPES[t.path[0]]))
+    )
+      throw new Error(
+        `${t.path.join(".")}: primitive aliases aren't exported to Figma`,
+      );
     if (isPalette(t)) {
       // Hidden from pickers: designers bind the semantic colours instead.
       setPath(tree, t.path, {
@@ -103,6 +112,13 @@ export const figmaPrimitives = ({ dictionary }) => {
 export const figmaColor = ({ dictionary, options }) => {
   const tokens = byPath(dictionary);
   const tree = {};
+  // Modes are built from the light tree, so a dark-only token would vanish.
+  for (const t of dictionary.allTokens) {
+    if (t.path[1] !== "dark-mode" || t.path[2] !== "semantic") continue;
+    const light = ["color", ...t.path.slice(2)].join(".");
+    if (!tokens.has(light))
+      throw new Error(`${t.path.join(".")}: no light token ${light}`);
+  }
   for (const t of dictionary.allTokens) {
     if (t.path[0] !== "color" || t.path[1] !== "semantic") continue;
     const rel = t.path.slice(1);
