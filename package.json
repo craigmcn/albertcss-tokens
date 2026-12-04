@@ -13,8 +13,8 @@
     "extract-component": "node scripts/extract-component.mjs",
     "storybook": "yarn build && yarn workspace @albertcss/components storybook",
     "build-storybook": "yarn build && yarn workspace @albertcss/components build-storybook",
-    "lint": "eslint packages/components/src packages/components/.storybook",
-    "lint:fix": "eslint packages/components/src packages/components/.storybook --fix",
+    "lint": "eslint packages/components/src packages/components/.storybook packages/tokens/*.js packages/tokens/scripts",
+    "lint:fix": "eslint packages/components/src packages/components/.storybook packages/tokens/*.js packages/tokens/scripts --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -b"

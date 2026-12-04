@@ -1,28 +1,175 @@
 {
   "color": {
-    "white": { "$type": "color", "$value": "#ffffff" },
-    "black": { "$type": "color", "$value": "#222222" },
-    "fullBlack": { "$type": "color", "$value": "#000000" },
-    "pink": { "$type": "color", "$value": "#e83e8c" },
-    "primary": { "$type": "color", "$value": "#005b99" },
-    "secondary": { "$type": "color", "$value": "#993d00" },
-    "green": { "$type": "color", "$value": "#036803" },
-    "info": { "$type": "color", "$value": "#03607d" },
-    "red": { "$type": "color", "$value": "#b60202" },
-    "yellow": { "$type": "color", "$value": "#f9d615" },
-    "warning": { "$type": "color", "$value": "#695802" },
-    "grey": {
-      "100": { "$type": "color", "$value": "#d7d7db" },
-      "200": { "$type": "color", "$value": "#c3c3c7" },
-      "300": { "$type": "color", "$value": "#afafb3" },
-      "400": { "$type": "color", "$value": "#9b9b9f" },
-      "500": { "$type": "color", "$value": "#868690" },
-      "600": { "$type": "color", "$value": "#727276" },
-      "700": { "$type": "color", "$value": "#5e5e62" },
-      "800": { "$type": "color", "$value": "#4a4a4e" },
-      "900": { "$type": "color", "$value": "#363640" }
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      }
     },
-    "silver": { "$type": "color", "$value": "#ebebef" },
+    "black": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1333, 0.1333, 0.1333],
+        "hex": "#222222"
+      }
+    },
+    "fullBlack": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0, 0],
+        "hex": "#000000"
+      }
+    },
+    "pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9098, 0.2431, 0.549],
+        "hex": "#e83e8c"
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.3569, 0.6],
+        "hex": "#005b99"
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.6, 0.2392, 0],
+        "hex": "#993d00"
+      }
+    },
+    "green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0118, 0.4078, 0.0118],
+        "hex": "#036803"
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0118, 0.3765, 0.4902],
+        "hex": "#03607d"
+      }
+    },
+    "red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7137, 0.0078, 0.0078],
+        "hex": "#b60202"
+      }
+    },
+    "yellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9765, 0.8392, 0.0824],
+        "hex": "#f9d615"
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4118, 0.3451, 0.0078],
+        "hex": "#695802"
+      }
+    },
+    "grey": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8431, 0.8431, 0.8588],
+          "hex": "#d7d7db"
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7647, 0.7647, 0.7804],
+          "hex": "#c3c3c7"
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6863, 0.6863, 0.702],
+          "hex": "#afafb3"
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6078, 0.6078, 0.6235],
+          "hex": "#9b9b9f"
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5255, 0.5255, 0.5647],
+          "hex": "#868690"
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4471, 0.4471, 0.4627],
+          "hex": "#727276"
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3686, 0.3686, 0.3843],
+          "hex": "#5e5e62"
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2902, 0.2902, 0.3059],
+          "hex": "#4a4a4e"
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2118, 0.2118, 0.251],
+          "hex": "#363640"
+        }
+      }
+    },
+    "silver": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9216, 0.9216, 0.9373],
+        "hex": "#ebebef"
+      }
+    },
     "semantic": {
       "surface": {
         "default": { "$type": "color", "$value": "{color.white}" }
@@ -34,10 +181,42 @@
         "default": { "$type": "color", "$value": "{color.grey.400}" }
       },
       "focusRing": {
-        "danger": { "$type": "color", "$value": "#b6020280" },
-        "info": { "$type": "color", "$value": "#03607d80" },
-        "success": { "$type": "color", "$value": "#03680380" },
-        "warning": { "$type": "color", "$value": "#69580280" }
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.7137, 0.0078, 0.0078],
+            "alpha": 0.5,
+            "hex": "#b60202"
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.0118, 0.3765, 0.4902],
+            "alpha": 0.5,
+            "hex": "#03607d"
+          }
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.0118, 0.4078, 0.0118],
+            "alpha": 0.5,
+            "hex": "#036803"
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0.4118, 0.3451, 0.0078],
+            "alpha": 0.5,
+            "hex": "#695802"
+          }
+        }
       },
       "button": {
         "default": {
@@ -56,30 +235,75 @@
           "hoverBg": { "$type": "color", "$value": "{color.grey.700}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
           "hoverBorder": { "$type": "color", "$value": "{color.black}" },
-          "focusRing": { "$type": "color", "$value": "#5e5e6280" }
+          "focusRing": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.3686, 0.3686, 0.3843],
+              "alpha": 0.5,
+              "hex": "#5e5e62"
+            }
+          }
         },
         "primary": {
           "text": { "$type": "color", "$value": "{color.primary}" },
           "border": { "$type": "color", "$value": "{color.primary}" },
           "hoverBg": { "$type": "color", "$value": "{color.primary}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
-          "hoverBorder": { "$type": "color", "$value": "#001e33" },
-          "focusRing": { "$type": "color", "$value": "#005b9980" }
+          "hoverBorder": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0, 0.1176, 0.2],
+              "hex": "#001e33"
+            }
+          },
+          "focusRing": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0, 0.3569, 0.6],
+              "alpha": 0.5,
+              "hex": "#005b99"
+            }
+          }
         },
         "secondary": {
           "text": { "$type": "color", "$value": "{color.secondary}" },
           "border": { "$type": "color", "$value": "{color.secondary}" },
           "hoverBg": { "$type": "color", "$value": "{color.secondary}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
-          "hoverBorder": { "$type": "color", "$value": "#331400" },
-          "focusRing": { "$type": "color", "$value": "#702d0080" }
+          "hoverBorder": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.2, 0.0784, 0],
+              "hex": "#331400"
+            }
+          },
+          "focusRing": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.4392, 0.1765, 0],
+              "alpha": 0.5,
+              "hex": "#702d00"
+            }
+          }
         },
         "danger": {
           "text": { "$type": "color", "$value": "{color.red}" },
           "border": { "$type": "color", "$value": "{color.red}" },
           "hoverBg": { "$type": "color", "$value": "{color.red}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
-          "hoverBorder": { "$type": "color", "$value": "#510101" },
+          "hoverBorder": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.3176, 0.0039, 0.0039],
+              "hex": "#510101"
+            }
+          },
           "focusRing": {
             "$type": "color",
             "$value": "{color.semantic.focusRing.danger}"
@@ -90,7 +314,14 @@
           "border": { "$type": "color", "$value": "{color.info}" },
           "hoverBg": { "$type": "color", "$value": "{color.info}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
-          "hoverBorder": { "$type": "color", "$value": "#011319" },
+          "hoverBorder": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.0039, 0.0745, 0.098],
+              "hex": "#011319"
+            }
+          },
           "focusRing": {
             "$type": "color",
             "$value": "{color.semantic.focusRing.info}"
@@ -101,7 +332,14 @@
           "border": { "$type": "color", "$value": "{color.green}" },
           "hoverBg": { "$type": "color", "$value": "{color.green}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
-          "hoverBorder": { "$type": "color", "$value": "#000500" },
+          "hoverBorder": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0, 0.0196, 0],
+              "hex": "#000500"
+            }
+          },
           "focusRing": {
             "$type": "color",
             "$value": "{color.semantic.focusRing.success}"
@@ -112,7 +350,14 @@
           "border": { "$type": "color", "$value": "{color.warning}" },
           "hoverBg": { "$type": "color", "$value": "{color.warning}" },
           "hoverText": { "$type": "color", "$value": "{color.white}" },
-          "hoverBorder": { "$type": "color", "$value": "#050400" },
+          "hoverBorder": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.0196, 0.0157, 0],
+              "hex": "#050400"
+            }
+          },
           "focusRing": {
             "$type": "color",
             "$value": "{color.semantic.focusRing.warning}"
@@ -195,7 +440,15 @@
             "$value": "{color.semantic.border.default}"
           },
           "text": { "$type": "color", "$value": "{color.grey.800}" },
-          "focusRing": { "$type": "color", "$value": "#4a4a4e80" }
+          "focusRing": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.2902, 0.2902, 0.3059],
+              "alpha": 0.5,
+              "hex": "#4a4a4e"
+            }
+          }
         },
         "info": {
           "border": { "$type": "color", "$value": "{color.info}" },
@@ -232,13 +485,62 @@
       }
     },
     "dark-mode": {
-      "primary": { "$type": "color", "$value": "#4cb5fa" },
-      "secondary": { "$type": "color", "$value": "#fa924c" },
-      "green": { "$type": "color", "$value": "#09c809" },
-      "info": { "$type": "color", "$value": "#0bbaef" },
-      "red": { "$type": "color", "$value": "#f49090" },
-      "warning": { "$type": "color", "$value": "#f9d615" },
-      "pink": { "$type": "color", "$value": "#f28cbc" },
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.298, 0.7098, 0.9804],
+          "hex": "#4cb5fa"
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9804, 0.5725, 0.298],
+          "hex": "#fa924c"
+        }
+      },
+      "green": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0353, 0.7843, 0.0353],
+          "hex": "#09c809"
+        }
+      },
+      "info": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0431, 0.7294, 0.9373],
+          "hex": "#0bbaef"
+        }
+      },
+      "red": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9569, 0.5647, 0.5647],
+          "hex": "#f49090"
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9765, 0.8392, 0.0824],
+          "hex": "#f9d615"
+        }
+      },
+      "pink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.949, 0.549, 0.7373],
+          "hex": "#f28cbc"
+        }
+      },
       "semantic": {
         "surface": {
           "default": { "$type": "color", "$value": "{color.black}" }
@@ -250,10 +552,42 @@
           "default": { "$type": "color", "$value": "{color.grey.500}" }
         },
         "focusRing": {
-          "danger": { "$type": "color", "$value": "#f4909080" },
-          "info": { "$type": "color", "$value": "#0bbaef80" },
-          "success": { "$type": "color", "$value": "#09c80980" },
-          "warning": { "$type": "color", "$value": "#f9d61580" }
+          "danger": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.9569, 0.5647, 0.5647],
+              "alpha": 0.5,
+              "hex": "#f49090"
+            }
+          },
+          "info": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.0431, 0.7294, 0.9373],
+              "alpha": 0.5,
+              "hex": "#0bbaef"
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.0353, 0.7843, 0.0353],
+              "alpha": 0.5,
+              "hex": "#09c809"
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.9765, 0.8392, 0.0824],
+              "alpha": 0.5,
+              "hex": "#f9d615"
+            }
+          }
         },
         "button": {
           "default": {
@@ -270,7 +604,15 @@
               "$value": "{color.dark-mode.semantic.border.default}"
             },
             "hoverBorder": { "$type": "color", "$value": "{color.white}" },
-            "focusRing": { "$type": "color", "$value": "#c3c3c780" }
+            "focusRing": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.7647, 0.7647, 0.7804],
+                "alpha": 0.5,
+                "hex": "#c3c3c7"
+              }
+            }
           },
           "primary": {
             "text": { "$type": "color", "$value": "{color.dark-mode.primary}" },
@@ -278,8 +620,23 @@
               "$type": "color",
               "$value": "{color.dark-mode.primary}"
             },
-            "hoverBorder": { "$type": "color", "$value": "#0686da" },
-            "focusRing": { "$type": "color", "$value": "#4cb5fa80" }
+            "hoverBorder": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.0235, 0.5255, 0.8549],
+                "hex": "#0686da"
+              }
+            },
+            "focusRing": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.298, 0.7098, 0.9804],
+                "alpha": 0.5,
+                "hex": "#4cb5fa"
+              }
+            }
           },
           "secondary": {
             "text": {
@@ -290,13 +647,35 @@
               "$type": "color",
               "$value": "{color.dark-mode.secondary}"
             },
-            "hoverBorder": { "$type": "color", "$value": "#da5b06" },
-            "focusRing": { "$type": "color", "$value": "#f97a2480" }
+            "hoverBorder": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.8549, 0.3569, 0.0235],
+                "hex": "#da5b06"
+              }
+            },
+            "focusRing": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.9765, 0.4784, 0.1412],
+                "alpha": 0.5,
+                "hex": "#f97a24"
+              }
+            }
           },
           "danger": {
             "text": { "$type": "color", "$value": "{color.dark-mode.red}" },
             "border": { "$type": "color", "$value": "{color.dark-mode.red}" },
-            "hoverBorder": { "$type": "color", "$value": "#eb3333" },
+            "hoverBorder": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.9216, 0.2, 0.2],
+                "hex": "#eb3333"
+              }
+            },
             "focusRing": {
               "$type": "color",
               "$value": "{color.dark-mode.semantic.focusRing.danger}"
@@ -304,11 +683,15 @@
           },
           "info": {
             "text": { "$type": "color", "$value": "{color.dark-mode.info}" },
-            "border": {
+            "border": { "$type": "color", "$value": "{color.dark-mode.info}" },
+            "hoverBorder": {
               "$type": "color",
-              "$value": "{color.dark-mode.info}"
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.0275, 0.4314, 0.5529],
+                "hex": "#076e8d"
+              }
             },
-            "hoverBorder": { "$type": "color", "$value": "#076e8d" },
             "focusRing": {
               "$type": "color",
               "$value": "{color.dark-mode.semantic.focusRing.info}"
@@ -316,26 +699,34 @@
           },
           "success": {
             "text": { "$type": "color", "$value": "{color.dark-mode.green}" },
-            "border": {
+            "border": { "$type": "color", "$value": "{color.dark-mode.green}" },
+            "hoverBorder": {
               "$type": "color",
-              "$value": "{color.dark-mode.green}"
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.0196, 0.4, 0.0196],
+                "hex": "#056605"
+              }
             },
-            "hoverBorder": { "$type": "color", "$value": "#056605" },
             "focusRing": {
               "$type": "color",
               "$value": "{color.dark-mode.semantic.focusRing.success}"
             }
           },
           "warning": {
-            "text": {
-              "$type": "color",
-              "$value": "{color.dark-mode.warning}"
-            },
+            "text": { "$type": "color", "$value": "{color.dark-mode.warning}" },
             "border": {
               "$type": "color",
               "$value": "{color.dark-mode.warning}"
             },
-            "hoverBorder": { "$type": "color", "$value": "#a48b04" },
+            "hoverBorder": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.6431, 0.5451, 0.0157],
+                "hex": "#a48b04"
+              }
+            },
             "focusRing": {
               "$type": "color",
               "$value": "{color.dark-mode.semantic.focusRing.warning}"
@@ -442,7 +833,15 @@
               "$value": "{color.dark-mode.semantic.border.default}"
             },
             "text": { "$type": "color", "$value": "{color.grey.100}" },
-            "focusRing": { "$type": "color", "$value": "#d7d7db80" }
+            "focusRing": {
+              "$type": "color",
+              "$value": {
+                "colorSpace": "srgb",
+                "components": [0.8431, 0.8431, 0.8588],
+                "alpha": 0.5,
+                "hex": "#d7d7db"
+              }
+            }
           },
           "info": {
             "border": { "$type": "color", "$value": "{color.dark-mode.info}" },
@@ -453,10 +852,7 @@
             }
           },
           "success": {
-            "border": {
-              "$type": "color",
-              "$value": "{color.dark-mode.green}"
-            },
+            "border": { "$type": "color", "$value": "{color.dark-mode.green}" },
             "text": { "$type": "color", "$value": "{color.dark-mode.green}" },
             "focusRing": {
               "$type": "color",
@@ -476,10 +872,7 @@
               "$type": "color",
               "$value": "{color.dark-mode.warning}"
             },
-            "text": {
-              "$type": "color",
-              "$value": "{color.dark-mode.warning}"
-            },
+            "text": { "$type": "color", "$value": "{color.dark-mode.warning}" },
             "focusRing": {
               "$type": "color",
               "$value": "{color.dark-mode.semantic.focusRing.warning}"

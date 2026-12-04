@@ -31,12 +31,47 @@ each new component rather than pre-building semantic tokens speculatively.
 ### Changing a token
 
 1. Need a new value or role? PR against `packages/tokens/tokens/*.json` in this repo, reviewed like code.
-2. Merge, then re-run the Figma plugin sync (`figma-plugin/`) to push the new/changed Variable.
+2. Merge, run `yarn build`, and import `packages/tokens/dist/figma/` into the
+   [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library) file
+   (Variables view, see "Importing variables" below). The old `figma-plugin/` sync still writes the
+   split `Color` / `Color Dark` collections, for the sandbox only.
 3. Only after the Variable exists in Figma can a designer bind to it.
 
-No token round-trips from Figma back to code (see CLAUDE.md — Tokens Studio's paid tier was
+#### Importing variables
+
+`yarn build` writes three files, each one mode of one collection:
+
+| File                           | Collection   | Mode    | Holds                                                                                        |
+| ------------------------------ | ------------ | ------- | -------------------------------------------------------------------------------------------- |
+| `Primitives/Value.tokens.json` | `Primitives` | `Value` | Palette colours, and spacing, radius, border width, font size, breakpoints, containers in px |
+| `Color/Light.tokens.json`      | `Color`      | `Light` | Semantic colours                                                                             |
+| `Color/Dark.tokens.json`       | `Color`      | `Dark`  | Semantic colours                                                                             |
+
+1. Import `Primitives` first: the semantic colours alias it by name (`com.figma.aliasData` with
+   `targetVariableName` and `targetVariableSetName`, no IDs), so it must exist and keep that name.
+2. Import `Light` before `Dark` (or drag `Light` first afterwards). The first mode becomes the
+   collection's default, and a component with no explicit mode shows it. The Plugin API can't
+   reorder modes.
+3. Then reapply the scopes the import loses, with `use_figma` or a plugin: palette colours to `[]`
+   (hidden; an empty list imports as all scopes), `*border` to `STROKE_COLOR` and `focusRing` to
+   `STROKE_COLOR` + `EFFECT_COLOR` (the import drops `STROKE_COLOR`). Fills, text, effects and the
+   dimension scopes import correctly.
+
+Each semantic colour aliases the palette colour it resolves to in that mode, never another semantic
+colour; the few that hold a literal (focus rings, some hover borders) keep it as a fixed value. That matches the CSS, where a token with no dark-mode entry uses its light value in both
+modes; an alias inside `Color` would follow the mode instead (Spike D).
+
+Values use DTCG 2025.10 shapes (#50): colours as
+`{ "colorSpace": "srgb", "components": [r, g, b], "alpha": 0.5, "hex": "#rrggbb" }` with channels
+from 0 to 1 (`alpha` only when it isn't 1), dimensions as `{ "value": 0.5, "unit": "rem" }` (`px` or
+`rem`), durations as `{ "value": 150, "unit": "ms" }`. Aliases stay `"{color.primary}"`. Values with
+no 2025.10 shape yet (shadows, easing keywords, `50%`) are typed `string` for now. `yarn build` runs
+`packages/tokens/scripts/validate-tokens.js` first, which fails on a wrong shape, a hex that doesn't
+match its components, or an alias to a missing token or one of another type.
+
+No token round-trips from Figma back to code (see `docs/HISTORY.md`: Tokens Studio's paid tier was
 rejected). If a value is explored in Figma first, it gets ported back into `packages/tokens/tokens/*.json` by
-hand and the plugin re-run.
+hand and re-imported.
 
 ### Derived values aren't tokens
 
@@ -67,7 +102,7 @@ than folded into one, since `.border` and `.border-1` are conceptually distinct 
 vs. explicit width) that could diverge later even though they don't today.
 
 None of this is wired back into albertcss's SCSS yet — same deferred status as the rest of the
-token pipeline (see CLAUDE.md "Bridging into albertcss's real SCSS"). albertcss currently hardcodes
+token pipeline (see `docs/HISTORY.md`, "Deferred: bridging into `albertcss`'s real SCSS"). albertcss currently hardcodes
 `1px`/`2px`/`3px`/`4px` directly in both `.border`/components and the `.border-1`–`.border-4`
 utilities, with no `$border-width` variable tying them together (unlike `$border-radius`, which
 already matches `radius.md` by explicit reference) — introducing that variable, and pointing it and
@@ -156,7 +191,7 @@ sides. Templates and pages are Figma-only compositions — not componentized in 
 
 | Layer             | Figma                                                   | Code / Storybook                                                        |
 | ----------------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Tokens            | Variables (Color / Color Dark / Primitives collections) | `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css` |
+| Tokens            | Variables (`Color` with Light/Dark modes, `Primitives`) | `packages/tokens/tokens/*.json` → `packages/tokens/dist/css/tokens.css` |
 | Atoms             | Base components (Button, Input, Badge)                  | Leaf components                                                         |
 | Molecules         | Composed components (Form Field, Card header)           | Composed components                                                     |
 | Organisms         | Sections (Nav, Data table)                              | Composed components                                                     |
@@ -184,7 +219,7 @@ dev builds 3." Cheap to write, and it's the artifact that actually de-risks the 
 ## Governance
 
 Decided 2026-09-04 (issue #8). Sized for where this project actually is (one contributor) while
-staying the shape that'd generalize to a real team, per CLAUDE.md's stated goal — the checklist gets
+staying the shape that'd generalize to a real team, per the stated goal in `docs/HISTORY.md` — the checklist gets
 followed explicitly rather than skipped just because both hats currently belong to the same person.
 
 **Who can propose a token or component**: anyone. A change starts as a GitHub Issue or directly as a
@@ -218,7 +253,7 @@ look — genuinely useful for a real multi-discipline team — but there's no se
 designer on this project yet to serve, so its main advantage sits unused. Storybook's MDX pages
 already cover "how does this component behave" and "when to use X vs Y" well enough at this scale,
 with zero new tooling. Revisit if this ever grows to actual multi-person, multi-discipline usage —
-same call already made on Tokens Studio (see CLAUDE.md).
+same call already made on Tokens Studio (see `docs/HISTORY.md`).
 
 **The one gap this leaves**: no Figma-side presence — a designer browsing Figma doesn't see
 Storybook docs unless they leave Figma. Closed by a hard rule instead of a bridging tool: **every
@@ -342,10 +377,83 @@ Decision: ship the CI workflow now, leave the ruleset out rather than make the r
 Pro just to unlock it. Revisit if/when the repo goes public or a Pro upgrade happens for other reasons —
 not worth a standalone future issue on its own.
 
+## ADR: Figma build path for 1.0 (2026-12-04, #49)
+
+**Status:** accepted. Replaces the 2026-08/09 free-plan pipeline (custom plugin for variables,
+`scripts/extract-component.mjs` plus the plugin's import panel for components). Evidence for each
+decision is in the spike write-ups under `docs/spikes/`.
+
+### Context
+
+That pipeline was built around two free-plan limits: no multi-mode collections and no MCP write
+access. Figma Professional (one Full seat, bought 2026-12-04) removes both. Four spikes on the Alert
+pilot (#41) tested the replacements in a sandbox copy of the library file.
+
+| Spike | Question                                                | Finding                                                                                                                 |
+| ----- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| A     | Can `use_figma` build a component set?                  | Yes: 10 variants, 6 properties, 100% of colours bound to the right semantic tokens, 11 MCP calls, no cleanup            |
+| B     | Can `generate_figma_design` captures be built on?       | Not for components: frames only, colours bound by value (27% right on Alert), no spacing/radius/type bindings           |
+| C     | Does Code Connect work on Professional?                 | Yes through the CLI; MCP can read mappings but not create them. One active library and one framework per plan           |
+| D     | Can Figma's native DTCG import replace the plugin sync? | Yes with 2025.10 value shapes: Light/Dark modes, aliases, descriptions, scopes, code syntax. Hex strings and `rem` fail |
+
+### Decision
+
+| What                       | How it gets into Figma                                                                                            | Who runs it                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Variables (all tiers)      | Style Dictionary writes one DTCG 2025.10 file per Figma mode; Figma's native import loads them                    | A person (import is UI-only)                                   |
+| Components                 | `use_figma`, binding every property to variables by name, then a `get_screenshot` check against Storybook         | An agent, through the build-component skill (#56)              |
+| Code Connect templates     | Parserless `Component.figma.ts` next to the `.tsx`, checked with `connect parse`, uploaded with `connect publish` | Agent writes and parses; a person or CI publishes with a token |
+| Page and layout references | `generate_figma_design` captures, deleted once they've served their purpose                                       | An agent, on request                                           |
+| Text and effect styles     | `use_figma` from token JSON (native import has no composite types)                                                | An agent                                                       |
+
+Rules that come with it:
+
+- **Bind by name, audit by name.** A binding counts only if it points at the intended token. Value
+  matching (the extractor, captures) looks complete and is mostly wrong, because many tokens share
+  values.
+- **Modes follow aliases.** In a collection with modes, an alias resolves per mode. A token that
+  must not change between Light and Dark aliases into the single-mode Primitives collection or has
+  a fixed value.
+- **Dimensions go to Figma in px.** Code keeps `rem`; the Figma export converts at 16px.
+- **Em-based CSS literals stay literals** in Figma too (for example Alert's 0.5em vertical padding),
+  noted in the component description rather than bound to a spacing token that matches only at
+  16px.
+- **Every MCP-built component gets a visual check** against Storybook before it counts as "Figma
+  ready", as the roadmap already requires.
+
+### Consequences
+
+- **Retired once Phase 1 and 2 land:** the plugin's variable sync (`figma-plugin/`) and the
+  extractor with its import panel (`scripts/extract-component.mjs`). Until the new token export
+  exists, the plugin stays the way to sync variables.
+- **Phase 1 work this creates:** move token values to 2025.10 shapes (done, #50); add a Style
+  Dictionary format per Figma mode with `com.figma.scopes` and `com.figma.codeSyntax`, and collapse
+  `Color` and `Color Dark` into one collection with modes (done, #52; see "Importing variables").
+  Aliases across collections import by name. Still to test: that re-importing keeps component
+  bindings and the reapplied scopes.
+- **Kept, contrary to the roadmap's fallback:** Code Connect. When the 1.0 library file is created,
+  a plan admin makes it the active Code Connect library.
+- **A manual step remains:** a person imports variable files and publishes Code Connect. Both are
+  one action per release, not per component.
+- **Fonts:** Figma substitutes Inter for `system-ui`, so Figma text runs slightly smaller than in
+  the browser. Accepted; revisit only if a brand font is chosen.
+
+### Alternatives rejected
+
+- **Keep the plugin for variables.** It can't make modes, flattens aliases to values, and sets no
+  scopes or code syntax. Native import does all four for free.
+- **Keep the extractor for components.** It makes frames, not component sets, and bound Alert's
+  colours to Button tokens (0% right).
+- **Build components from captures.** Rebinding and componentising a capture is more work than
+  building with `use_figma`.
+- **Drop Code Connect.** The MCP rejection looked like a plan limit; the CLI route proved it isn't.
+
 ## Figma Dev Mode handoff
 
-Confirmed by testing against the imported Button component (2026-09-04, after the matching-logic
-fixes below):
+Written for the extractor-imported Button (2026-09-04). Code Connect now puts the React snippet in
+Dev Mode for mapped components, and the extractor is being retired (see the ADR above), so this
+section applies to components that aren't mapped yet. Confirmed by testing against the imported
+Button component (2026-09-04, after the matching-logic fixes below):
 
 - **Inspect panel**: selecting a bound fill/text/border color shows the actual Variable name (e.g.
   `semantic/button/primary/border`), not just a hex swatch — this is what a developer should read

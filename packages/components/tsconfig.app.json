@@ -21,5 +21,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // Code Connect templates import the "figma" module, which only exists
+  // inside Figma's template runtime, so tsc can't check them.
+  "exclude": ["src/**/*.figma.ts"]
 }

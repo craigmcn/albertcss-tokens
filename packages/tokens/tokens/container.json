@@ -1,10 +1,10 @@
 {
   "container": {
     "maxWidth": {
-      "sm": { "$type": "dimension", "$value": "540px" },
-      "md": { "$type": "dimension", "$value": "720px" },
-      "lg": { "$type": "dimension", "$value": "960px" },
-      "xl": { "$type": "dimension", "$value": "1140px" }
+      "sm": { "$type": "dimension", "$value": { "value": 540, "unit": "px" } },
+      "md": { "$type": "dimension", "$value": { "value": 720, "unit": "px" } },
+      "lg": { "$type": "dimension", "$value": { "value": 960, "unit": "px" } },
+      "xl": { "$type": "dimension", "$value": { "value": 1140, "unit": "px" } }
     }
   }
 }

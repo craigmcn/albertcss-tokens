@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Alert } from "./Alert";
 
 const meta: Meta<typeof Alert> = {
-  title: "Molecules/Alert",
+  title: "Components/Alert",
   component: Alert,
   argTypes: {
     variant: {
@@ -64,6 +64,20 @@ export const Dismissible: Story = {
     children: "Single line success message with a close button",
     onClose: () => {},
   },
+};
+
+export const MultiLine: Story = {
+  args: {
+    variant: "success",
+    children:
+      "A longer success message that wraps onto more than one line, so the close button lines up with the first line of text",
+    onClose: () => {},
+  },
+  render: (args) => (
+    <div style={{ maxWidth: "24rem" }}>
+      <Alert {...args} />
+    </div>
+  ),
 };
 
 export const AllVariants: Story = {

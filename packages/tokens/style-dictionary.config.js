@@ -1,3 +1,12 @@
+import StyleDictionary from "style-dictionary";
+import { figmaColor, figmaFiles, figmaPrimitives } from "./figma-export.js";
+
+StyleDictionary.registerFormat({
+  name: "figma/primitives",
+  format: figmaPrimitives,
+});
+StyleDictionary.registerFormat({ name: "figma/color", format: figmaColor });
+
 export default {
   source: ["tokens/**/*.json"],
   platforms: {
@@ -11,6 +20,12 @@ export default {
           options: { selector: ":root" },
         },
       ],
+    },
+    // Files for Figma's native variable import; formats read original values.
+    figma: {
+      transforms: ["name/kebab"],
+      buildPath: "dist/figma/",
+      files: figmaFiles,
     },
   },
 };

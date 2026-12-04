@@ -31,4 +31,9 @@ export default tseslint.config(
       sourceType: "module",
     },
   },
+  {
+    // Node scripts in the tokens package (Style Dictionary config, validator).
+    files: ["packages/tokens/**/*.js"],
+    languageOptions: { globals: { console: "readonly", process: "readonly" } },
+  },
 );

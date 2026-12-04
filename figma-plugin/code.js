@@ -8,8 +8,8 @@
 //   "Color Dark" — color.dark-mode.* value where one exists, otherwise
 //                  falls back to the same value as "Color".
 //   "Primitives" — everything that isn't a color (spacing, radius, font,
-//                  breakpoint), stored as STRING (dimensions, to preserve
-//                  rem/px/% units) or FLOAT (plain numbers).
+//                  breakpoint): FLOAT for px/rem dimensions and numbers,
+//                  STRING for the rest. Values use DTCG 2025.10 shapes.
 
 figma.showUI(__html__, { width: 340, height: 480 });
 
@@ -73,35 +73,20 @@ function collectLeaves(node, path, out) {
 }
 
 // Figma's numeric properties (corner radius, auto-layout gap/padding, etc.)
-// only accept FLOAT variables, in px, with no unit — convert rem/px dimension
-// strings to a plain px number (16px base, matching the CSS default) so those
-// variables are actually bindable. Percentage values (e.g. radius.circle's
-// "50%") have no static px equivalent, since they scale with element size in
-// CSS — those are left as STRING and won't appear as bindable options.
+// only accept FLOAT variables, in px, with no unit, so rem dimensions are
+// converted at 16px (the CSS default) to make those variables bindable.
 function dimensionToFloat(value) {
-  var remMatch = /^(-?[\d.]+)rem$/.exec(value);
-  if (remMatch) return parseFloat(remMatch[1]) * 16;
-  var pxMatch = /^(-?[\d.]+)px$/.exec(value);
-  if (pxMatch) return parseFloat(pxMatch[1]);
-  if (value === "0") return 0;
+  if (!value || typeof value !== "object" || !("unit" in value)) return null;
+  if (value.unit === "rem") return value.value * 16;
+  if (value.unit === "px") return value.value;
   return null;
 }
 
-function hexToRgba(hex) {
-  var clean = hex.replace("#", "");
-  if (clean.length === 3) {
-    clean = clean
-      .split("")
-      .map(function (c) {
-        return c + c;
-      })
-      .join("");
-  }
-  var r = parseInt(clean.substring(0, 2), 16) / 255;
-  var g = parseInt(clean.substring(2, 4), 16) / 255;
-  var b = parseInt(clean.substring(4, 6), 16) / 255;
-  var a = clean.length >= 8 ? parseInt(clean.substring(6, 8), 16) / 255 : 1;
-  return { r: r, g: g, b: b, a: a };
+// DTCG 2025.10 colours are { colorSpace, components: [r, g, b] in 0–1,
+// alpha? }. Figma takes the same 0–1 channels, so no hex parsing is needed.
+function colorToRgba(color) {
+  var c = color.components;
+  return { r: c[0], g: c[1], b: c[2], a: "alpha" in color ? color.alpha : 1 };
 }
 
 async function findCollection(name) {
@@ -176,7 +161,7 @@ async function syncColors(colorTokens) {
     return {
       name: leaf.path.join("/"),
       resolvedType: "COLOR",
-      value: hexToRgba(leaf.value),
+      value: colorToRgba(leaf.value),
     };
   });
   var darkEntries = leaves.map(function (leaf) {
@@ -184,7 +169,7 @@ async function syncColors(colorTokens) {
     return {
       name: name,
       resolvedType: "COLOR",
-      value: hexToRgba(darkOverrides[name] || leaf.value),
+      value: colorToRgba(darkOverrides[name] || leaf.value),
     };
   });
 
@@ -222,6 +207,10 @@ async function syncPrimitives(tokens) {
         if (asFloat !== null) {
           resolvedType = "FLOAT";
           value = asFloat;
+        } else if (leaf.value && typeof leaf.value === "object") {
+          // Durations ({ value: 150, unit: "ms" }) have no Figma number type.
+          resolvedType = "STRING";
+          value = leaf.value.value + leaf.value.unit;
         } else {
           resolvedType = "STRING";
           value = String(leaf.value);
