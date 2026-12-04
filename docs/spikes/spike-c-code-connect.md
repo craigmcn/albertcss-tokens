@@ -5,8 +5,11 @@ Run 2026-12-04 for #47. Sandbox file:
 Compare with [Spike A](spike-a-use-figma-alert.md) and [Spike B](spike-b-generate-figma-design.md).
 Feeds the Phase 0 ADR.
 
-**Result: rejected.** Figma refuses Code Connect mappings on the Professional plan. 1.0 goes ahead
-without Code Connect.
+**Result so far: the MCP route is rejected, and the UI and CLI routes are still to test.** Figma
+answered on the forum (2026-12-04): "On the Professional plan, creating Code Connect connections
+with MCP is not supported at this time. You can create connections through the Code Connect UI or
+the CLI for Professional teams. Figma MCP can then use those active connections, but it currently
+doesn't support creating them." So the rejection below applies to `add_code_connect_map` only.
 
 ## What was tried
 
@@ -28,20 +31,15 @@ Error from step 4:
 
 4 tool calls, no changes to the Figma file.
 
-## Why the CLI route wasn't run separately
+## Next: the CLI and UI routes
 
-The issue asked for the Code Connect CLI (`@figma/code-connect`, currently 2.1.1). The CLI publishes
-through the same Figma server, and it needs a personal access token with Code Connect write scope.
-No token is set up here, so I didn't make one just to hit the same plan check. Figma's own
-Code Connect skill also lists "Organization or Enterprise plan required" as a prerequisite.
-Figma's help page says Professional allows 1 library and 1 framework, but in practice the check is
-on the plan, not on how many libraries or frameworks you use. This matches the forum report linked
-in `docs/ROADMAP-1.0.md`, which also found no Code Connect token scope on Professional.
+Both need the Alert component published to a team library first. The template is ready:
+`packages/components/src/components/Alert.figma.ts` (parserless, maps all six Figma properties)
+with `packages/components/figma.config.json`. The CLI needs a personal access token with the
+Code Connect write scope; the forum thread said that scope was missing on Professional, so check
+for it when creating the token.
 
-Publishing the library wouldn't change this. The error is about the plan, not about whether the
-component is published.
-
-## What 1.0 does instead (proposed for the ADR)
+## Fallback if the CLI and UI also fail (proposed for the ADR)
 
 The roadmap already decided to drop Code Connect rather than pay for Organization.
 
@@ -56,6 +54,6 @@ The roadmap already decided to drop Code Connect rather than pay for Organizatio
 
 ## Follow-up
 
-- Raise the gap between the docs and the plan check with Figma support, quoting the debug UUID above.
-- Look at Code Connect again only if the plan moves to Organization, and then use parserless
-  `.figma.ts` templates (the format the current Figma skill writes).
+- No support ticket needed: Figma's forum answer explains the rejection.
+- Agents can still read connections through MCP once they exist, so a CLI-published mapping
+  serves both Dev Mode and agent workflows.
