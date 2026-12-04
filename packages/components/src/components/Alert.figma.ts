@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/yceNUSPpSwrjOupaECmMyS/Albert-CSS-Design-System--Copy-?node-id=2003-62
+// url=https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=7-21
 // source=packages/components/src/components/Alert.tsx
 // component=Alert
 import figma from "figma";

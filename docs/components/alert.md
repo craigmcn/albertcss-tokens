@@ -9,18 +9,14 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 
 ## Figma
 
-Not built yet — placeholder per `docs/COMPONENT_CONTRACT_TEMPLATE.md`. Add the frame link here once
-it exists.
+[Alert component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=7-21) in the AlbertCSS Library file, built with `use_figma` during the 1.0
+pilot (#41). `Variant` (5) × `Size` (base, sm), plus `Message` (text), `Dismissible` (shows the ×),
+`Show icon` and `Icon` (slot). Colours bind to `Color` (Light/Dark modes), radius, border width,
+horizontal padding and font size to `Primitives`. Vertical padding (0.5em), the × size (1.5em) and
+the opacities stay literal, as they are in `Alert.css`. Code Connect: `Alert.figma.ts`.
 
-Extraction config: `component-configs/alerts.json` (selector `#alerts .alert`, scoped to the Alerts
-gallery — an earlier unscoped `.alert` attempt also pulled in an unrelated alert used as an example
-inside the Spacing section's "Legacy utilities" note). Building this config was also what surfaced
-three real `scripts/extract-component.mjs` bugs, now fixed: inline `<code>`/`<a>` content inside
-`.alert__text` was walked as a separate sibling frame instead of staying part of the sentence (see
-`figma-plugin/README.md`'s "Known limitations"); and Font Awesome icon elements (`.alert__icon`,
-`.alert__close`) captured as empty, zero-content frames instead of being excluded, since the icon
-kit script is domain-restricted and never resolves against a local server — both are now dropped
-from extraction rather than importing as blank space.
+The earlier extractor route (`component-configs/alerts.json`, `scripts/extract-component.mjs`) is
+superseded and due to retire with #59.
 
 ## Variants
 
