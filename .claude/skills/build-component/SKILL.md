@@ -32,7 +32,11 @@ the same, but steps 1–4 check and update what exists rather than writing it fr
   it; "no user-facing change" needs checking, not assuming.
 
 A rework tests the Figma, Code Connect and docs steps. It doesn't show whether steps 1–4 work for
-a component built from nothing; the first new component (Phase 3, batch 1) does that.
+a component built from nothing; the first new component (Phase 3, batch 1) does that. Button's
+rework still found a bug, missing tests and a Storybook canvas problem in steps 1–4, so check them.
+
+Check dark mode with axe (`@storybook/addon-a11y` or a Playwright sweep), not just by eye: a
+transparent component is only as readable as the canvas behind it.
 
 ## Steps
 
@@ -127,9 +131,9 @@ The Figma MCP server can't create mappings on Professional, so don't call `add_c
 Project 19. Find the component's issue item, then set its stage as each step finishes. Set the
 Atomic level once.
 
-The stages above follow this skill's code-first order, so `Figma ready` comes after `Building`.
-`DESIGN_PROCESS.md`'s status taxonomy and governance still put Figma first. That contradiction is
-known and is to be settled after the Button rework (#60); until then, follow the table.
+The stages follow the code-first order in `DESIGN_PROCESS.md` ("Governance"), so `Figma ready`
+comes after `Building`. `In Storybook` isn't used. If the project moves to Figma-first design (a designer
+joins), this skill's step order needs reviewing with it.
 
 ```sh
 ISSUE=<issue number>   # the component's own issue, e.g. 60 for Button

@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, userEvent } from "storybook/test";
 import { Button } from "./Button";
 
 const meta: Meta<typeof Button> = {
-  title: "Atoms/Button",
+  title: "Components/Button",
   component: Button,
   argTypes: {
     variant: {
@@ -25,6 +26,7 @@ const meta: Meta<typeof Button> = {
   },
   args: {
     children: "Button",
+    onClick: fn(),
   },
 };
 
@@ -69,6 +71,40 @@ export const Large: Story = {
 
 export const Disabled: Story = {
   args: { variant: "primary", disabled: true },
+  play: async ({ args, canvas }) => {
+    const button = canvas.getByRole("button");
+    await expect(button).toBeDisabled();
+    // pointerEventsCheck: 0, because a disabled button blocks the pointer.
+    await userEvent.click(button, { pointerEventsCheck: 0 });
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
+};
+
+export const Clicked: Story = {
+  args: { variant: "primary" },
+  play: async ({ args, canvas }) => {
+    const button = canvas.getByRole("button");
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledOnce();
+    // user-event's synthetic click counts as :focus-visible, which a real
+    // mouse click doesn't; blur so the canvas shows the post-click look.
+    button.blur();
+  },
+};
+
+// Keyboard focus shows the ring; Enter and Space activate. That a mouse click
+// shows no ring needs real input, so it's checked by hand, not here.
+export const KeyboardFocus: Story = {
+  args: { variant: "primary" },
+  play: async ({ args, canvas }) => {
+    const button = canvas.getByRole("button");
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await expect(getComputedStyle(button).boxShadow).not.toBe("none");
+    await userEvent.keyboard("{Enter}");
+    await userEvent.keyboard(" ");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
 };
 
 export const AllVariants: Story = {

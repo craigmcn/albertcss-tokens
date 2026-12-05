@@ -248,19 +248,26 @@ PR with the component contract (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) filled ou
 "design system team" role required to propose.
 
 **Two review gates for a component, staged across the pipeline rather than both piled onto one
-final PR** — each maps onto a step in the [status taxonomy](#status-taxonomy) below:
+final PR.** Code comes before Figma (settled after the Button rework, #60): Storybook is the
+reference the Figma build is measured against, and the repo syncs code → Figma only. That suits
+porting an already-designed albertcss with a developer as the only contributor. **Revisit if work
+starts in Figma** (a designer joins, or new components are designed rather than ported): reorder
+the steps, the taxonomy and the build-component skill so design is reviewed before code. Each step maps
+onto the [status taxonomy](#status-taxonomy) below and the build-component skill
+(`.claude/skills/build-component/`):
 
 1. Contract written and agreed (`Proposed`).
 2. Tokens added/updated if the component needs new ones (`Tokens ready`).
-3. Figma component built or updated, bound to those tokens (`Figma ready`).
-4. **Design review** — does the Figma component actually match the contract? Sign-off from
-   whoever owns "the design hat" for that component. Gates the Figma → code handoff, so nobody
-   builds against a design that isn't settled yet.
-5. Code built (`Building`).
-6. **Code review** — correct implementation, binds to semantic tokens (never a primitive
-   directly), passes lint/typecheck/a11y checks. Normal GitHub PR review. Gates the code → merge
-   handoff (`In Storybook` once merged).
-7. Documented — MDX page with the Figma link, per "Documentation site" below (`Documented`).
+3. Code and stories built: CSS, React, a story per variant and state, a11y clean, `play` tests if
+   interactive (`Building`).
+4. Figma component set built from the stories, bound to the same tokens and audited by variable
+   name.
+5. **Design review**: does the Figma component, shown in Light and Dark next to Storybook, match
+   the contract? Sign-off from whoever owns "the design hat" (`Figma ready`). A design change here
+   goes back into the code, not just the Figma file.
+6. Code Connect mapped and docs written: the MDX page and contract link the Figma node.
+7. **Code review**: correct implementation, semantic tokens only (never a primitive directly),
+   lint/typecheck/a11y passing. Normal GitHub PR review; merging is `Documented`.
 
 **Token-only changes** (no new component): code review only — matches "Changing a token" above,
 since no new design surface is being introduced.
@@ -509,11 +516,13 @@ pattern used across Craig's repos) so "is this safe to use yet" is answerable wi
 person:
 
 ```
-Proposed → Tokens ready → Figma ready → Building → In Storybook → Documented
+Proposed → Tokens ready → Building → Figma ready → Documented
 ```
 
 A component only reaches "Documented" once its Storybook doc page (contract above) is written
-and its Figma library entry has all values bound to Variables.
+and its Figma library entry has all values bound to Variables. Code, Figma and docs merge in one
+PR, so there's no separate "In Storybook" stage any more; the board keeps that option only for
+older items.
 
 ## Source of truth by question
 

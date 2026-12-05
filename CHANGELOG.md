@@ -16,6 +16,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   shared focus rings (`color.semantic.*`), with dark-mode values under `color.dark-mode.semantic.*`.
 - `Button`, `Card` and `Alert` React components in `@albertcss/components`, with Storybook docs.
 - `Alert` `MultiLine` story.
+- `Button` `Clicked` and `KeyboardFocus` stories, with `play` tests for clicking, keyboard focus and
+  activation, and a disabled button ignoring clicks.
 - Figma variable files in `dist/figma/` (`Primitives/Value`, `Color/Light`, `Color/Dark`) for
   Figma's native variable import, with scopes and WEB code syntax.
 - `dist/figma/styles.json`: text styles (`Body/sm`, `Body/base`, `Body/lg`) and elevation effect
@@ -31,8 +33,15 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   `0.2s`, were `150ms` and `200ms`).
 - `radius.circle` (`50%`) is typed `string`, since a DTCG dimension can't hold a percentage.
 - The Alert story moved from `Molecules/Alert` to `Components/Alert`.
+- The Button story moved from `Atoms/Button` to `Components/Button` (story IDs
+  `components-button--*`).
+- Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
+  only: a mouse click no longer leaves a ring or a sticky fill.
 
 ### Fixed
 
 - Alert's close button is centred on the first line of text, so it no longer sits high and stays
   level with line one when the message wraps.
+- A disabled Button no longer fills in on hover.
+- Button's keyboard focus stays visible in forced-colors (high contrast) mode, where the box-shadow
+  ring isn't drawn.

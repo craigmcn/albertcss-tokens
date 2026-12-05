@@ -1,8 +1,7 @@
 # Component Contract: Button
 
-First component built end-to-end through the process in `docs/DESIGN_PROCESS.md` — the pipeline-proof
-milestone (GitHub issue #17). Ported from albertcss's `_buttons.scss`, scoped down (see "Out of scope"
-below).
+Ported from albertcss's `_buttons.scss`, scoped down (see "Out of scope" below). First built as the
+pipeline-proof prototype (#17), then reworked through the build-component skill (#60).
 
 This is the pre-build planning artifact — kept for the record. The published reference is
 `packages/components/src/components/Button.mdx` (rendered in Storybook), which also links to the Figma frame below; treat
@@ -10,13 +9,22 @@ that page as canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Document
 
 ## Figma
 
-https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?node-id=48-1527
+[Button component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=19-243) in the AlbertCSS Library file, built with `use_figma` (#60).
+`Variant` (7) × `Size` (sm, base, lg) × `State` (default, hover, focus, disabled), plus `Label`
+(text). Colours bind to `Color` (Light/Dark modes); border width to `border/width/1`, radius to
+`radius/md` (`radius/lg` for lg) and the base font size to `font/size/base`. The focus ring's
+colour binds to the variant's `focusRing`. The em-based padding, the sm and lg font sizes, the
+`0.2rem` ring spread and the disabled opacity stay literal, as they are in `Button.css`. Code
+Connect: `Button.figma.ts` (`State=disabled` maps to `disabled`; hover and focus have no prop).
+
+The earlier sandbox frame (`Albert-CSS-Design-System`, node 48-1527) came from the extractor and
+binds by value; it's superseded and retires with #59.
 
 ## Variants
 
 | Variant     | Figma variable(s)                                                                                     |
 | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `default`   | `semantic/button/default/*` (Color + Color Dark collections)                                          |
+| `default`   | `semantic/button/default/*` (`Color` collection, Light and Dark modes)                                |
 | `primary`   | `semantic/button/primary/*`                                                                           |
 | `secondary` | `semantic/button/secondary/*`                                                                         |
 | `danger`    | `semantic/button/danger/*`                                                                            |
@@ -24,18 +32,24 @@ https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?nod
 | `success`   | `semantic/button/success/*` (aliases albertcss's `$green`, matching its `.button--success` CSS class) |
 | `warning`   | `semantic/button/warning/*`                                                                           |
 
-Each variant binds `bg`/`text`/`border`/`hoverBg`/`hoverText`/`hoverBorder`/`focusRing` — see
-`packages/tokens/tokens/color.json`'s `color.semantic.button` tree for the exact token names.
+Each variant binds `text`/`border`/`hoverBg`/`hoverText`/`hoverBorder`/`focusRing` (plus `bg` for
+`default`; the others are transparent) — see `packages/tokens/tokens/color.json`'s
+`color.semantic.button` tree for the exact token names. The `danger`, `info`, `success` and `warning`
+focus rings alias the shared `semantic.focusRing.*` tokens.
+
+Sizes: `sm` (0.9em, padding 0.25em 0.5em), `base` (padding 0.5em 1em) and `lg` (1.25em, radius
+`radius.lg`, padding 0.5em 1em, 1px less at the bottom, as albertcss has it). Line height is inherited (`font: inherit`): `normal` in Storybook and
+Figma (Inter Auto), 1.5 under albertcss's `body` rule, so buttons there are a little taller.
 
 ## States
 
 | State    | Behavior / visual change                                                          | Notes                                                                                                                                       |
 | -------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Default  | Outline style: transparent/white bg, colored border + text                        | `default` variant only has a white bg; primary/secondary/danger are transparent-bg outline until hover                                      |
-| Hover    | Filled: colored bg, white text, darker border                                     | Matches albertcss exactly (`background-color: $primary` etc.)                                                                               |
-| Focus    | Same as hover, plus a `0.2rem` box-shadow ring in the variant's `focusRing` token | Keyboard-visible — `:focus` and `:hover` share styling in albertcss's source, ring is what makes focus distinguishable                      |
-| Active   | Same as hover/focus (albertcss doesn't distinguish `:active` further)             |                                                                                                                                             |
-| Disabled | `opacity: 0.5`, `cursor: not-allowed`                                             | **New** — albertcss's source has no disabled state at all; added here since it's an accessibility requirement, not a parity gap to preserve |
+| Default  | Outline style: coloured border and text                                           | `default` has a surface background; the other variants are transparent until hover                                                          |
+| Hover    | Filled: coloured bg, white text, darker border                                    | Matches albertcss (`background-color: $primary` etc.). Not applied to a disabled button                                                     |
+| Focus    | Same as hover, plus a `0.2rem` box-shadow ring in the variant's `focusRing` token | `:focus-visible`, so keyboard focus only: a mouse click leaves no ring or sticky fill. albertcss uses `:focus`; this is a deliberate change |
+| Active   | Same as hover (albertcss doesn't distinguish `:active` further)                   |                                                                                                                                             |
+| Disabled | `opacity: 0.5`, `cursor: not-allowed`, no hover change                            | **New**: albertcss has no disabled state; added because it's an accessibility requirement, not a parity gap to preserve                     |
 | Error    | N/A                                                                               | Buttons don't have an error state in albertcss; `danger` variant covers destructive actions                                                 |
 | Loading  | Not implemented                                                                   | Out of scope for this pass — no loading-spinner token or pattern exists yet                                                                 |
 
@@ -48,9 +62,11 @@ No change across breakpoints — matches albertcss (buttons aren't breakpoint-de
 - **Focus order**: natural DOM order, no `tabIndex` override.
 - **ARIA role**: native `<button>` element — no custom role needed. `type="button"` by default (won't
   accidentally submit a form).
-- **Contrast requirements**: not yet formally checked against WCAG AA — tracked by issue #15 (a11y addon)
-  once wired into this story.
-- **Keyboard interaction**: standard button semantics (Space/Enter activate) — no custom key handling.
+- **Contrast requirements**: axe passes on every story in Light and Dark, including the focused
+  state. Outline variants rely on the page background, so dark mode needs a dark surface behind
+  them (Storybook's canvas uses `semantic.surface.default`). Disabled buttons are exempt (WCAG 1.4.3).
+- **Keyboard interaction**: standard button semantics (Space/Enter activate) — no custom key
+  handling. The `KeyboardFocus`, `Clicked` and `Disabled` stories have `play` tests for this.
 
 ## Using outside React
 
@@ -72,4 +88,4 @@ not silently folded into this contract later.
 
 ## Status
 
-Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19) — issue #17.
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19) — issue #60.

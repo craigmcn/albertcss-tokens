@@ -8,7 +8,17 @@
   color-scheme: light dark;
 }
 
+/* Transparent components (outline buttons) show the page behind them, so the
+ * canvas must follow the colour scheme too, or dark mode is judged on white. */
 body {
+  background-color: light-dark(
+    var(--color-semantic-surface-default),
+    var(--color-dark-mode-semantic-surface-default)
+  );
+  color: light-dark(
+    var(--color-semantic-text-default),
+    var(--color-dark-mode-semantic-text-default)
+  );
   font-family: var(--font-family-body);
 }
 
