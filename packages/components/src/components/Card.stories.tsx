@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Card } from "./Card";
 
 const meta: Meta<typeof Card> = {
-  title: "Molecules/Card",
+  title: "Components/Card",
   component: Card,
   argTypes: {
     variant: {
@@ -57,6 +57,12 @@ export const Warning: Story = {
 
 export const NoTitle: Story = {
   args: { variant: "primary", title: undefined },
+};
+
+// The title prop renders as given; a heading inside it picks up the
+// .card__title > * rule (font-size-lg, no margin), as in albertcss.
+export const HeadingTitle: Story = {
+  args: { variant: "primary", title: <h2>Card title</h2> },
 };
 
 export const AllVariants: Story = {

@@ -1,7 +1,7 @@
 # Component Contract: Card
 
-Second component built through the process in `docs/DESIGN_PROCESS.md`. Ported from albertcss's
-`_cards.scss`, scoped down (see "Out of scope" below).
+Ported from albertcss's `_cards.scss`, scoped down (see "Out of scope" below). First built as the
+second prototype component, then reworked through the build-component skill (#61).
 
 This is the pre-build planning artifact — kept for the record. The published reference is
 `packages/components/src/components/Card.mdx` (rendered in Storybook); treat that page as
@@ -9,7 +9,10 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 
 ## Figma
 
-https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?node-id=66-1924
+Not built yet: the Card component set goes in the AlbertCSS Library with `use_figma` (#61).
+
+The earlier sandbox frame (`Albert-CSS-Design-System`, node 66-1924) came from the extractor and
+binds by value; it's superseded and retires with #59.
 
 ## Variants
 
@@ -26,6 +29,15 @@ https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?nod
 Each variant binds `border`/`titleBg`/`titleText` — see `packages/tokens/tokens/color.json`'s `color.semantic.card`
 tree for the exact token names. `card.bg` (the outer card background) is a single shared value
 across every variant, not per-variant.
+
+In dark mode the `default` title background is `grey.900` (`#363640`), matching albertcss, where
+`--silver` swaps to `$grey-900`. The first port kept `silver` in both modes, which put white
+text on a light background (contrast 1.18:1); fixed in #61.
+
+Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border (literal, as in
+Button and Alert). A heading inside the title gets `font.size.lg` (1.25rem; albertcss has 1.2rem,
+which has no token) and no margin. Children of the body are spaced `1em` apart (em-based, so
+literal). Plain-text titles stay at the body size.
 
 **New this component**: `semantic/surface/default`, `semantic/text/default`, `semantic/border/default`
 were extracted as top-level shared semantic tokens (not nested under `button` or `card`), since
@@ -60,8 +72,8 @@ No change across breakpoints — matches albertcss (cards aren't breakpoint-depe
   If a card's title should be announced as a heading, wrap the `title` prop content in an actual
   heading element (`<h2>` etc.) yourself — `Card` renders whatever `title` is given, unopinionated
   about heading level, since that depends on the surrounding page structure.
-- **Contrast requirements**: not yet formally checked against WCAG AA for every variant pairing —
-  the a11y addon (`@storybook/addon-a11y`) runs against every story here; check its panel.
+- **Contrast requirements**: axe passes on every story in Light and Dark, including the default
+  title in dark mode (white on `grey.900`, 11.9:1).
 - **Keyboard interaction**: none — not an interactive element itself.
 
 ## Using outside React
@@ -100,4 +112,4 @@ properties, no React):
 
 ## Status
 
-Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19).
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19) — issue #61.
