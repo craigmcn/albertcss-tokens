@@ -123,3 +123,17 @@ pipeline is further proven out, as a deliberate, separate, later piece of work. 
   the build-component skill are on #56. PR #85.
 - **Open questions then:** whether re-importing variables keeps component bindings and the
   reapplied scopes; Code Connect publishing from CI needs a repository secret.
+
+## 2026-12-04: build-component skill (#56)
+
+- `.claude/skills/build-component/` encodes the 1.0 pipeline for one component as ten steps, each
+  with a done-when check and a board stage, and marks the hand-offs that need a person: agreeing
+  the contract, importing variables, signing off the design, publishing Code Connect, merging.
+- `figma-build.md` keeps the Alert build scripts that worked (read, build one variant and clone,
+  rewire, audit by name, Light/Dark review frame), with the #56 lessons next to the code they
+  apply to. `measure-story.mjs` measures a story in Light or Dark with Playwright, so the Figma
+  build is compared with numbers rather than by eye.
+- Not pressure-tested with subagents. The Button and Card reworks (#60, #61) start from working
+  prototypes, so they test the Figma, Code Connect and docs steps, and the skill has a rework
+  section for steps 1–4. The first full run is the first new component (Phase 3, batch 1).
+  Whatever a run gets wrong goes back into the skill in that run's PR.

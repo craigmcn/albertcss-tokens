@@ -1,0 +1,280 @@
+# Figma build reference
+
+These scripts built Alert (`7:21`) in the AlbertCSS Library, cut down to the parts every component
+needs. Each one is a separate `use_figma` call (file key `AFRRHGW4oCKhOFhPf3logt`). Load the
+`figma:figma-use` and `figma:figma-generate-library` skills first. Pass node IDs between calls as
+string literals, because nothing carries over from one call to the next.
+
+## 1. Read before writing
+
+One read-only call: page names, the existing component sets, and the variable names the component
+will need. Check every structural variable, not just the colours (`border/width/*`, `spacing/0`,
+`radius/*`, `font/size/*`). Spike A's first build missed two.
+
+```js
+const vars = await figma.variables.getLocalVariablesAsync();
+const want = [
+  "semantic/alert/",
+  "border/width/",
+  "radius/",
+  "spacing/",
+  "font/size/",
+];
+return {
+  pages: figma.root.children.map((p) => ({ id: p.id, name: p.name })),
+  vars: vars
+    .filter((v) => want.some((w) => v.name.startsWith(w)))
+    .map((v) => v.name),
+};
+```
+
+## 2. Build: one variant, clone, then rewire
+
+Build the base variant completely: auto layout, children, component properties, bindings. Combine
+it into a set and clone it for every other variant. **`clone()` drops every
+`componentPropertyReferences`**, and a cloned slot comes back as a plain `FRAME`, so step 3 runs
+afterwards. Keep all styling in one `style(node, variant, size)` function, so the base and the
+clones are styled by the same code.
+
+```js
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+const page = figma.root.children.find((p) => p.name === "Alert"); // page per component
+await figma.setCurrentPageAsync(page);
+
+const vars = await figma.variables.getLocalVariablesAsync();
+const V = Object.fromEntries(vars.map((v) => [v.name, v]));
+const need = (n) => {
+  if (!V[n]) throw new Error("Missing variable " + n); // fail before anything is half-built
+  return V[n];
+};
+const paint = (n) =>
+  figma.variables.setBoundVariableForPaint(
+    { type: "SOLID", color: { r: 0, g: 0, b: 0 } },
+    "color",
+    need(n),
+  );
+
+function style(c, variant, size) {
+  const sm = size === "sm";
+  c.fills = [paint("semantic/alert/default/bg")];
+  c.strokes = [paint(`semantic/alert/${variant}/border`)];
+  for (const s of [
+    "strokeTopWeight",
+    "strokeRightWeight",
+    "strokeBottomWeight",
+    "strokeLeftWeight",
+  ])
+    c.setBoundVariable(s, need("border/width/1"));
+  for (const r of [
+    "topLeftRadius",
+    "topRightRadius",
+    "bottomLeftRadius",
+    "bottomRightRadius",
+  ])
+    c.setBoundVariable(r, need("radius/md"));
+  c.setBoundVariable("paddingLeft", need("spacing/2"));
+  c.setBoundVariable("paddingRight", need("spacing/2"));
+  // An em-based CSS value stays a literal; say so in the set's description.
+  c.paddingTop = c.paddingBottom = sm ? 0 : 8;
+  // Opacities are CSS literals too, and easy to miss (Spike A did): copy every one.
+  c.children.find((n) => n.name === "Icon").opacity = sm ? 0.75 : 0.5;
+  c.children.find((n) => n.name === "alert__close").opacity = sm ? 0.75 : 0.5;
+  c.findOne((n) => n.name === "Message").fills = [
+    paint(`semantic/alert/${variant}/text`),
+  ];
+}
+
+const c = figma.createComponent();
+page.appendChild(c);
+c.name = "Variant=default, Size=base";
+c.layoutMode = "HORIZONTAL";
+c.resize(488, 52); // resize() resets both sizing modes to FIXED, so it comes first
+c.primaryAxisSizingMode = "FIXED";
+c.counterAxisSizingMode = "AUTO"; // hug height; clones copy whatever this is
+
+const slot = c.createSlot();
+slot.name = "Icon"; // later lookups use the name: type is SLOT only until cloned
+// ... text, close button and other children ...
+
+const pMsg = c.addComponentProperty("Message", "TEXT", "Alert message");
+const pDis = c.addComponentProperty("Dismissible", "BOOLEAN", false);
+const pIcon = c.addComponentProperty("Show icon", "BOOLEAN", false);
+slot.componentPropertyReferences = {
+  ...slot.componentPropertyReferences, // keeps the SLOT property createSlot() made
+  visible: pIcon,
+};
+c.findOne((n) => n.name === "Message").componentPropertyReferences = {
+  characters: pMsg,
+};
+c.children.find((n) => n.name === "alert__close").componentPropertyReferences =
+  { visible: pDis };
+style(c, "default", "base");
+
+const set = figma.combineAsVariants([c], page);
+set.name = "Alert";
+for (const size of ["base", "sm"])
+  for (const variant of ["default", "info", "success", "danger", "warning"]) {
+    if (variant === "default" && size === "base") continue;
+    const v = c.clone();
+    set.appendChild(v);
+    v.name = `Variant=${variant}, Size=${size}`;
+    style(v, variant, size);
+  }
+// Lay variants out in a grid, then resize the set to fit.
+set.description =
+  "What it is, what each property does, and which values stay literal and why.";
+return {
+  setId: set.id,
+  props: Object.keys(set.componentPropertyDefinitions), // check the slot's is "Icon#…"
+  variants: set.children.map((v) => ({ id: v.id, name: v.name })),
+};
+```
+
+A failed `use_figma` call rolled back completely in this file, so a fixed retry was safe. Still run
+a read-only check of the page before retrying, in case it didn't.
+
+## 3. Rewire every variant and re-assert hug sizing
+
+Property keys get a `#id` suffix, so find them by prefix on the set. Rewire every variant, including
+the base one. A slot that came back as a frame still takes `slotContentId`. Replace `"7:21"` (Alert's
+set) with the `setId` step 2 returned, here and in steps 4 and 5.
+
+```js
+const set = await figma.getNodeByIdAsync("7:21");
+const defs = Object.keys(set.componentPropertyDefinitions);
+const key = (p) => {
+  const k = defs.find((d) => d.startsWith(p + "#"));
+  if (!k) throw new Error("No component property " + p); // an undefined key unwires silently
+  return k;
+};
+for (const v of set.children) {
+  // Alert's resize() came after hug was set, so every clone was fixed at 52 (sm should be 29).
+  v.counterAxisSizingMode = "AUTO";
+  v.findOne((n) => n.name === "Message").componentPropertyReferences = {
+    characters: key("Message"),
+  };
+  v.children.find(
+    (n) => n.name === "alert__close",
+  ).componentPropertyReferences = {
+    visible: key("Dismissible"),
+  };
+  v.children.find((n) => n.name === "Icon").componentPropertyReferences = {
+    visible: key("Show icon"),
+    slotContentId: key("Icon"),
+  };
+}
+return {
+  // One distinct row means every variant is wired the same way.
+  refs: [
+    ...new Set(
+      set.children.map((v) =>
+        v.children
+          .map(
+            (k) =>
+              k.name +
+              ":" +
+              Object.keys(k.componentPropertyReferences || {}).join("+"),
+          )
+          .join(" "),
+      ),
+    ),
+  ],
+  heights: set.children.map(
+    (v) => `${v.name}: ${Math.round(v.height * 10) / 10}`,
+  ),
+};
+```
+
+## 4. Audit bindings by name
+
+Write the expected variable name for each property of each variant, then compare. "Is bound" isn't
+enough: value-matched bindings look complete and point at the wrong token. This sample checks one
+corner and one side; extend it to every field `style()` binds (all four corners and sides, both
+paddings, every child's fills) so "N/N" means all of them.
+
+```js
+const set = await figma.getNodeByIdAsync("7:21");
+const name = async (id) =>
+  (await figma.variables.getVariableByIdAsync(id))?.name;
+const problems = [];
+let checked = 0;
+for (const v of set.children) {
+  const [, variant] = /Variant=(\w+)/.exec(v.name);
+  const check = async (label, alias, want) => {
+    checked++;
+    const got = await name(alias?.id);
+    if (got !== want) problems.push(`${v.name} ${label}: ${got} ≠ ${want}`);
+  };
+  const b = v.boundVariables;
+  await check("fill", b.fills?.[0], "semantic/alert/default/bg");
+  await check("stroke", b.strokes?.[0], `semantic/alert/${variant}/border`);
+  await check("radius", b.topLeftRadius, "radius/md");
+  await check("stroke width", b.strokeTopWeight, "border/width/1");
+  await check("padding left", b.paddingLeft, "spacing/2");
+  const msg = v.findOne((n) => n.name === "Message");
+  await check(
+    "text",
+    msg.boundVariables.fills?.[0],
+    `semantic/alert/${variant}/text`,
+  );
+  await check("font size", msg.boundVariables.fontSize?.[0], "font/size/base");
+}
+return { checked, problems };
+```
+
+Report the result as "N/N bindings checked by name".
+
+## 5. Review frame, one column per mode
+
+Instances of the variants that match the main stories, in a Light column and a Dark column. Setting
+the `Color` collection's mode on each column shows both modes' bindings in one screenshot.
+
+```js
+const set = await figma.getNodeByIdAsync("7:21");
+const page = figma.root.children.find((p) => p.name === "Alert");
+await figma.setCurrentPageAsync(page);
+await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+const color = (await figma.variables.getLocalVariableCollectionsAsync()).find(
+  (c) => c.name === "Color",
+);
+const surface = (await figma.variables.getLocalVariablesAsync()).find(
+  (v) => v.name === "semantic/surface/default",
+);
+const key = (p) =>
+  Object.keys(set.componentPropertyDefinitions).find((k) =>
+    k.startsWith(p + "#"),
+  );
+
+const reviewName = "Alert — review (Light | Dark)";
+page.findChildren((n) => n.name === reviewName).forEach((n) => n.remove()); // safe to re-run
+const review = figma.createAutoLayout("HORIZONTAL");
+review.name = reviewName;
+page.appendChild(review);
+review.x = set.x + set.width + 80; // clear of the set, never at 0,0
+for (const mode of color.modes) {
+  const col = figma.createAutoLayout("VERTICAL");
+  col.name = mode.name;
+  col.itemSpacing = 16;
+  col.paddingTop = col.paddingBottom = col.paddingLeft = col.paddingRight = 24;
+  col.fills = [
+    figma.variables.setBoundVariableForPaint(
+      { type: "SOLID", color: { r: 1, g: 1, b: 1 } },
+      "color",
+      surface,
+    ),
+  ];
+  review.appendChild(col);
+  col.setExplicitVariableModeForCollection(color, mode.modeId);
+  for (const variant of ["default", "info", "success", "danger", "warning"]) {
+    const i = set.children
+      .find((c) => c.name === `Variant=${variant}, Size=base`)
+      .createInstance();
+    col.appendChild(i);
+    i.setProperties({ [key("Message")]: `${variant} alert` });
+  }
+  // Add the edge cases the stories cover too: wrapping text, small size, optional parts on.
+}
+return { reviewId: review.id };
+```
+
+Then `get_screenshot` of the review frame, and compare it with Storybook in both colour schemes.

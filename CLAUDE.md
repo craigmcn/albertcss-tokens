@@ -30,6 +30,9 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 - `docs/DESIGN_PROCESS.md`: the process (token tiers, changing a token, importing variables, the
   Figma build-path ADR, Dev Mode handoff, governance). `docs/components/*.md`: component contracts.
   `docs/spikes/`: Phase 0 spike results.
+- `.claude/skills/build-component/`: the per-component pipeline (contract → tokens → code →
+  stories → Figma → Code Connect → docs → board), with the Figma build scripts and a Storybook
+  measuring script. Use it for every new or reworked component.
 - `figma-plugin/`, `scripts/extract-component.mjs`, `component-configs/`, `figma-import/`: the old
   plugin sync and HTML extractor. They only serve the sandbox file now and retire with #59.
 
@@ -44,8 +47,8 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
    [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library),
    Primitives first and Light before Dark, then the lost scopes are reapplied ("Importing
    variables" in `docs/DESIGN_PROCESS.md`).
-4. Components are built in the library with `use_figma`, bound to those variables, audited by
-   variable name and checked against Storybook in a screenshot. Code Connect templates are
+4. Components are built in the library with `use_figma` (the build-component skill), bound to
+   those variables, audited by variable name and checked against Storybook in a screenshot. Code Connect templates are
    published with `npx @figma/code-connect connect publish` by a person with a short-lived token.
 5. Code → Figma only. A value explored in Figma first is ported back into the token JSON by hand.
 
@@ -68,5 +71,5 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 ## Tracking
 
 Open work is on the [GitHub Project board](https://github.com/users/craigmcn/projects/19); check it
-rather than this file. Phase 0 and the Alert pilot are done; next are the Button and Card reworks
-(#60, #61), the build-component skill (#56) and text and effect styles (#53).
+rather than this file. Phase 0, the Alert pilot and the build-component skill are done; next are
+the Button and Card reworks (#60, #61) with that skill, and text and effect styles (#53).
