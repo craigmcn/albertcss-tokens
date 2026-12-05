@@ -105,6 +105,10 @@ The Figma MCP server can't create mappings on Professional, so don't call `add_c
 Project 19. Find the component's issue item, then set its stage as each step finishes. Set the
 Atomic level once.
 
+The stages above follow this skill's code-first order, so `Figma ready` comes after `Building`.
+`DESIGN_PROCESS.md`'s status taxonomy and governance still put Figma first. That contradiction is
+known and is to be settled after the Button rework (#60); until then, follow the table.
+
 ```sh
 ISSUE=<issue number>   # the component's own issue, e.g. 60 for Button
 ITEM=$(gh project item-list 19 --owner craigmcn --limit 200 --format json \
