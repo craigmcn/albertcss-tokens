@@ -74,5 +74,5 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 ## Tracking
 
 Open work is on the [GitHub Project board](https://github.com/users/craigmcn/projects/19); check it
-rather than this file. Phase 0, the Alert pilot and the build-component skill are done; next are
-the Button and Card reworks (#60, #61) with that skill, and text and effect styles (#53).
+rather than this file. Phase 0, the Alert pilot, the build-component skill, text and effect styles
+(#53) and the Button rework (#60) are done; next is the Card rework (#61) with that skill.

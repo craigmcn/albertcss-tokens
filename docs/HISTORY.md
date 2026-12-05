@@ -150,3 +150,29 @@ pipeline is further proven out, as a deliberate, separate, later piece of work. 
 - No heading text styles: albertcss uses the browser's heading sizes, so there are no tokens for
   them yet. They come with the Heading/Text atom. Alert's message keeps its own values, since its
   160% line height matches no style.
+
+## 2026-12-05: Button rework (#60)
+
+The first component through the build-component skill as a rework.
+
+- **Code:** the story title is now `Components/Button`. Focus styles use `:focus-visible`, the
+  person's call and the first deliberate behaviour change from albertcss. A disabled button no
+  longer takes the hover fill, which was a prototype bug. Tokens needed no change.
+- **Tests:** `play` tests for click, disabled and keyboard focus. An axe sweep of every story in
+  both schemes found dark-mode contrast failures on six variants, but the cause was Storybook's
+  white canvas behind transparent outline buttons, not the tokens. `index.css` now gives the canvas
+  the surface and text colours.
+- **Figma:** [Button component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=19-243),
+  7 variants × 3 sizes × 4 states (84 in all, the person's choice over a smaller set), each built
+  by one function instead of cloned. 1204/1204 bindings checked by name. The focus ring didn't
+  render until the variants clipped content (noted in `figma-build.md`). Inter's Auto line height
+  makes base and lg 1px taller than Storybook.
+- **Code Connect:** `Button.figma.ts` maps `State=disabled` to `disabled`; hover and focus have no
+  prop. Publishing failed with a 403 at first, because the token from the Alert publish had been
+  revoked as advised. The token now lives in the macOS Keychain, and #89 tracks publishing from CI.
+- **For next time:** in a rework, steps 1–4 found real problems (a bug, missing tests, a canvas
+  issue), so "check, don't assume" held.
+- **Board order settled: code first.** `DESIGN_PROCESS.md`'s governance and taxonomy now match the
+  skill (`Proposed → Tokens ready → Building → Figma ready → Documented`). Both builds so far
+  measured Figma against Storybook, and the repo syncs code → Figma only. The design review sits
+  after the Figma build and before merge; `In Storybook` is retired.

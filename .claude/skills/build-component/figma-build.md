@@ -130,6 +130,16 @@ return {
 };
 ```
 
+A focus ring is a `DROP_SHADOW` with `spread` and `radius: 0`, its colour bound with
+`setBoundVariableForEffect`. **Figma only draws shadow spread on a frame that clips its content**,
+so set `clipsContent = true` on every variant that has one (Button's ring was invisible until it
+was). Review-frame rows and columns must not clip, or they cut the ring off.
+
+For a component with interaction states (Button), make `State` a variant axis and build every
+variant with the same `make(variant, size, state)` function instead of cloning: nothing to rewire
+afterwards. Add the text property on the set after `combineAsVariants`, then point each variant's
+text at it.
+
 A failed `use_figma` call rolled back completely in this file, so a fixed retry was safe. Still run
 a read-only check of the page before retrying, in case it didn't.
 
