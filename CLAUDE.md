@@ -23,8 +23,9 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 ## Structure
 
 - `packages/tokens/`: `tokens/*.json` (DTCG 2025.10 source), `style-dictionary.config.js`,
-  `figma-export.js` (Figma import formats), `scripts/validate-tokens.js` (before the build) and
-  `scripts/check-figma-export.js` (after it: every Figma colour equals the CSS in its mode).
+  `figma-export.js` (Figma import formats and `styles.json`), `scripts/validate-tokens.js` (before
+  the build), `scripts/check-figma-export.js` (after it: every Figma colour and style equals the
+  CSS) and `scripts/figma-styles.js` (prints the `use_figma` script for text and effect styles).
 - `packages/components/`: React + TS components, each with `.tsx`, `.css`, `.stories.tsx`, `.mdx`
   and, once built in Figma, a Code Connect `.figma.ts` (published with the CLI, see `figma.config.json`).
 - `docs/DESIGN_PROCESS.md`: the process (token tiers, changing a token, importing variables, the
@@ -42,14 +43,16 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
    `{ value, unit }` dimensions and durations); values with no 2025.10 shape yet (shadows, easing
    keywords, `50%`) are typed `string`.
 2. `yarn build` writes `dist/css/tokens.css` and `dist/figma/` (`Primitives/Value`, `Color/Light`,
-   `Color/Dark`).
+   `Color/Dark`, and `styles.json` for text and effect styles).
 3. A person imports `dist/figma/` into the
    [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library),
    Primitives first and Light before Dark, then the lost scopes are reapplied ("Importing
-   variables" in `docs/DESIGN_PROCESS.md`).
+   variables" in `docs/DESIGN_PROCESS.md`). An agent then updates the text and effect styles
+   with the `use_figma` script `node packages/tokens/scripts/figma-styles.js` prints.
 4. Components are built in the library with `use_figma` (the build-component skill), bound to
-   those variables, audited by variable name and checked against Storybook in a screenshot. Code Connect templates are
-   published with `npx @figma/code-connect connect publish` by a person with a short-lived token.
+   those variables, audited by variable name and checked against Storybook in a screenshot. Code
+   Connect templates are published with `npx @figma/code-connect connect publish` by a person
+   with a short-lived token.
 5. Code → Figma only. A value explored in Figma first is ported back into the token JSON by hand.
 
 ## Decision rules

@@ -171,4 +171,75 @@ export const figmaFiles = [
     format: "figma/color",
     options: { mode: "Dark" },
   },
+  { destination: "styles.json", format: "figma/styles" },
 ];
+
+// Text and effect styles: Figma's import has no composite types, so these go
+// in one JSON file that scripts/figma-styles.js wraps in a use_figma script.
+// Inter stands in for system-ui (roadmap decision 6).
+const TEXT_FONT = { family: "Inter", style: "Regular" };
+
+// Parses one CSS box-shadow value into Figma effects; throws on anything else,
+// so a new shadow token in a form this doesn't read fails the build.
+function parseShadow(css, where) {
+  const layers = css.split(/,(?![^(]*\))/).map((l) => l.trim());
+  return layers.map((layer) => {
+    const m =
+      /^(inset\s+)?(-?[\d.]+)(?:px)?\s+(-?[\d.]+)(?:px)?\s+([\d.]+)(?:px)?(?:\s+(-?[\d.]+)(?:px)?)?\s+rgba\((\d+),\s*(\d+),\s*(\d+),\s*([\d.]+)\)$/.exec(
+        layer,
+      );
+    if (!m) throw new Error(`${where}: can't read shadow "${layer}"`);
+    const [, inset, x, y, blur, spread = "0", r, g, b, a] = m;
+    return {
+      type: inset ? "INNER_SHADOW" : "DROP_SHADOW",
+      offset: { x: Number(x), y: Number(y) },
+      radius: Number(blur),
+      spread: Number(spread),
+      color: {
+        r: Number(r) / 255,
+        g: Number(g) / 255,
+        b: Number(b) / 255,
+        a: Number(a),
+      },
+    };
+  });
+}
+
+export const figmaStyles = ({ dictionary }) => {
+  const tokens = byPath(dictionary);
+  // Resolved $value, so an alias still yields a number rather than NaN.
+  const lineHeight = tokens.get("font.lineHeight.base").$value;
+  if (typeof lineHeight !== "number")
+    throw new Error(
+      `font.lineHeight.base: expected a number, got ${lineHeight}`,
+    );
+  const text = dictionary.allTokens
+    .filter((t) => t.path[0] === "font" && t.path[1] === "size")
+    .map((t) => ({
+      name: `Body/${t.path[2]}`,
+      font: TEXT_FONT,
+      fontSize: {
+        variable: t.path.join("/"),
+        px: toPx(t.original.$value).value,
+      },
+      lineHeight: { unit: "PERCENT", value: lineHeight * 100 },
+      description: `font-size: ${cssVar(t.path)}; line-height: var(--font-line-height-base). Inter stands in for the system-ui stack.`,
+    }))
+    .sort((a, b) => a.fontSize.px - b.fontSize.px);
+  const effect = dictionary.allTokens
+    .filter(
+      (t) =>
+        t.path[0] === "elevation" &&
+        t.path[1] === "shadow" &&
+        t.$value !== "none",
+    )
+    .map((t) => ({
+      name: `Elevation/${t.path[2]}`,
+      cssVar: cssVar(t.path).slice(4, -1),
+      // Layers keep CSS order. Every shadow today is black, so whether Figma
+      // stacks the array the same way as CSS doesn't show yet.
+      effects: parseShadow(t.$value, t.path.join(".")),
+      description: `box-shadow: ${cssVar(t.path)}`,
+    }));
+  return JSON.stringify({ text, effect }, null, 2) + "\n";
+};
