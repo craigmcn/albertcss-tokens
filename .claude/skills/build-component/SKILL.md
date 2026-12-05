@@ -92,6 +92,10 @@ scripts for each part:
 Library file: [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library),
 one page per component, named like the story group. Call `create_session` first.
 
+Apply the library's text styles (`Body/*`) and effect styles (`Elevation/*`) to a layer when the
+CSS uses exactly those values; when it doesn't (Alert's 160% line height), set the values on the
+layer and bind the font size to its variable instead.
+
 Values that stay literal in Figma, because they are in the CSS: em-based sizes, opacities, and
 anything Figma can't bind (font family: Figma uses Inter for `system-ui`, so text runs a little
 small). Write each one into the component set's description.

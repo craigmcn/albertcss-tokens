@@ -18,6 +18,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Alert` `MultiLine` story.
 - Figma variable files in `dist/figma/` (`Primitives/Value`, `Color/Light`, `Color/Dark`) for
   Figma's native variable import, with scopes and WEB code syntax.
+- `dist/figma/styles.json`: text styles (`Body/sm`, `Body/base`, `Body/lg`) and elevation effect
+  styles for the Figma library, built from the typography and shadow tokens.
 - Token validation before every build: a wrong value shape, a hex that doesn't match its colour
   components, or an alias to a missing token or one of another type fails the build.
 

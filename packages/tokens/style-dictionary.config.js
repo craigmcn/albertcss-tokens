@@ -1,11 +1,17 @@
 import StyleDictionary from "style-dictionary";
-import { figmaColor, figmaFiles, figmaPrimitives } from "./figma-export.js";
+import {
+  figmaColor,
+  figmaFiles,
+  figmaPrimitives,
+  figmaStyles,
+} from "./figma-export.js";
 
 StyleDictionary.registerFormat({
   name: "figma/primitives",
   format: figmaPrimitives,
 });
 StyleDictionary.registerFormat({ name: "figma/color", format: figmaColor });
+StyleDictionary.registerFormat({ name: "figma/styles", format: figmaStyles });
 
 export default {
   source: ["tokens/**/*.json"],

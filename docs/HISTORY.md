@@ -137,3 +137,16 @@ pipeline is further proven out, as a deliberate, separate, later piece of work. 
   prototypes, so they test the Figma, Code Connect and docs steps, and the skill has a rework
   section for steps 1–4. The first full run is the first new component (Phase 3, batch 1).
   Whatever a run gets wrong goes back into the skill in that run's PR.
+
+## 2026-12-04: text and effect styles (#53)
+
+- `yarn build` also writes `dist/figma/styles.json`, and `scripts/figma-styles.js` wraps it in a
+  `use_figma` script that creates or updates styles by name. Run on the AlbertCSS Library: three
+  text styles (`Body/sm`, `Body/base`, `Body/lg`, font size bound to `font/size/*`, 150% line
+  height) and six elevation effect styles.
+- Shadows stay CSS strings in the tokens and are parsed at build time, rather than moving to the
+  DTCG `shadow` type now: that would change the CSS output, for no gain in Figma, since a shadow's
+  parts aren't tokens to bind to.
+- No heading text styles: albertcss uses the browser's heading sizes, so there are no tokens for
+  them yet. They come with the Heading/Text atom. Alert's message keeps its own values, since its
+  160% line height matches no style.

@@ -1,6 +1,6 @@
 // Runs after the build: every Figma colour must equal what the CSS shows in
 // that mode (Dark uses the dark-mode var where one exists, else the light
-// one), and every cross-collection alias must name a real Primitives variable.
+// one), every alias must name a real Primitives variable, and styles match too.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,10 +79,27 @@ for (const mode of ["Light", "Dark"]) {
   }
 }
 
+// Styles: each text style's size variable exists in Primitives at the same
+// px, and each effect style was parsed from the shadow tokens.css still has.
+const styles = JSON.parse(read("figma/styles.json"));
+for (const t of styles.text) {
+  const v = primitives.get(t.fontSize.variable);
+  if (!v)
+    errors.push(`${t.name}: no Primitives variable ${t.fontSize.variable}`);
+  else if (v.$value.value !== t.fontSize.px)
+    errors.push(`${t.name}: ${t.fontSize.px}px ≠ ${t.fontSize.variable}`);
+}
+for (const e of styles.effect) {
+  const want = css["elevation-shadow-" + e.name.split("/")[1]];
+  if (want !== e.css) errors.push(`${e.name}: "${e.css}" ≠ CSS "${want}"`);
+}
+
 if (errors.length) {
   console.error(
     `✖ Figma export doesn't match the CSS:\n  ${errors.join("\n  ")}`,
   );
   process.exit(1);
 }
-console.log(`✔︎ Figma export matches tokens.css (${checked} colour values)`);
+console.log(
+  `✔︎ Figma export matches tokens.css (${checked} colour values, ${styles.text.length} text and ${styles.effect.length} effect styles)`,
+);
