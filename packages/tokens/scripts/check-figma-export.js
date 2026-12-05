@@ -80,7 +80,8 @@ for (const mode of ["Light", "Dark"]) {
 }
 
 // Styles: each text style's size variable exists in Primitives at the same
-// px, and each effect style was parsed from the shadow tokens.css still has.
+// px, and each effect style's parsed layers, written back as CSS, equal the
+// shadow in tokens.css (so a parser bug fails here, not just a rename).
 const styles = JSON.parse(read("figma/styles.json"));
 for (const t of styles.text) {
   const v = primitives.get(t.fontSize.variable);
@@ -89,9 +90,22 @@ for (const t of styles.text) {
   else if (v.$value.value !== t.fontSize.px)
     errors.push(`${t.name}: ${t.fontSize.px}px ≠ ${t.fontSize.variable}`);
 }
+const px = (n) => (n === 0 ? "0" : `${n}px`);
+const toCss = (effects) =>
+  effects
+    .map(({ type, offset, radius, spread, color: c }) =>
+      [
+        ...(type === "INNER_SHADOW" ? ["inset"] : []),
+        ...[offset.x, offset.y, radius, spread].map(px),
+        `rgba(${[c.r, c.g, c.b].map((v) => Math.round(v * 255)).join(", ")}, ${c.a})`,
+      ].join(" "),
+    )
+    .join(", ");
 for (const e of styles.effect) {
-  const want = css["elevation-shadow-" + e.name.split("/")[1]];
-  if (want !== e.css) errors.push(`${e.name}: "${e.css}" ≠ CSS "${want}"`);
+  const want = css[e.cssVar.slice(2)];
+  const got = toCss(e.effects);
+  if (!want) errors.push(`${e.name}: no CSS variable ${e.cssVar}`);
+  else if (got !== want) errors.push(`${e.name}: "${got}" ≠ CSS "${want}"`);
 }
 
 if (errors.length) {

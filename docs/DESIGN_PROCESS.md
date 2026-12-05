@@ -58,23 +58,8 @@ each new component rather than pre-building semantic tokens speculatively.
    dimension scopes import correctly.
 4. Then update the text and effect styles: `node packages/tokens/scripts/figma-styles.js` prints a
    `use_figma` script built from `dist/figma/styles.json`, which an agent runs on the library. It
-   creates or updates each style by name, so nodes using a style keep it.
-
-#### Text and effect styles
-
-Figma's variable import has no composite types, so typography and shadows are styles, made with
-the Plugin API from the same build (#53):
-
-- **Text styles** `Body/sm`, `Body/base`, `Body/lg`: Inter Regular (roadmap decision 6), font size
-  bound to the `font/size/*` variable, line height 150% from `font.lineHeight.base`. A unitless
-  line height can't be a variable (Figma reads a number on line height as px), so it's a literal.
-  There are no heading styles yet: albertcss leaves heading sizes to the browser, so there are no
-  tokens for them. They come with the Heading/Text atom (Phase 3, batch 1).
-- **Effect styles** `Elevation/sm` to `Elevation/xl` and `Elevation/inner`, parsed from the
-  `elevation.shadow.*` CSS strings (the build fails on one it can't read). Their values are
-  literal: a shadow's parts aren't tokens, so there are no variables to bind. `none` has no style.
-- Each style's description names its CSS custom property. `scripts/check-figma-export.js` checks
-  each text style's size against Primitives and each shadow against `tokens.css`.
+   creates or updates each style by name, so nodes using a style keep it, and returns `orphans`:
+   `Body/*` or `Elevation/*` styles with no token behind them, to delete by hand.
 
 Each semantic colour aliases the palette colour it resolves to in that mode, never another semantic
 colour; the few that hold a literal (focus rings, some hover borders) keep it as a fixed value. That matches the CSS, where a token with no dark-mode entry uses its light value in both
@@ -91,6 +76,23 @@ match its components, or an alias to a missing token or one of another type.
 No token round-trips from Figma back to code (see `docs/HISTORY.md`: Tokens Studio's paid tier was
 rejected). If a value is explored in Figma first, it gets ported back into `packages/tokens/tokens/*.json` by
 hand and re-imported.
+
+#### Text and effect styles
+
+Figma's variable import has no composite types, so typography and shadows are styles, made with
+the Plugin API from the same build (#53):
+
+- **Text styles** `Body/sm`, `Body/base`, `Body/lg`: Inter Regular (roadmap decision 6), font size
+  bound to the `font/size/*` variable, line height 150% from `font.lineHeight.base`. A unitless
+  line height can't be a variable (Figma reads a number on line height as px), so it's a literal.
+  There are no heading styles yet: albertcss leaves heading sizes to the browser, so there are no
+  tokens for them. They come with the Heading/Text atom (Phase 3, batch 1).
+- **Effect styles** `Elevation/sm` to `Elevation/xl` and `Elevation/inner`, parsed from the
+  `elevation.shadow.*` CSS strings (the build fails on one it can't read). Their values are
+  literal: a shadow's parts aren't tokens, so there are no variables to bind. `none` has no style.
+- Each style's description names its CSS custom property. `scripts/check-figma-export.js` checks
+  each text style's size against Primitives, and writes each style's parsed shadow back as CSS
+  to compare with `tokens.css`.
 
 ### Derived values aren't tokens
 

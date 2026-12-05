@@ -8,10 +8,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const styles = fs.readFileSync(
-  path.join(here, "..", "dist", "figma", "styles.json"),
-  "utf8",
-);
+const file = path.join(here, "..", "dist", "figma", "styles.json");
+if (!fs.existsSync(file)) {
+  console.error("No dist/figma/styles.json: run `yarn build` first.");
+  process.exit(1);
+}
+const styles = fs.readFileSync(file, "utf8");
 
 const body = `
 // Creates or updates each style by name, so re-running after a token change
@@ -49,17 +51,32 @@ for (const e of STYLES.effect) {
   s.effects = e.effects.map((x) => ({ ...x, visible: true, blendMode: "NORMAL" }));
   s.description = e.description;
 }
-const check = (await figma.getLocalTextStylesAsync()).map(async (s) => ({
-  name: s.name,
-  size: s.fontSize,
-  bound: (await figma.variables.getVariableByIdAsync(s.boundVariables.fontSize?.id))?.name,
-  lineHeight: s.lineHeight,
-}));
+// Read back only the styles this script owns: others may have no bound size.
+const names = new Set([...STYLES.text, ...STYLES.effect].map((x) => x.name));
+const allText = await figma.getLocalTextStylesAsync();
+const allEffect = await figma.getLocalEffectStylesAsync();
+const text = [];
+for (const s of allText.filter((x) => names.has(x.name))) {
+  const id = s.boundVariables?.fontSize?.id;
+  text.push({
+    name: s.name,
+    size: s.fontSize,
+    bound: id ? (await figma.variables.getVariableByIdAsync(id))?.name : null,
+    lineHeight: s.lineHeight,
+  });
+}
+// Styles under our prefixes with no token behind them, e.g. after a rename.
+const orphans = [...allText, ...allEffect]
+  .filter((x) => /^(Body|Elevation)\\//.test(x.name) && !names.has(x.name))
+  .map((x) => x.name);
 return {
   created,
   updated,
-  text: await Promise.all(check),
-  effect: (await figma.getLocalEffectStylesAsync()).map((s) => \`\${s.name}: \${s.effects.length}\`),
+  text,
+  effect: allEffect
+    .filter((x) => names.has(x.name))
+    .map((s) => \`\${s.name}: \${s.effects.length}\`),
+  orphans,
 };
 `;
 

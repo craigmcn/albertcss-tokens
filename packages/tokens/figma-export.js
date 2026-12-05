@@ -207,7 +207,12 @@ function parseShadow(css, where) {
 
 export const figmaStyles = ({ dictionary }) => {
   const tokens = byPath(dictionary);
-  const lineHeight = tokens.get("font.lineHeight.base").original.$value;
+  // Resolved $value, so an alias still yields a number rather than NaN.
+  const lineHeight = tokens.get("font.lineHeight.base").$value;
+  if (typeof lineHeight !== "number")
+    throw new Error(
+      `font.lineHeight.base: expected a number, got ${lineHeight}`,
+    );
   const text = dictionary.allTokens
     .filter((t) => t.path[0] === "font" && t.path[1] === "size")
     .map((t) => ({
@@ -226,12 +231,14 @@ export const figmaStyles = ({ dictionary }) => {
       (t) =>
         t.path[0] === "elevation" &&
         t.path[1] === "shadow" &&
-        t.original.$value !== "none",
+        t.$value !== "none",
     )
     .map((t) => ({
       name: `Elevation/${t.path[2]}`,
-      css: t.original.$value,
-      effects: parseShadow(t.original.$value, t.path.join(".")),
+      cssVar: cssVar(t.path).slice(4, -1),
+      // Layers keep CSS order. Every shadow today is black, so whether Figma
+      // stacks the array the same way as CSS doesn't show yet.
+      effects: parseShadow(t.$value, t.path.join(".")),
       description: `box-shadow: ${cssVar(t.path)}`,
     }));
   return JSON.stringify({ text, effect }, null, 2) + "\n";
