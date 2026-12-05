@@ -2,7 +2,7 @@
   "name": "@albertcss/tokens",
   "version": "0.1.0",
   "private": true,
-  "description": "Design tokens for Albert CSS \u2014 DTCG source, compiled to CSS custom properties via Style Dictionary.",
+  "description": "Design tokens for Albert CSS — DTCG source, compiled to CSS custom properties via Style Dictionary.",
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate-tokens.js",
