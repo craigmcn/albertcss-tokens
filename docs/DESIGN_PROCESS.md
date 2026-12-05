@@ -249,7 +249,10 @@ PR with the component contract (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) filled ou
 
 **Two review gates for a component, staged across the pipeline rather than both piled onto one
 final PR.** Code comes before Figma (settled after the Button rework, #60): Storybook is the
-reference the Figma build is measured against, and the repo syncs code → Figma only. Each step maps
+reference the Figma build is measured against, and the repo syncs code → Figma only. That suits
+porting an already-designed albertcss with a developer as the only contributor. **Revisit if work
+starts in Figma** (a designer joins, or new components are designed rather than ported): reorder
+the steps, the taxonomy and the build-component skill so design is reviewed before code. Each step maps
 onto the [status taxonomy](#status-taxonomy) below and the build-component skill
 (`.claude/skills/build-component/`):
 

@@ -132,7 +132,8 @@ Project 19. Find the component's issue item, then set its stage as each step fin
 Atomic level once.
 
 The stages follow the code-first order in `DESIGN_PROCESS.md` ("Governance"), so `Figma ready`
-comes after `Building`. `In Storybook` isn't used.
+comes after `Building`. `In Storybook` isn't used. If the project moves to Figma-first design (a designer
+joins), this skill's step order needs reviewing with it.
 
 ```sh
 ISSUE=<issue number>   # the component's own issue, e.g. 60 for Button
