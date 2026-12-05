@@ -15,14 +15,15 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.10",
-    "@storybook/addon-docs": "^10.6.10",
-    "@storybook/react-vite": "^10.6.10",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "remark-gfm": "^4.0.1",
-    "storybook": "^10.6.10",
+    "storybook": "^11.0.2",
+    "typescript": "~6.0.2",
     "vite": "^8.4.1"
   }
 }
