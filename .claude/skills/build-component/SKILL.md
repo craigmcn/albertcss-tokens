@@ -16,6 +16,24 @@ name, Code Connect mapped, an MDX doc page, and the board at `Documented`.
 
 Work on a branch named `feat/<component>-v1`. Everything below goes into one PR.
 
+## Reworking an existing component
+
+Button and Card were built as prototypes under the free-plan pipeline. For a rework, the steps are
+the same, but steps 1–4 check and update what exists rather than writing it fresh:
+
+- **Contract, tokens, CSS, React, stories:** read each against the definition of done and the
+  current rules (semantic tokens only, 2025.10 values, `Components/<Name>` title, every variant
+  and state in a story). Keep what passes; change only what doesn't, and list each change in the
+  PR. Don't rewrite working code just to match Alert's style.
+- **Figma:** build a new component set in the AlbertCSS Library with steps 6–7. The old frames
+  in the sandbox file came from the extractor and bind by value, so use them only as a visual
+  reference; never copy their bindings.
+- **Changelog:** a rework usually changes something visible (story title, a fixed value). Record
+  it; "no user-facing change" needs checking, not assuming.
+
+A rework tests the Figma, Code Connect and docs steps. It doesn't show whether steps 1–4 work for
+a component built from nothing; the first new component (Phase 3, batch 1) does that.
+
 ## Steps
 
 | #   | Step                     | Done when                                                                                                    | Board stage    |
