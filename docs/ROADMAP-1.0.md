@@ -155,7 +155,8 @@ Storybook, and by their AI tools through Figma MCP and Storybook MCP.
 
 Each phase ends with a PO review and a demo. Status for each component stays on the
 [project board](https://github.com/users/craigmcn/projects/19) using the existing taxonomy
-(`Proposed → Tokens ready → Figma ready → Building → In Storybook → Documented`).
+(`Proposed → Tokens ready → Building → Figma ready → Documented`, code first; see "Status
+taxonomy" in `docs/DESIGN_PROCESS.md`).
 
 ### Delivery order (PO decision, 2026-12-04)
 

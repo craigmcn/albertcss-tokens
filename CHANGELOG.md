@@ -37,11 +37,11 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   `components-button--*`).
 - Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
   only: a mouse click no longer leaves a ring or a sticky fill.
-- Storybook's canvas uses the surface and text colours in both schemes, so transparent components
-  are shown on a dark background in dark mode.
 
 ### Fixed
 
 - Alert's close button is centred on the first line of text, so it no longer sits high and stays
   level with line one when the message wraps.
 - A disabled Button no longer fills in on hover.
+- Button's keyboard focus stays visible in forced-colors (high contrast) mode, where the box-shadow
+  ring isn't drawn.

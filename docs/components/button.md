@@ -38,8 +38,8 @@ Each variant binds `text`/`border`/`hoverBg`/`hoverText`/`hoverBorder`/`focusRin
 focus rings alias the shared `semantic.focusRing.*` tokens.
 
 Sizes: `sm` (0.9em, padding 0.25em 0.5em), `base` (padding 0.5em 1em) and `lg` (1.25em, radius
-`radius.lg`, padding 0.5em 1em, 1px less at the bottom, as albertcss has it). Line height is the
-browser's `normal`.
+`radius.lg`, padding 0.5em 1em, 1px less at the bottom, as albertcss has it). Line height is inherited (`font: inherit`): `normal` in Storybook and
+Figma (Inter Auto), 1.5 under albertcss's `body` rule, so buttons there are a little taller.
 
 ## States
 

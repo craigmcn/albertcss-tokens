@@ -83,19 +83,24 @@ export const Disabled: Story = {
 export const Clicked: Story = {
   args: { variant: "primary" },
   play: async ({ args, canvas }) => {
-    await userEvent.click(canvas.getByRole("button"));
+    const button = canvas.getByRole("button");
+    await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
+    // user-event's synthetic click counts as :focus-visible, which a real
+    // mouse click doesn't; blur so the canvas shows the post-click look.
+    button.blur();
   },
 };
 
-// Keyboard focus shows the ring (:focus-visible); Enter and Space activate.
+// Keyboard focus shows the ring; Enter and Space activate. That a mouse click
+// shows no ring needs real input, so it's checked by hand, not here.
 export const KeyboardFocus: Story = {
   args: { variant: "primary" },
   play: async ({ args, canvas }) => {
     const button = canvas.getByRole("button");
     await userEvent.tab();
     await expect(button).toHaveFocus();
-    await expect(button.matches(":focus-visible")).toBe(true);
+    await expect(getComputedStyle(button).boxShadow).not.toBe("none");
     await userEvent.keyboard("{Enter}");
     await userEvent.keyboard(" ");
     await expect(args.onClick).toHaveBeenCalledTimes(2);
