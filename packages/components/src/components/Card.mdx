@@ -33,9 +33,9 @@ tree for the exact token names. `card.bg` (the outer card background) is a singl
 across every variant, not per-variant. In dark mode the `default` title background is `grey.900`,
 as albertcss swaps `--silver` to `$grey-900`.
 
-Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border. A heading
-inside the title (the `HeadingTitle` story) gets `font.size.lg` and no margin; a plain-text title
-stays at the body size. Children of the body are spaced `1em` apart.
+Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border. Any
+element inside the title, typically a heading (the `HeadingTitle` story), gets `font.size.lg` and no margin; a plain-text title
+stays at the body size. Children of the body are spaced `1em` apart (the `MultipleParagraphs` story).
 
 In Figma, `Title` is a variant axis (`text`, `heading`, `none`) next to `Variant`, with
 `Title text` and `Body text` properties. Code Connect (`Card.figma.ts`) writes `title="…"`,

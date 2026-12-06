@@ -18,7 +18,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Alert` `MultiLine` story.
 - `Button` `Clicked` and `KeyboardFocus` stories, with `play` tests for clicking, keyboard focus and
   activation, and a disabled button ignoring clicks.
-- `Card` `HeadingTitle` story: a heading inside the title, which gets the larger title size.
+- `Card` `HeadingTitle` and `MultipleParagraphs` stories: a heading inside the title, which gets
+  the larger title size, and body children spaced `1em` apart.
 - Figma variable files in `dist/figma/` (`Primitives/Value`, `Color/Light`, `Color/Dark`) for
   Figma's native variable import, with scopes and WEB code syntax.
 - `dist/figma/styles.json`: text styles (`Body/sm`, `Body/base`, `Body/lg`) and elevation effect
@@ -50,3 +51,5 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - Card's default title is readable in dark mode: its background
   (`--color-dark-mode-semantic-card-default-title-bg`) is now `grey.900` (`#363640`, was `#ebebef`),
   as in albertcss. White text on the old value had a contrast of 1.18:1.
+- A paragraph or other element at the top of a Card's body no longer keeps the browser's default top
+  margin, so it sits at the body's padding, as in albertcss.

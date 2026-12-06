@@ -47,8 +47,10 @@
   padding: var(--spacing-4);
 }
 
+/* albertcss's reset zeroes every margin; there is no reset here yet, so
+ * clear the top margin too, or a first <p> sits 1em below the padding. */
 .card__body > * {
-  margin-bottom: 1em;
+  margin: 0 0 1em;
 }
 
 .card__body > *:last-child {

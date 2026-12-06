@@ -43,7 +43,7 @@ In dark mode the `default` title background is `grey.900` (`#363640`), matching 
 text on a light background (contrast 1.18:1); fixed in #61.
 
 Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border (literal, as in
-Button and Alert). A heading inside the title gets `font.size.lg` (1.25rem; albertcss has 1.2rem,
+Button and Alert). Any element inside the title (typically a heading) gets `font.size.lg` (1.25rem; albertcss has 1.2rem,
 which has no token) and no margin. Children of the body are spaced `1em` apart (em-based, so
 literal). Plain-text titles stay at the body size.
 

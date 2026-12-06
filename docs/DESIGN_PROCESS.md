@@ -459,7 +459,7 @@ Rules that come with it:
   `Color` and `Color Dark` into one collection with modes (done, #52; see "Importing variables").
   Aliases across collections import by name. Re-importing a mode into the existing collection
   updates values in place and keeps component bindings (#61); it drops `focusRing`'s
-  `STROKE_COLOR` again, so step 3 below runs after every import.
+  `STROKE_COLOR` again, so step 3 of "Importing variables" runs after every import.
 - **Kept, contrary to the roadmap's fallback:** Code Connect. When the 1.0 library file is created,
   a plan admin makes it the active Code Connect library.
 - **A manual step remains:** a person imports variable files and publishes Code Connect. Both are

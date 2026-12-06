@@ -241,7 +241,7 @@ Goal: replace assumptions with tested facts before committing to an approach.
 ### Phase 3: Component port (about 6 to 8 weeks, done in batches)
 
 Atomic Design inventory from the albertcss demo page. ✅ means it already exists in code (Button and
-Card still need the rework above). Atoms and Molecules both appear under "Components" in navigation.
+Card have been reworked: #60, #61). Atoms and Molecules both appear under "Components" in navigation.
 
 | Level     | Components                                                                                                                                          |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
