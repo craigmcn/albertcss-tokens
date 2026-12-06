@@ -18,6 +18,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Alert` `MultiLine` story.
 - `Button` `Clicked` and `KeyboardFocus` stories, with `play` tests for clicking, keyboard focus and
   activation, and a disabled button ignoring clicks.
+- `Card` `HeadingTitle` and `MultipleParagraphs` stories: a heading inside the title, which gets
+  the larger title size, and body children spaced `1em` apart.
 - Figma variable files in `dist/figma/` (`Primitives/Value`, `Color/Light`, `Color/Dark`) for
   Figma's native variable import, with scopes and WEB code syntax.
 - `dist/figma/styles.json`: text styles (`Body/sm`, `Body/base`, `Body/lg`) and elevation effect
@@ -35,6 +37,9 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - The Alert story moved from `Molecules/Alert` to `Components/Alert`.
 - The Button story moved from `Atoms/Button` to `Components/Button` (story IDs
   `components-button--*`).
+- The Card story moved from `Molecules/Card` to `Components/Card` (story IDs `components-card--*`).
+- A Card's plain-text title is semibold (`font-weight: 600`) so it stands apart from the body. A
+  title that holds an element, such as a heading, keeps that element's own weight.
 - Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
   only: a mouse click no longer leaves a ring or a sticky fill.
 
@@ -45,3 +50,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - A disabled Button no longer fills in on hover.
 - Button's keyboard focus stays visible in forced-colors (high contrast) mode, where the box-shadow
   ring isn't drawn.
+- Card's default title is readable in dark mode: its background
+  (`--color-dark-mode-semantic-card-default-title-bg`) is now `grey.900` (`#363640`, was `#ebebef`),
+  as in albertcss. White text on the old value had a contrast of 1.18:1.
+- A paragraph or other element at the top of a Card's body no longer keeps the browser's default top
+  margin, so it sits at the body's padding, as in albertcss.

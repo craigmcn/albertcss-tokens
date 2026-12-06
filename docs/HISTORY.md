@@ -176,3 +176,30 @@ The first component through the build-component skill as a rework.
   skill (`Proposed → Tokens ready → Building → Figma ready → Documented`). Both builds so far
   measured Figma against Storybook, and the repo syncs code → Figma only. The design review sits
   after the Figma build and before merge; `In Storybook` is retired.
+
+## 2026-12-05: Storybook 11 and Card rework (#61)
+
+- **Storybook 11.0.2** (#93, separate PR): `typescript` became a required peer of
+  `@storybook/react-vite` for server-side docgen, so the components workspace declares it. Nothing
+  else in the migration guide applied.
+- **Code:** the story title is now `Components/Card`, with a `HeadingTitle` story for the
+  `.card__title > *` rule. The axe sweep's one failure was a porting bug: the dark-mode default
+  title background aliased `silver` in both modes, but albertcss's `_root.scss` swaps `--silver` to
+  `$grey-900`. White on silver was 1.18:1; on `grey.900` it's 11.9:1. Other components that use
+  `--silver` in albertcss (tables, tabs, modal) will need the same pair; make it a shared semantic
+  token when the second one arrives.
+- **First variable re-import:** the person re-imported `Color/Dark` into the existing collection.
+  It updated values in place: collection and variable IDs were unchanged, so every component
+  binding held. The 16 `focusRing` variables lost `STROKE_COLOR` again and were reapplied; the
+  other scopes survived. A before/after scope count caught it.
+- **Figma:** [Card component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=33-166),
+  7 variants × `Title` (`text`, `heading`, `none`), 21 in all, built by one function. 462/462
+  bindings checked by name. `strokesIncludedInLayout` makes the borders take space as in CSS.
+  Heights are within 2px of Storybook (Inter and Outfit stand in for the system and heading fonts).
+- **Code Connect:** `Card.figma.ts` writes `title="…"`, `title={<h2>…</h2>}` or no title from the
+  `Title` axis.
+- **Design change at review:** the person asked for a semibold plain-text title, which albertcss
+  doesn't have, so it stands apart from the body. It's scoped with `:not(:has(> *))`, so an
+  element in the title (a heading) keeps its own weight.
+- **For next time:** a text property and a variant axis can share a name in Figma (`Title`), which
+  makes the template ambiguous; name text properties `<Thing> text`.

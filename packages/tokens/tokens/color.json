@@ -743,7 +743,7 @@
               "$type": "color",
               "$value": "{color.dark-mode.semantic.border.default}"
             },
-            "titleBg": { "$type": "color", "$value": "{color.silver}" },
+            "titleBg": { "$type": "color", "$value": "{color.grey.900}" },
             "titleText": {
               "$type": "color",
               "$value": "{color.dark-mode.semantic.text.default}"

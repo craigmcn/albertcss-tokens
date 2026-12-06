@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Card } from "./Card";
 
 const meta: Meta<typeof Card> = {
-  title: "Molecules/Card",
+  title: "Components/Card",
   component: Card,
   argTypes: {
     variant: {
@@ -57,6 +57,25 @@ export const Warning: Story = {
 
 export const NoTitle: Story = {
   args: { variant: "primary", title: undefined },
+};
+
+// The title prop renders as given; an element inside it, typically a
+// heading, picks up the .card__title > * rule (font-size-lg, no margin).
+export const HeadingTitle: Story = {
+  args: { variant: "primary", title: <h2>Card title</h2> },
+};
+
+// Body children are spaced 1em apart, except the last (.card__body > *).
+export const MultipleParagraphs: Story = {
+  args: {
+    variant: "primary",
+    children: (
+      <>
+        <p>First paragraph of the card body.</p>
+        <p>Second paragraph, 1em below the first.</p>
+      </>
+    ),
+  },
 };
 
 export const AllVariants: Story = {

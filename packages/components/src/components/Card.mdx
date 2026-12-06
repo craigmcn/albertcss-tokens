@@ -5,11 +5,10 @@ import * as CardStories from "./Card.stories";
 
 # Card
 
-Second component built through the process in `docs/DESIGN_PROCESS.md`. Ported from albertcss's
-`_cards.scss`, scoped down (see "Out of scope" below).
+Ported from albertcss's `_cards.scss`, scoped down (see "Out of scope" below).
 
-**[View in Figma](https://www.figma.com/design/w9iiU9iOQStAQaHwF4tFJj/Albert-CSS-Design-System?node-id=66-1924)**
-— the canonical place to see this component's design, bound to the same tokens as the code below.
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=33-166)** — the Card component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
 
 <Canvas of={CardStories.AllVariants} />
 
@@ -31,9 +30,19 @@ Second component built through the process in `docs/DESIGN_PROCESS.md`. Ported f
 
 Each variant binds `border`/`titleBg`/`titleText` — see `packages/tokens/tokens/color.json`'s `color.semantic.card`
 tree for the exact token names. `card.bg` (the outer card background) is a single shared value
-across every variant, not per-variant.
+across every variant, not per-variant. In dark mode the `default` title background is `grey.900`,
+as albertcss swaps `--silver` to `$grey-900`.
 
-**New this component**: `semantic/surface/default`, `semantic/text/default`, `semantic/border/default`
+Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border. Any
+element inside the title, typically a heading (the `HeadingTitle` story), gets `font.size.lg` and no margin; a plain-text title
+stays at the body size, at weight 600 so it stands apart from the body (not in albertcss), while an
+element inside the title keeps its own weight. Children of the body are spaced `1em` apart (the `MultipleParagraphs` story).
+
+In Figma, `Title` is a variant axis (`text`, `heading`, `none`) next to `Variant`, with
+`Title text` and `Body text` properties. Code Connect (`Card.figma.ts`) writes `title="…"`,
+`title={<h2>…</h2>}` or no title to match.
+
+The `semantic/surface/default`, `semantic/text/default`, `semantic/border/default`
 are shared semantic tokens (not nested under `button` or `card`) — Button's `default` variant and
 Card's `default` variant needed the identical light/dark swap values, so `button.default.{bg,text,border}`
 now alias these shared tokens too, rather than duplicating them under a `card`-only namespace.
@@ -54,8 +63,7 @@ No change across breakpoints — matches albertcss (cards aren't breakpoint-depe
 - **ARIA role**: plain `<div>` — a visual grouping, not a landmark or widget. `Card` renders whatever
   `title` is given as-is; wrap it in an actual heading element yourself if it should be announced as
   one — the right heading level depends on the surrounding page, which `Card` doesn't know.
-- **Contrast requirements**: not yet formally checked against WCAG AA for every variant pairing —
-  the a11y addon (`@storybook/addon-a11y`) runs against every story here; check its panel.
+- **Contrast requirements**: axe passes on every story in Light and Dark.
 - **Keyboard interaction**: none — not an interactive element itself.
 
 ## Using outside React
