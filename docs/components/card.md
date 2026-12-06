@@ -14,7 +14,8 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 bind to `Color` (Light/Dark modes): `semantic/card/bg`, the variant's `border`, `titleBg` and
 `titleText`, and `semantic/text/default` for the body, which Card.css inherits from the page. Border
 width binds to `border/width/1`, radius to `radius/md`, padding to `spacing/4`, and font sizes
-to `font/size/base` (`font/size/lg` for a heading title). The body's `1em` child spacing has no
+to `font/size/base` (`font/size/lg` for a heading title). `Title=text` uses Inter Semi Bold for
+the 600 weight. The body's `1em` child spacing has no
 Figma counterpart (one text layer). Inter stands in for `system-ui` and Outfit Bold for the heading
 stack, so heights are within 2px of Storybook. Code Connect: `Card.figma.ts` (`Title=heading`
 writes `title={<h2>…</h2>}`, `Title=none` leaves `title` out).
@@ -45,7 +46,9 @@ text on a light background (contrast 1.18:1); fixed in #61.
 Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border (literal, as in
 Button and Alert). Any element inside the title (typically a heading) gets `font.size.lg` (1.25rem; albertcss has 1.2rem,
 which has no token) and no margin. Children of the body are spaced `1em` apart (em-based, so
-literal). Plain-text titles stay at the body size.
+literal). Plain-text titles stay at the body size, at weight 600 (`.card__title:not(:has(> *))`):
+at the body's weight they didn't stand apart from the body. This isn't in albertcss, and with no
+font-weight tokens yet it's literal. An element inside the title keeps its own weight.
 
 **New this component**: `semantic/surface/default`, `semantic/text/default`, `semantic/border/default`
 were extracted as top-level shared semantic tokens (not nested under `button` or `card`), since

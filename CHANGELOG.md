@@ -38,6 +38,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - The Button story moved from `Atoms/Button` to `Components/Button` (story IDs
   `components-button--*`).
 - The Card story moved from `Molecules/Card` to `Components/Card` (story IDs `components-card--*`).
+- A Card's plain-text title is semibold (`font-weight: 600`) so it stands apart from the body. A
+  title that holds an element, such as a heading, keeps that element's own weight.
 - Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
   only: a mouse click no longer leaves a ring or a sticky fill.
 

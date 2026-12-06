@@ -38,6 +38,13 @@
   padding: var(--spacing-4);
 }
 
+/* Not in albertcss: a plain-text title at body weight didn't stand apart from
+ * the body. Only text titles; an element inside (a heading) keeps its own
+ * weight. No font-weight tokens exist yet, so 600 is literal. */
+.card__title:not(:has(> *)) {
+  font-weight: 600;
+}
+
 .card__title > * {
   font-size: var(--font-size-lg);
   margin: 0;

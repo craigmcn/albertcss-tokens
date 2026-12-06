@@ -198,5 +198,8 @@ The first component through the build-component skill as a rework.
   Heights are within 2px of Storybook (Inter and Outfit stand in for the system and heading fonts).
 - **Code Connect:** `Card.figma.ts` writes `title="…"`, `title={<h2>…</h2>}` or no title from the
   `Title` axis.
+- **Design change at review:** the person asked for a semibold plain-text title, which albertcss
+  doesn't have, so it stands apart from the body. It's scoped with `:not(:has(> *))`, so an
+  element in the title (a heading) keeps its own weight.
 - **For next time:** a text property and a variant axis can share a name in Figma (`Title`), which
   makes the template ambiguous; name text properties `<Thing> text`.
