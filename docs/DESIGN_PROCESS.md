@@ -52,7 +52,7 @@ each new component rather than pre-building semantic tokens speculatively.
 2. Import `Light` before `Dark` (or drag `Light` first afterwards). The first mode becomes the
    collection's default, and a component with no explicit mode shows it. The Plugin API can't
    reorder modes.
-3. Then reapply the scopes the import loses, with `use_figma` or a plugin: palette colours to `[]`
+3. Then reapply the scopes the import loses (after a re-import too), with `use_figma` or a plugin: palette colours to `[]`
    (hidden; an empty list imports as all scopes), `*border` to `STROKE_COLOR` and `focusRing` to
    `STROKE_COLOR` + `EFFECT_COLOR` (the import drops `STROKE_COLOR`). Fills, text, effects and the
    dimension scopes import correctly.
@@ -457,8 +457,9 @@ Rules that come with it:
 - **Phase 1 work this creates:** move token values to 2025.10 shapes (done, #50); add a Style
   Dictionary format per Figma mode with `com.figma.scopes` and `com.figma.codeSyntax`, and collapse
   `Color` and `Color Dark` into one collection with modes (done, #52; see "Importing variables").
-  Aliases across collections import by name. Still to test: that re-importing keeps component
-  bindings and the reapplied scopes.
+  Aliases across collections import by name. Re-importing a mode into the existing collection
+  updates values in place and keeps component bindings (#61); it drops `focusRing`'s
+  `STROKE_COLOR` again, so step 3 below runs after every import.
 - **Kept, contrary to the roadmap's fallback:** Code Connect. When the 1.0 library file is created,
   a plan admin makes it the active Code Connect library.
 - **A manual step remains:** a person imports variable files and publishes Code Connect. Both are

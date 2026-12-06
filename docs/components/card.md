@@ -9,7 +9,15 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 
 ## Figma
 
-Not built yet: the Card component set goes in the AlbertCSS Library with `use_figma` (#61).
+[Card component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=33-166) in the AlbertCSS Library file, built with `use_figma` (#61).
+`Variant` (7) × `Title` (`text`, `heading`, `none`), plus `Title text` and `Body text`. Colours
+bind to `Color` (Light/Dark modes): `semantic/card/bg`, the variant's `border`, `titleBg` and
+`titleText`, and `semantic/text/default` for the body, which Card.css inherits from the page. Border
+width binds to `border/width/1`, radius to `radius/md`, padding to `spacing/4`, and font sizes
+to `font/size/base` (`font/size/lg` for a heading title). The body's `1em` child spacing has no
+Figma counterpart (one text layer). Inter stands in for `system-ui` and Outfit Bold for the heading
+stack, so heights are within 2px of Storybook. Code Connect: `Card.figma.ts` (`Title=heading`
+writes `title={<h2>…</h2>}`, `Title=none` leaves `title` out).
 
 The earlier sandbox frame (`Albert-CSS-Design-System`, node 66-1924) came from the extractor and
 binds by value; it's superseded and retires with #59.

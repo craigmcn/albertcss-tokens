@@ -140,6 +140,11 @@ variant with the same `make(variant, size, state)` function instead of cloning: 
 afterwards. Add the text property on the set after `combineAsVariants`, then point each variant's
 text at it.
 
+Don't give a text property the same name as a variant axis (Card's `Title` axis and `Title`
+text): both show in `componentPropertyDefinitions` and the Code Connect template can't tell them
+apart. Name text properties `<Thing> text`. CSS borders take up space, so set
+`strokesIncludedInLayout = true` on bordered frames, or each one is 1px short per border.
+
 A failed `use_figma` call rolled back completely in this file, so a fixed retry was safe. Still run
 a read-only check of the page before retrying, in case it didn't.
 
