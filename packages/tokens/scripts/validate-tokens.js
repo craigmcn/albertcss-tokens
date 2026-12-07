@@ -64,6 +64,10 @@ const checkValue = {
   dimension: unitValue(["px", "rem"]),
   duration: unitValue(["ms", "s"]),
   number: (v) => (isNum(v) ? null : "expected a number"),
+  // 2025.10 also allows keywords ("semi-bold"); numbers only, so CSS and Figma
+  // get the same value without a keyword table.
+  fontWeight: (v) =>
+    isNum(v) && v >= 1 && v <= 1000 ? null : "expected a number from 1 to 1000",
   fontFamily: (v) =>
     typeof v === "string" ||
     (Array.isArray(v) && v.length > 0 && v.every((s) => typeof s === "string"))
