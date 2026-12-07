@@ -10,6 +10,7 @@ __metadata:
   resolution: "@albertcss/components@workspace:packages/components"
   dependencies:
     "@albertcss/tokens": "workspace:*"
+    "@fontsource-variable/outfit": "npm:^5.3.1"
     "@storybook/addon-a11y": "npm:^11.0.2"
     "@storybook/addon-docs": "npm:^11.0.2"
     "@storybook/react-vite": "npm:^11.0.2"
@@ -552,6 +553,13 @@ __metadata:
     "@eslint/core": "npm:^1.2.1"
     levn: "npm:^0.4.1"
   checksum: 10c0/2daebaedcfbd261478e8b87dfb46d3118f48277c19eb298483ebc6f3b438e9688b86ddca13b3aeb08dfb06be00fb6073506852386aa124645c1170e7e33d140c
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/outfit@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/outfit@npm:5.3.1"
+  checksum: 10c0/034b09ea6a900cf15282a3d3842722e4f2a5533ecbb86351139ea4f2b48a1d37752f28fd3c2c7cce7f83842aaa6a146a8e98ef37fd3faf04355a866a605116ff
   languageName: node
   linkType: hard
 

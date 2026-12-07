@@ -15,6 +15,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
