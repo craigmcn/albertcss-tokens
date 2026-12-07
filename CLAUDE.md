@@ -25,7 +25,8 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 - `packages/tokens/`: `tokens/*.json` (DTCG 2025.10 source), `style-dictionary.config.js`,
   `figma-export.js` (Figma import formats and `styles.json`), `scripts/validate-tokens.js` (before
   the build), `scripts/check-figma-export.js` (after it: every Figma colour and style equals the
-  CSS) and `scripts/figma-styles.js` (prints the `use_figma` script for text and effect styles).
+  CSS), `scripts/figma-styles.js` (prints the `use_figma` script for text and effect styles) and
+  `scripts/figma-new-variables.js` (prints the one that creates variables new to the library).
 - `packages/components/`: React + TS components, each with `.tsx`, `.css`, `.stories.tsx`, `.mdx`
   and, once built in Figma, a Code Connect `.figma.ts` (published with the CLI, see `figma.config.json`).
 - `docs/DESIGN_PROCESS.md`: the process (token tiers, changing a token, importing variables, the

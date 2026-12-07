@@ -47,6 +47,11 @@ each new component rather than pre-building semantic tokens speculatively.
 | `Color/Light.tokens.json`      | `Color`      | `Light` | Semantic colours                                                                             |
 | `Color/Dark.tokens.json`       | `Color`      | `Dark`  | Semantic colours                                                                             |
 
+0. If the build adds variables, an agent first runs the `use_figma` script that
+   `node packages/tokens/scripts/figma-new-variables.js` prints. The import updates existing
+   variables but fails on new ones in an existing collection (one error each, no reason given;
+   found with #97), so the script creates what the library lacks, with the files' values, scopes,
+   code syntax and aliases. The import below then confirms it with 0 errors.
 1. Import `Primitives` first: the semantic colours alias it by name (`com.figma.aliasData` with
    `targetVariableName` and `targetVariableSetName`, no IDs), so it must exist and keep that name.
 2. Import `Light` before `Dark` (or drag `Light` first afterwards). The first mode becomes the
