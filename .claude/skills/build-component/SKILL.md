@@ -40,18 +40,18 @@ transparent component is only as readable as the canvas behind it.
 
 ## Steps
 
-| #   | Step                     | Done when                                                                                                    | Board stage    |
-| --- | ------------------------ | ------------------------------------------------------------------------------------------------------------ | -------------- |
-| 1   | Contract                 | `docs/components/<name>.md` filled in from the template and **agreed by the person**                         | `Proposed`     |
-| 2   | Tokens                   | Semantic tokens exist for every value; `yarn build` passes                                                   | `Tokens ready` |
-| 3   | CSS and React            | `<Name>.css` uses only `var(--…)` from tokens (or a documented literal); `.tsx` is thin                      | `Building`     |
-| 4   | Stories and MDX          | A story per variant, size and state, title `Components/<Name>`; a11y panel clean; `play` test if interactive | `Building`     |
-| 5   | Variables in Figma       | Only if step 2 changed tokens: **the person** imports `dist/figma/` and reapplies scopes                     |                |
-| 6   | Figma component set      | Built with `use_figma`, rewired, N/N bindings checked by name                                                |                |
-| 7   | Visual check             | Review frame matches Storybook in Light and Dark; **the person** signs off on the design                     | `Figma ready`  |
-| 8   | Code Connect             | `<Name>.figma.ts` written; **the person** runs `connect parse` and `connect publish`                         |                |
-| 9   | Docs, changelog, history | Contract and MDX link the Figma node; `CHANGELOG.md` `[Unreleased]`; `docs/HISTORY.md`                       |                |
-| 10  | PR and merge             | CI green, PR merged by the person                                                                            | `Documented`   |
+| #   | Step                     | Done when                                                                                                                                          | Board stage    |
+| --- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| 1   | Contract                 | `docs/components/<name>.md` filled in from the template and **agreed by the person**                                                               | `Proposed`     |
+| 2   | Tokens                   | Semantic tokens exist for every value; `yarn build` passes                                                                                         | `Tokens ready` |
+| 3   | CSS and React            | `<Name>.css` uses only `var(--…)` from tokens (or a documented literal); `.tsx` is thin                                                            | `Building`     |
+| 4   | Stories and MDX          | A story per variant, size and state, title `Components/<Name>`; a11y panel clean; `play` test if interactive                                       | `Building`     |
+| 5   | Variables in Figma       | Only if step 2 changed tokens: new variables created first (`figma-new-variables.js`), then **the person** imports `dist/figma/`; scopes reapplied |                |
+| 6   | Figma component set      | Built with `use_figma`, rewired, N/N bindings checked by name                                                                                      |                |
+| 7   | Visual check             | Review frame matches Storybook in Light and Dark; **the person** signs off on the design                                                           | `Figma ready`  |
+| 8   | Code Connect             | `<Name>.figma.ts` written; **the person** runs `connect parse` and `connect publish`                                                               |                |
+| 9   | Docs, changelog, history | Contract and MDX link the Figma node; `CHANGELOG.md` `[Unreleased]`; `docs/HISTORY.md`                                                             |                |
+| 10  | PR and merge             | CI green, PR merged by the person                                                                                                                  | `Documented`   |
 
 Steps marked **the person** are hand-offs: stop, say exactly what to do, and wait. Don't work
 around them. Variable import is UI-only. Code Connect publishing needs a personal access token,
@@ -80,6 +80,14 @@ the plain group names (`Components/`, `Patterns/`), never the Atomic level. Befo
 node .claude/skills/build-component/measure-story.mjs components-alert--small .alert
 node .claude/skills/build-component/measure-story.mjs components-alert--small .alert 6007 --dark
 ```
+
+### 5. Variables
+
+The import updates existing variables but fails on new ones, so first run the `use_figma` script
+`node packages/tokens/scripts/figma-new-variables.js` prints. Then the person imports, Primitives
+first and Light before Dark, and should see 0 errors. Reapply the scopes the import drops
+("Importing variables" in `docs/DESIGN_PROCESS.md`) and rerun `figma-styles.js` if text styles
+changed.
 
 ### 6–7. Figma
 

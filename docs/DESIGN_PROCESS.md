@@ -90,8 +90,9 @@ the Plugin API from the same build (#53):
 - **Text styles** `Body/sm`, `Body/base`, `Body/lg`: Inter Regular (roadmap decision 6), font size
   bound to the `font/size/*` variable, line height 150% from `font.lineHeight.base`. A unitless
   line height can't be a variable (Figma reads a number on line height as px), so it's a literal.
-  There are no heading styles yet: albertcss leaves heading sizes to the browser, so there are no
-  tokens for them. They come with the Heading/Text atom (Phase 3, batch 1).
+  `Heading/1`–`Heading/6` (#97): Outfit, size bound to `font/size/heading/*` and weight to
+  `font/weight/medium` or `semibold`, line height 125% from `font.lineHeight.heading`. The
+  heading sizes are the browser defaults albertcss relies on, as rem tokens.
 - **Effect styles** `Elevation/sm` to `Elevation/xl` and `Elevation/inner`, parsed from the
   `elevation.shadow.*` CSS strings (the build fails on one it can't read). Their values are
   literal: a shadow's parts aren't tokens, so there are no variables to bind. `none` has no style.

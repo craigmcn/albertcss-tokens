@@ -145,6 +145,13 @@ text): both show in `componentPropertyDefinitions` and the Code Connect template
 apart. Name text properties `<Thing> text`. CSS borders take up space, so set
 `strokesIncludedInLayout = true` on bordered frames, or each one is 1px short per border.
 
+Setting `characters` renames an auto-named text layer to its content, so a name set before it is
+lost and later lookups by name fail: set `name` after `characters`, and `autoRename = false`. A
+wrapping text layer (`textAutoResize = "HEIGHT"`) needs `resize()` to a real width before
+`layoutSizingHorizontal = "FILL"`, or it stays 0 wide and grows hundreds of px tall (Heading did).
+Font weight binds like size: `text.setBoundVariable("fontWeight", v)` on a node or a text style,
+after setting a `fontName` whose style matches the weight.
+
 A failed `use_figma` call rolled back completely in this file, so a fixed retry was safe. Still run
 a read-only check of the page before retrying, in case it didn't.
 

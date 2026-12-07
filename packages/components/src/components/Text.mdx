@@ -8,7 +8,8 @@ import * as TextStories from "./Text.stories";
 Body copy, ported from albertcss's `p` rules (`_base.scss`) and its `.lede`, `.text-muted`, size
 and weight utilities (`utilities/_text.scss`), scoped down (see "Out of scope" below).
 
-**View in Figma:** the Text component set in the AlbertCSS Library (link added once built).
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=50-177)**: the Text component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
 
 <Canvas of={TextStories.Paragraphs} />
 
@@ -33,6 +34,10 @@ All Text uses `font.lineHeight.paragraph` (1.4) and `text-wrap: pretty`, which k
 off the last line (not in albertcss; other browsers wrap as usual). A Text after another Text gets
 `spacing.4` above it, albertcss's `p + p`. Those base rules sit in `:where()`, so a container that
 spaces its children, like Card's body, wins.
+
+In Figma, `Variant`, `Size`, `Weight` and `Tone` are variant axes with a `Text` property. `base`
+and `normal` stand for the inherited values, so Code Connect (`Text.figma.ts`) writes no prop for
+them, and the lede exists only at those two.
 
 ## States
 
@@ -69,6 +74,10 @@ No change across breakpoints, as in albertcss.
    - Base class: `text` (always).
    - `text--lede`; `text--{sm|base|lg}`; `text--{light|normal|semibold}`; `text--muted`. There is
      no `text--body` or `text--default`: the base class is the default.
+
+Load the Outfit font yourself: albertcss uses Google Fonts (weights 200, 500 and 600), and this
+Storybook self-hosts `@fontsource-variable/outfit`. Without it the heading stack falls back to
+Futura or Avenir, which have no 200 weight for the lede.
 
 ## Out of scope for this pass
 

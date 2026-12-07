@@ -203,3 +203,43 @@ The first component through the build-component skill as a rework.
   element in the title (a heading) keeps its own weight.
 - **For next time:** a text property and a variant axis can share a name in Figma (`Title`), which
   makes the template ambiguous; name text properties `<Thing> text`.
+
+## 2026-12-07: Heading and Text (#97)
+
+The first component built new through the build-component skill, from Phase 3, batch 1 (split from
+#63). Contract: `docs/components/text.md`.
+
+- **Scope, the person's calls:** two components (`Heading`, `Text`), heading sizes as rem tokens
+  (the browser's em defaults that albertcss relies on, now bindable), default and muted tones only,
+  and font-weight tokens, with Card's literal 600 moved onto one. `.subheading` waits for a later
+  pass. Added at review: `text-wrap: pretty` on Text and a 1.25 heading line height, neither in
+  albertcss.
+- **`:where()` for base rules:** margins and level sizes weigh like element styles, so Card's title
+  (`lg`, no margin) and body spacing win over a Heading or Text inside them without ordering tricks.
+  Prop modifiers keep normal specificity.
+- **Line heights:** Storybook's `index.css` never set albertcss's body line height (1.5), so stories
+  showed `normal` and Card's and Button's Figma text had been built at Auto to match. The canvas
+  now sets 1.5. Card grew to match a real albertcss page; Button would have grown from 36px to 42px,
+  so at the person's request it sets its own 1.2 (`font.lineHeight.control`, for the form controls
+  too). Card's Figma text is now 150% and Button's labels 120%; both match Storybook.
+- **Fonts:** Storybook never loaded Outfit either, so macOS drew Futura Medium for every heading
+  font, and the lede's weight 200 couldn't show (the person spotted it; DevTools couldn't change
+  it). Storybook now self-hosts `@fontsource-variable/outfit`, declared as `Outfit`. Earlier
+  Storybook measurements of the heading font (Card's heading title) were Futura; heights held
+  because line heights are fixed. `packages/css` (#68) must decide how the published CSS supplies
+  Outfit; albertcss uses Google Fonts.
+- **Variable import can't create:** importing into the existing collections updated every variable
+  but failed on each new one (11 in Primitives, 1 in Color), with no reason given.
+  `scripts/figma-new-variables.js` now prints a `use_figma` script that creates what's missing from
+  `dist/figma`; a re-import then gave 0 errors. `DESIGN_PROCESS.md` has it as step 0. The new
+  intra-Primitives alias (`heading/4` → `size/base`) works.
+- **Figma:** [Heading](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=50-83)
+  (6 levels, `Heading/N` text styles) and
+  [Text](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=50-177)
+  (20 variants), each on its own page. 133/133 bindings checked by name, including font weights,
+  bound on text nodes and styles with `setBoundVariable("fontWeight", …)`.
+- **Code Connect:** `base`, `normal` and `default` stand for inherited values and write no prop; a
+  lede writes only `variant="lede"`.
+- **For next time:** a new component's steps 1–4 found a canvas gap (line height) and a missing font
+  that a rework hadn't, because a typography component makes them visible. Check what the canvas
+  loads, not just what the CSS declares (`CSS.getPlatformFontsForNode` shows the real font).

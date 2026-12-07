@@ -10,10 +10,23 @@ is `Heading.mdx` and `Text.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. Planned: a `Heading` component set (`Level` 1–6, `Text`) and a `Text` component set
-(`Variant`, `Size`, `Weight`, `Tone`, `Text`) on a `Text` page of the AlbertCSS Library, plus
-`Heading/1`–`Heading/6` text styles next to `Body/*`. Outfit stands in for the heading stack (it
-is the stack's first font) and Inter for `system-ui`.
+Built with `use_figma` (#97), each on its own page of the AlbertCSS Library:
+
+- [Heading component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=50-83):
+  `Level` (1–6) and `Heading text`. Each level uses the `Heading/N` text style (Outfit, size bound
+  to `font/size/heading/N`, weight to `font/weight/medium` or `semibold`, line height 125%), and
+  its colour binds `semantic/text/default`. Code Connect: `Heading.figma.ts`.
+- [Text component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=50-177):
+  `Variant` (body, lede) × `Size` (sm, base, lg) × `Weight` (light, normal, semibold) × `Tone`
+  (default, muted), with a `Text` property; 20 variants, since the lede exists only at base and
+  normal. Size binds `font/size/*`, weight `font/weight/*`, colour `semantic/text/default` or
+  `muted`. Code Connect: `Text.figma.ts`, which writes no prop for base, normal or default.
+
+Literal in Figma, as in the CSS or because Figma can't bind them: line heights (125%, 140%; a
+unitless line height can't be a variable), the lede's `1.1em` (17.6px), the heading margins and the
+Text-after-Text gap (not drawn), and `text-wrap` (no Figma equivalent). Outfit is the heading
+stack's first font; Inter stands in for `system-ui`. 133/133 bindings checked by name; heights
+match Storybook.
 
 ## Tokens
 
@@ -107,9 +120,18 @@ No change across breakpoints, as in albertcss.
 
 ## Using outside React
 
-Filled in once built. Planned classes: `heading heading--{1–6}`; `text`, `text--lede`,
-`text--{sm|base|lg}`, `text--{light|normal|semibold}`, `text--muted`. Needs `tokens.css` and
-`color-scheme: light dark` on `:root`, like the other components.
+`Heading.tsx` and `Text.tsx` are thin wrappers. All styling lives in plain `Heading.css` and
+`Text.css`, loaded after `tokens.css`:
+
+- Heading: `<hN class="heading heading--N">`; keep the element and the modifier in step.
+- Text: `text` always, plus `text--lede`, `text--{sm|base|lg}`, `text--{light|normal|semibold}`
+  and `text--muted` as needed. There is no `text--body` or `text--default`: the base class is the
+  default.
+- `text--muted` uses `light-dark()`, so set `color-scheme: light dark` on `:root`.
+- Load Outfit yourself (albertcss uses Google Fonts at 200, 500 and 600; Storybook self-hosts
+  `@fontsource-variable/outfit`). Without it the stack falls back to Futura or Avenir, which lack
+  the lede's 200.
+- The base rules are in `:where()`, so any container rule for margins or size wins.
 
 ## Out of scope for this pass
 
