@@ -47,6 +47,11 @@ each new component rather than pre-building semantic tokens speculatively.
 | `Color/Light.tokens.json`      | `Color`      | `Light` | Semantic colours                                                                             |
 | `Color/Dark.tokens.json`       | `Color`      | `Dark`  | Semantic colours                                                                             |
 
+0. If the build adds variables, an agent first runs the `use_figma` script that
+   `node packages/tokens/scripts/figma-new-variables.js` prints. The import updates existing
+   variables but fails on new ones in an existing collection (one error each, no reason given;
+   found with #97), so the script creates what the library lacks, with the files' values, scopes,
+   code syntax and aliases. The import below then confirms it with 0 errors.
 1. Import `Primitives` first: the semantic colours alias it by name (`com.figma.aliasData` with
    `targetVariableName` and `targetVariableSetName`, no IDs), so it must exist and keep that name.
 2. Import `Light` before `Dark` (or drag `Light` first afterwards). The first mode becomes the
@@ -85,8 +90,9 @@ the Plugin API from the same build (#53):
 - **Text styles** `Body/sm`, `Body/base`, `Body/lg`: Inter Regular (roadmap decision 6), font size
   bound to the `font/size/*` variable, line height 150% from `font.lineHeight.base`. A unitless
   line height can't be a variable (Figma reads a number on line height as px), so it's a literal.
-  There are no heading styles yet: albertcss leaves heading sizes to the browser, so there are no
-  tokens for them. They come with the Heading/Text atom (Phase 3, batch 1).
+  `Heading/1`–`Heading/6` (#97): Outfit, size bound to `font/size/heading/*` and weight to
+  `font/weight/medium` or `semibold`, line height 125% from `font.lineHeight.heading`. The
+  heading sizes are the browser defaults albertcss relies on, as rem tokens.
 - **Effect styles** `Elevation/sm` to `Elevation/xl` and `Elevation/inner`, parsed from the
   `elevation.shadow.*` CSS strings (the build fails on one it can't read). Their values are
   literal: a shadow's parts aren't tokens, so there are no variables to bind. `none` has no style.

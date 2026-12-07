@@ -26,6 +26,8 @@
   display: inline-flex;
   font: inherit;
   justify-content: center;
+  /* Not in albertcss: the inherited body 1.5 made buttons look padded out. */
+  line-height: var(--font-line-height-control);
   padding: 0.5em 1em;
   /* Exit timing here; the enter timing on hover/focus below applies to every
    * variant, since no variant rule redeclares transition. */

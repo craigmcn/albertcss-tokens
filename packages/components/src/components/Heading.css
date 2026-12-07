@@ -1,0 +1,45 @@
+/*
+ * Ported from albertcss's _base.scss and _reset.scss; see
+ * docs/components/text.md. Sizes are rem tokens where albertcss used the
+ * browser's em defaults, so a nested heading no longer scales with its parent.
+ *
+ * Every rule is in :where(), so it has no specificity: a container that
+ * styles its children (Card's title sets lg, no margin) wins regardless of
+ * order. So does any bare h1–h6 rule, which global styles (#68) must allow for.
+ */
+:where(.heading) {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
+  /* Not in albertcss, which inherits the body's 1.5: too loose for headings. */
+  line-height: var(--font-line-height-heading);
+  margin-block: 0.67em;
+  text-wrap: balance;
+}
+
+/* albertcss's reset zeroes h1's margin and only restores h2–h6. */
+:where(.heading--1) {
+  font-size: var(--font-size-heading-1);
+  margin-block: 0;
+}
+
+:where(.heading--2) {
+  font-size: var(--font-size-heading-2);
+}
+
+:where(.heading--3) {
+  font-size: var(--font-size-heading-3);
+}
+
+:where(.heading--4) {
+  font-size: var(--font-size-heading-4);
+}
+
+:where(.heading--5) {
+  font-size: var(--font-size-heading-5);
+  font-weight: var(--font-weight-semibold);
+}
+
+:where(.heading--6) {
+  font-size: var(--font-size-heading-6);
+  font-weight: var(--font-weight-semibold);
+}

@@ -37,6 +37,11 @@ for (const t of STYLES.text) {
   }
   s.fontName = t.font;
   s.setBoundVariable("fontSize", v);
+  if (t.fontWeight) {
+    const w = V[t.fontWeight.variable];
+    if (!w) throw new Error("Missing variable " + t.fontWeight.variable);
+    s.setBoundVariable("fontWeight", w);
+  }
   s.lineHeight = t.lineHeight;
   s.description = t.description;
 }
@@ -57,17 +62,20 @@ const allText = await figma.getLocalTextStylesAsync();
 const allEffect = await figma.getLocalEffectStylesAsync();
 const text = [];
 for (const s of allText.filter((x) => names.has(x.name))) {
-  const id = s.boundVariables?.fontSize?.id;
+  const name = async (id) =>
+    id ? (await figma.variables.getVariableByIdAsync(id))?.name : null;
   text.push({
     name: s.name,
+    font: s.fontName,
     size: s.fontSize,
-    bound: id ? (await figma.variables.getVariableByIdAsync(id))?.name : null,
+    bound: await name(s.boundVariables?.fontSize?.id),
+    weight: await name(s.boundVariables?.fontWeight?.id),
     lineHeight: s.lineHeight,
   });
 }
 // Styles under our prefixes with no token behind them, e.g. after a rename.
 const orphans = [...allText, ...allEffect]
-  .filter((x) => /^(Body|Elevation)\\//.test(x.name) && !names.has(x.name))
+  .filter((x) => /^(Body|Heading|Elevation)\\//.test(x.name) && !names.has(x.name))
   .map((x) => x.name);
 return {
   created,

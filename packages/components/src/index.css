@@ -20,6 +20,9 @@ body {
     var(--color-dark-mode-semantic-text-default)
   );
   font-family: var(--font-family-body);
+  /* albertcss's reset sets this on body; without it Storybook shows text at
+   * normal (~1.2), which the Figma components were then measured against. */
+  line-height: var(--font-line-height-base);
 }
 
 h1,

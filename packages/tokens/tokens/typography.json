@@ -23,10 +23,40 @@
       "sm": {
         "$type": "dimension",
         "$value": { "value": 0.875, "unit": "rem" }
+      },
+      "heading": {
+        "1": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
+        "2": {
+          "$type": "dimension",
+          "$value": { "value": 1.5, "unit": "rem" }
+        },
+        "3": {
+          "$type": "dimension",
+          "$value": { "value": 1.17, "unit": "rem" }
+        },
+        "4": { "$type": "dimension", "$value": "{font.size.base}" },
+        "5": {
+          "$type": "dimension",
+          "$value": { "value": 0.83, "unit": "rem" }
+        },
+        "6": {
+          "$type": "dimension",
+          "$value": { "value": 0.67, "unit": "rem" }
+        }
       }
     },
     "lineHeight": {
-      "base": { "$type": "number", "$value": 1.5 }
+      "base": { "$type": "number", "$value": 1.5 },
+      "control": { "$type": "number", "$value": 1.2 },
+      "heading": { "$type": "number", "$value": 1.25 },
+      "paragraph": { "$type": "number", "$value": 1.4 }
+    },
+    "weight": {
+      "extralight": { "$type": "fontWeight", "$value": 200 },
+      "light": { "$type": "fontWeight", "$value": 300 },
+      "normal": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 }
     }
   }
 }

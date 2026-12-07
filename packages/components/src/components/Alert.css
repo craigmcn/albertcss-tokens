@@ -33,6 +33,12 @@
   padding: 0.25em 0;
 }
 
+/* The close button's margin-top is worked out from this line height, so
+ * content that sets its own (Text's 1.4) inherits it instead. */
+.alert__text > * {
+  line-height: inherit;
+}
+
 .alert__text > *:last-child {
   margin-bottom: 0;
 }

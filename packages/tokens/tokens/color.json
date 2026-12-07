@@ -175,7 +175,8 @@
         "default": { "$type": "color", "$value": "{color.white}" }
       },
       "text": {
-        "default": { "$type": "color", "$value": "{color.black}" }
+        "default": { "$type": "color", "$value": "{color.black}" },
+        "muted": { "$type": "color", "$value": "{color.grey.700}" }
       },
       "border": {
         "default": { "$type": "color", "$value": "{color.grey.400}" }
@@ -546,7 +547,8 @@
           "default": { "$type": "color", "$value": "{color.black}" }
         },
         "text": {
-          "default": { "$type": "color", "$value": "{color.white}" }
+          "default": { "$type": "color", "$value": "{color.white}" },
+          "muted": { "$type": "color", "$value": "{color.grey.200}" }
         },
         "border": {
           "default": { "$type": "color", "$value": "{color.grey.500}" }

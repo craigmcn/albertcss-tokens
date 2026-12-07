@@ -8,6 +8,7 @@ const COLOR = "Color";
 // Non-colour groups worth binding in Figma, with the pickers they show in.
 // Line height, font family, motion and elevation are left out: Figma reads
 // a number variable on line height as px, and the rest have no Figma use yet.
+// Font weights are numbers, scoped FONT_WEIGHT (see figmaPrimitives).
 const DIMENSION_SCOPES = {
   spacing: ["GAP"],
   radius: ["CORNER_RADIUS"],
@@ -20,9 +21,14 @@ const DIMENSION_SCOPES = {
 // Semantic colours by role, so a text colour isn't offered for a fill.
 function colorScopes(path) {
   const leaf = path.at(-1);
-  const role = ["default", "danger", "info", "success", "warning"].includes(
-    leaf,
-  )
+  const role = [
+    "default",
+    "muted",
+    "danger",
+    "info",
+    "success",
+    "warning",
+  ].includes(leaf)
     ? path.at(-2)
     : leaf;
   if (/bg$/i.test(role) || role === "surface")
@@ -65,18 +71,27 @@ function byPath(dictionary) {
 
 const isPalette = (t) => t.path[0] === "color" && !t.path.includes("semantic");
 
+// Follows an alias chain to the token holding the literal value.
+function resolveAlias(tokens, t) {
+  let target = t;
+  while (isAlias(target.original.$value)) {
+    const ref = target.original.$value.slice(1, -1);
+    target = tokens.get(ref);
+    if (!target)
+      throw new Error(`${t.path.join(".")}: missing alias target ${ref}`);
+  }
+  return target;
+}
+
 export const figmaPrimitives = ({ dictionary }) => {
+  const tokens = byPath(dictionary);
   const tree = {};
   for (const t of dictionary.allTokens) {
     const original = t.original.$value;
-    // Primitives are written as literals; an alias here would be dropped or
-    // written raw, so fail until the export resolves them.
-    if (
-      isAlias(original) &&
-      (isPalette(t) || (t.$type === "dimension" && DIMENSION_SCOPES[t.path[0]]))
-    )
+    // A palette alias has no use in Figma yet, so it still fails the build.
+    if (isAlias(original) && isPalette(t))
       throw new Error(
-        `${t.path.join(".")}: primitive aliases aren't exported to Figma`,
+        `${t.path.join(".")}: palette aliases aren't exported to Figma`,
       );
     if (isPalette(t)) {
       // Hidden from pickers: designers bind the semantic colours instead.
@@ -88,16 +103,30 @@ export const figmaPrimitives = ({ dictionary }) => {
           "com.figma.codeSyntax": { WEB: cssVar(t.path) },
         },
       });
-    } else if (
-      t.$type === "dimension" &&
-      DIMENSION_SCOPES[t.path[0]] &&
-      typeof original === "object"
-    ) {
+    } else if (t.$type === "dimension" && DIMENSION_SCOPES[t.path[0]]) {
+      // An alias (font.size.heading.4 → font.size.base) carries the value it
+      // resolves to, plus aliasData so Figma links it, as the Color files do.
+      const target = resolveAlias(tokens, t);
+      const extensions = {
+        "com.figma.scopes": DIMENSION_SCOPES[t.path[0]],
+        "com.figma.codeSyntax": { WEB: cssVar(t.path) },
+      };
+      if (target !== t)
+        extensions["com.figma.aliasData"] = {
+          targetVariableName: target.path.join("/"),
+          targetVariableSetName: PRIMITIVES,
+        };
       setPath(tree, t.path, {
         $type: "dimension",
-        $value: toPx(original),
+        $value: toPx(target.original.$value),
+        $extensions: extensions,
+      });
+    } else if (t.$type === "fontWeight") {
+      setPath(tree, t.path, {
+        $type: "number",
+        $value: resolveAlias(tokens, t).original.$value,
         $extensions: {
-          "com.figma.scopes": DIMENSION_SCOPES[t.path[0]],
+          "com.figma.scopes": ["FONT_WEIGHT"],
           "com.figma.codeSyntax": { WEB: cssVar(t.path) },
         },
       });
@@ -127,15 +156,7 @@ export const figmaColor = ({ dictionary, options }) => {
         tokens.get(["color", "dark-mode", ...rel].join("."))) ||
       t;
 
-    let target = source;
-    while (isAlias(target.original.$value)) {
-      const ref = target.original.$value.slice(1, -1);
-      target = tokens.get(ref);
-      if (!target)
-        throw new Error(
-          `${source.path.join(".")}: missing alias target ${ref}`,
-        );
-    }
+    const target = resolveAlias(tokens, source);
 
     const extensions = {
       "com.figma.scopes": colorScopes(rel),
@@ -176,8 +197,27 @@ export const figmaFiles = [
 
 // Text and effect styles: Figma's import has no composite types, so these go
 // in one JSON file that scripts/figma-styles.js wraps in a use_figma script.
-// Inter stands in for system-ui (roadmap decision 6).
+// Inter stands in for system-ui (roadmap decision 6); Outfit is the first
+// font of the heading stack, so it needs no stand-in.
 const TEXT_FONT = { family: "Inter", style: "Regular" };
+const HEADING_FAMILY = "Outfit";
+const FIGMA_WEIGHT_STYLE = {
+  200: "ExtraLight",
+  300: "Light",
+  400: "Regular",
+  500: "Medium",
+  600: "SemiBold",
+};
+// Heading.css's weight per level (albertcss: h1–h4 500, h5–h6 600). The CSS
+// isn't read here, so keep the two in step.
+const HEADING_WEIGHT = {
+  1: "medium",
+  2: "medium",
+  3: "medium",
+  4: "medium",
+  5: "semibold",
+  6: "semibold",
+};
 
 // Parses one CSS box-shadow value into Figma effects; throws on anything else,
 // so a new shadow token in a form this doesn't read fails the build.
@@ -213,8 +253,11 @@ export const figmaStyles = ({ dictionary }) => {
     throw new Error(
       `font.lineHeight.base: expected a number, got ${lineHeight}`,
     );
-  const text = dictionary.allTokens
-    .filter((t) => t.path[0] === "font" && t.path[1] === "size")
+  const sizes = dictionary.allTokens.filter(
+    (t) => t.path[0] === "font" && t.path[1] === "size",
+  );
+  const body = sizes
+    .filter((t) => t.path.length === 3)
     .map((t) => ({
       name: `Body/${t.path[2]}`,
       font: TEXT_FONT,
@@ -226,6 +269,36 @@ export const figmaStyles = ({ dictionary }) => {
       description: `font-size: ${cssVar(t.path)}; line-height: var(--font-line-height-base). Inter stands in for the system-ui stack.`,
     }))
     .sort((a, b) => a.fontSize.px - b.fontSize.px);
+  const headingLineHeight = tokens.get("font.lineHeight.heading").$value;
+  const headings = sizes
+    .filter((t) => t.path[2] === "heading")
+    .map((t) => {
+      const level = t.path[3];
+      const weightPath = ["font", "weight", HEADING_WEIGHT[level]];
+      const weight = tokens.get(weightPath.join("."));
+      if (!weight) throw new Error(`Heading/${level}: no weight token`);
+      const style = FIGMA_WEIGHT_STYLE[weight.$value];
+      if (!style)
+        throw new Error(
+          `Heading/${level}: no Figma style for ${weight.$value}`,
+        );
+      return {
+        name: `Heading/${level}`,
+        font: {
+          family: HEADING_FAMILY,
+          style,
+        },
+        fontSize: {
+          variable: t.path.join("/"),
+          px: toPx(resolveAlias(tokens, t).original.$value).value,
+        },
+        fontWeight: { variable: weightPath.join("/"), value: weight.$value },
+        lineHeight: { unit: "PERCENT", value: headingLineHeight * 100 },
+        description: `font-size: ${cssVar(t.path)}; font-weight: ${cssVar(weightPath)}; font-family: var(--font-family-heading); line-height: var(--font-line-height-heading).`,
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const text = [...body, ...headings];
   const effect = dictionary.allTokens
     .filter(
       (t) =>

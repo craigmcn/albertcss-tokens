@@ -24,6 +24,15 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   Figma's native variable import, with scopes and WEB code syntax.
 - `dist/figma/styles.json`: text styles (`Body/sm`, `Body/base`, `Body/lg`) and elevation effect
   styles for the Figma library, built from the typography and shadow tokens.
+- `Heading` (h1–h6) and `Text` (body copy: `lede` variant, `sm`/`base`/`lg` sizes,
+  `light`/`normal`/`semibold` weights, `muted` tone, rendered as `p`, `span` or `div`) components,
+  with Storybook docs, including `InCard` and `InAlert` stories. Their base rules sit in
+  `:where()`, so a container's own rules win.
+- Typography tokens: `font.weight.*` (200–600), `font.size.heading.1`–`6` (the browser's heading
+  sizes, in rem), and `font.lineHeight.heading` (1.25), `.paragraph` (1.4) and `.control` (1.2).
+- `color.semantic.text.muted` (`grey.700`, `grey.200` in dark mode).
+- `dist/figma/`: font weights as `FONT_WEIGHT` number variables, `Heading/1`–`6` text styles, and
+  aliases inside Primitives (`font/size/heading/4` → `font/size/base`).
 - Token validation before every build: a wrong value shape, a hex that doesn't match its colour
   components, or an alias to a missing token or one of another type fails the build.
 
@@ -40,6 +49,11 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - The Card story moved from `Molecules/Card` to `Components/Card` (story IDs `components-card--*`).
 - A Card's plain-text title is semibold (`font-weight: 600`) so it stands apart from the body. A
   title that holds an element, such as a heading, keeps that element's own weight.
+- Button sets its own line height, `font.lineHeight.control` (1.2), instead of inheriting the
+  page's: a base button is 37px tall, not 42px, under albertcss's 1.5 body line height.
+- Card's plain-text title weight uses `font.weight.semibold` (same value, 600).
+- Alert's content inherits the alert's line height, even an element that sets its own (a `Text`),
+  so the close button stays aligned with the first line.
 - Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
   only: a mouse click no longer leaves a ring or a sticky fill.
 

@@ -89,6 +89,23 @@ for (const t of styles.text) {
     errors.push(`${t.name}: no Primitives variable ${t.fontSize.variable}`);
   else if (v.$value.value !== t.fontSize.px)
     errors.push(`${t.name}: ${t.fontSize.px}px ≠ ${t.fontSize.variable}`);
+  if (t.fontWeight) {
+    const w = primitives.get(t.fontWeight.variable);
+    if (!w)
+      errors.push(`${t.name}: no Primitives variable ${t.fontWeight.variable}`);
+    else if (w.$value !== t.fontWeight.value)
+      errors.push(`${t.name}: weight ≠ ${t.fontWeight.variable}`);
+  }
+}
+// Aliases inside Primitives must name a variable with the same value.
+for (const [name, t] of primitives) {
+  const alias = t.$extensions?.["com.figma.aliasData"];
+  if (!alias) continue;
+  const target = primitives.get(alias.targetVariableName);
+  if (!target)
+    errors.push(`${name}: alias to missing ${alias.targetVariableName}`);
+  else if (JSON.stringify(target.$value) !== JSON.stringify(t.$value))
+    errors.push(`${name}: value differs from ${alias.targetVariableName}`);
 }
 const px = (n) => (n === 0 ? "0" : `${n}px`);
 const toCss = (effects) =>
