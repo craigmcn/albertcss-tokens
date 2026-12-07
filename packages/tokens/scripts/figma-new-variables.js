@@ -63,6 +63,7 @@ const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const vars = await figma.variables.getLocalVariablesAsync();
 const byName = (set, name) => {
   const c = cols.find((x) => x.name === set);
+  if (!c) throw new Error("Missing collection " + set);
   return vars.find((v) => v.variableCollectionId === c.id && v.name === name);
 };
 const created = [];
@@ -79,8 +80,9 @@ for (const [set, entries] of Object.entries(SPEC)) {
       if (!modeId[mode]) throw new Error(set + " has no mode " + mode);
       let out = val;
       if (val && typeof val === "object" && "alias" in val) {
+        // An alias may point at a variable created earlier in this run.
         const target = byName(val.set, val.alias) ??
-          vars.concat(created.map((c) => c.v)).find((x) => x.name === val.alias);
+          created.find((c) => c.set === val.set && c.v.name === val.alias)?.v;
         if (!target) throw new Error(name + ": missing alias " + val.alias);
         out = figma.variables.createVariableAlias(target);
       }

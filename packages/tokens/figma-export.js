@@ -277,11 +277,16 @@ export const figmaStyles = ({ dictionary }) => {
       const weightPath = ["font", "weight", HEADING_WEIGHT[level]];
       const weight = tokens.get(weightPath.join("."));
       if (!weight) throw new Error(`Heading/${level}: no weight token`);
+      const style = FIGMA_WEIGHT_STYLE[weight.$value];
+      if (!style)
+        throw new Error(
+          `Heading/${level}: no Figma style for ${weight.$value}`,
+        );
       return {
         name: `Heading/${level}`,
         font: {
           family: HEADING_FAMILY,
-          style: FIGMA_WEIGHT_STYLE[weight.$value],
+          style,
         },
         fontSize: {
           variable: t.path.join("/"),

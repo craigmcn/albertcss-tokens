@@ -131,7 +131,9 @@ No change across breakpoints, as in albertcss.
 - Load Outfit yourself (albertcss uses Google Fonts at 200, 500 and 600; Storybook self-hosts
   `@fontsource-variable/outfit`). Without it the stack falls back to Futura or Avenir, which lack
   the lede's 200.
-- The base rules are in `:where()`, so any container rule for margins or size wins.
+- The base rules are in `:where()`, so any container rule for margins or size wins, and so does a
+  bare `h1`–`h6` or `p` rule. Inside an Alert, Text takes the Alert's line height, which its close
+  button is aligned to.
 
 ## Out of scope for this pass
 

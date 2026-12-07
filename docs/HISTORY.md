@@ -240,6 +240,12 @@ The first component built new through the build-component skill, from Phase 3, b
   bound on text nodes and styles with `setBoundVariable("fontWeight", …)`.
 - **Code Connect:** `base`, `normal` and `default` stand for inherited values and write no prop; a
   lede writes only `variant="lede"`.
+- **Code review:** the one important finding was that no story put Heading or Text inside a
+  container, the case `:where()` exists for. The new `InCard` and `InAlert` stories showed a Text in
+  a small Alert sitting 2px off its close button (Text's 1.4 line height against the button's
+  maths for `normal`), so Alert's content now inherits the alert's line height. `:where()` also
+  loses to bare element rules, so `packages/css` (#68) must not ship `h1`–`h6` or `p` rules that
+  fight Heading and Text, or must wrap them in `:where()` too.
 - **For next time:** a new component's steps 1–4 found a canvas gap (line height) and a missing font
   that a rework hadn't, because a typography component makes them visible. Check what the canvas
   loads, not just what the CSS declares (`CSS.getPlatformFontsForNode` shows the real font).

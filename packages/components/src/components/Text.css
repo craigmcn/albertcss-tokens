@@ -3,9 +3,9 @@
  * size and weight utilities (utilities/_text.scss); see
  * docs/components/text.md. text-wrap: pretty isn't in albertcss.
  *
- * The base rules are in :where() so they weigh like a bare p: a container
- * that spaces its children (Card's body) wins regardless of stylesheet order.
- * The modifiers are props, so they keep normal specificity.
+ * The base rules are in :where(), so they have no specificity: a container
+ * that spaces its children (Card's body) wins regardless of order, as does a
+ * bare p rule. The modifiers are explicit props, so they keep their weight.
  */
 :where(.text) {
   line-height: var(--font-line-height-paragraph);

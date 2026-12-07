@@ -3,9 +3,9 @@
  * docs/components/text.md. Sizes are rem tokens where albertcss used the
  * browser's em defaults, so a nested heading no longer scales with its parent.
  *
- * Every rule is in :where() so it weighs like an element style: a container
- * that styles its children (Card's title sets lg, no margin) wins regardless
- * of stylesheet order.
+ * Every rule is in :where(), so it has no specificity: a container that
+ * styles its children (Card's title sets lg, no margin) wins regardless of
+ * order. So does any bare h1–h6 rule, which global styles (#68) must allow for.
  */
 :where(.heading) {
   font-family: var(--font-family-heading);

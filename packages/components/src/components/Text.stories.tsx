@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Alert } from "./Alert";
+import { Card } from "./Card";
+import { Heading } from "./Heading";
 import { Text } from "./Text";
 
 const sentence =
@@ -80,6 +83,36 @@ export const AllWeights: Story = {
           {weight}: {sentence}
         </Text>
       ))}
+    </div>
+  ),
+};
+
+// The base rules are in :where(), so Card's own rules win: the Heading takes
+// the title's lg size and no margin, and the body spaces the Texts 1em apart.
+export const InCard: Story = {
+  render: (args) => (
+    <div style={{ maxWidth: "32rem" }}>
+      <Card variant="primary" title={<Heading level={2}>Card title</Heading>}>
+        <Text {...args}>{sentence}</Text>
+        <Text {...args} tone="muted" size="sm">
+          A muted, smaller note in the card body.
+        </Text>
+      </Card>
+    </div>
+  ),
+};
+
+// Text keeps its own 1.4 line height inside an Alert (albertcss's p does too),
+// so this shows the close button still lines up with the first line.
+export const InAlert: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem", maxWidth: "32rem" }}>
+      <Alert variant="info" onClose={() => {}}>
+        <Text {...args}>{sentence}</Text>
+      </Alert>
+      <Alert variant="info" size="sm" onClose={() => {}}>
+        <Text {...args}>{sentence}</Text>
+      </Alert>
     </div>
   ),
 };

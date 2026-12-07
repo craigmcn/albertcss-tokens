@@ -33,7 +33,8 @@ an Alert. The lede sets its own size and weight, so `size` and `weight` are igno
 All Text uses `font.lineHeight.paragraph` (1.4) and `text-wrap: pretty`, which keeps a single word
 off the last line (not in albertcss; other browsers wrap as usual). A Text after another Text gets
 `spacing.4` above it, albertcss's `p + p`. Those base rules sit in `:where()`, so a container that
-spaces its children, like Card's body, wins.
+spaces its children, like Card's body, wins (the `InCard` story). Inside an Alert, Text takes the
+Alert's line height, so the close button still lines up (the `InAlert` story).
 
 In Figma, `Variant`, `Size`, `Weight` and `Tone` are variant axes with a `Text` property. `base`
 and `normal` stand for the inherited values, so Code Connect (`Text.figma.ts`) writes no prop for

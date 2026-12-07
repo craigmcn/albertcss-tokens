@@ -37,7 +37,8 @@ get a `0.67em` margin above and below; h1 has none, as in albertcss after its re
 The sizes are the browser's defaults, which albertcss relies on, as rem tokens: a heading inside
 larger or smaller text no longer scales with it.
 
-The rules sit in `:where()`, so they weigh no more than an element style. A container that styles
+The rules sit in `:where()`, so they have no specificity, less than an element style: a bare
+`h2` rule in your own CSS overrides them. A container that styles
 its children wins without `!important`: a Heading in a Card title takes the title's `lg` size and
 no margin.
 
