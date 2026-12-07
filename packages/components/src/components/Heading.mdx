@@ -1,0 +1,83 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as HeadingStories from "./Heading.stories";
+
+<Meta of={HeadingStories} />
+
+# Heading
+
+Ported from albertcss's `_base.scss` and `_reset.scss`, scoped down (see "Out of scope" below).
+
+**View in Figma:** the Heading component set in the AlbertCSS Library (link added once built).
+
+<Canvas of={HeadingStories.AllLevels} />
+
+## Props
+
+<Controls of={HeadingStories.Default} />
+
+## Levels
+
+`<Heading level={1–6}>` renders the matching `h1`–`h6`; `level` defaults to 2. The level sets the
+size, so pick the level the page outline needs.
+
+| Level | Size                  | Weight                 |
+| ----- | --------------------- | ---------------------- |
+| 1     | `font.size.heading.1` | `font.weight.medium`   |
+| 2     | `font.size.heading.2` | `font.weight.medium`   |
+| 3     | `font.size.heading.3` | `font.weight.medium`   |
+| 4     | `font.size.heading.4` | `font.weight.medium`   |
+| 5     | `font.size.heading.5` | `font.weight.semibold` |
+| 6     | `font.size.heading.6` | `font.weight.semibold` |
+
+Every level uses `font.family.heading`, `font.lineHeight.heading` (1.25, tighter than albertcss's
+inherited 1.5) and `text-wrap: balance` (the `Balanced` story), and inherits its colour. h2–h6
+get a `0.67em` margin above and below; h1 has none, as in albertcss after its reset.
+
+The sizes are the browser's defaults, which albertcss relies on, as rem tokens: a heading inside
+larger or smaller text no longer scales with it.
+
+The rules sit in `:where()`, so they weigh no more than an element style. A container that styles
+its children wins without `!important`: a Heading in a Card title takes the title's `lg` size and
+no margin.
+
+## States
+
+Heading isn't interactive and has no states.
+
+## Responsive behavior
+
+No change across breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Focus order**: not focusable.
+- **ARIA role**: native `h1`–`h6`, so the level is announced. Don't skip levels for a smaller look.
+- **Contrast requirements**: the colour is inherited; axe passes on every story in Light and Dark.
+- **Keyboard interaction**: none.
+
+## Using outside React
+
+`Heading.tsx` renders `<hN class="heading heading--N">`. All styling lives in plain `Heading.css`:
+
+1. Load both stylesheets, in this order:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link
+     rel="stylesheet"
+     href="packages/components/src/components/Heading.css"
+   />
+   ```
+2. Apply the classes, keeping the element and the modifier in step:
+   ```html
+   <h2 class="heading heading--2">Section title</h2>
+   ```
+
+## Out of scope for this pass
+
+- `.subheading` (muted, smaller text inside a heading)
+- A heading size that differs from its level
+- Links inside headings (the Link atom)
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #97.

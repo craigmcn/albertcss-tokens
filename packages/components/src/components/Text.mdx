@@ -1,0 +1,81 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextStories from "./Text.stories";
+
+<Meta of={TextStories} />
+
+# Text
+
+Body copy, ported from albertcss's `p` rules (`_base.scss`) and its `.lede`, `.text-muted`, size
+and weight utilities (`utilities/_text.scss`), scoped down (see "Out of scope" below).
+
+**View in Figma:** the Text component set in the AlbertCSS Library (link added once built).
+
+<Canvas of={TextStories.Paragraphs} />
+
+## Props
+
+<Controls of={TextStories.Default} />
+
+## Variants and options
+
+| Prop      | Values                        | Default   | Tokens                                                            |
+| --------- | ----------------------------- | --------- | ----------------------------------------------------------------- |
+| `variant` | `body`, `lede`                | `body`    | `lede`: `font.family.heading`, `font.weight.extralight`, `1.1em`  |
+| `size`    | `sm`, `base`, `lg`            | inherited | `font.size.*`; body only                                          |
+| `weight`  | `light`, `normal`, `semibold` | inherited | `font.weight.*`; body only                                        |
+| `tone`    | `default`, `muted`            | `default` | `default` inherits the colour; `muted` uses `semantic/text/muted` |
+| `as`      | `p`, `span`, `div`            | `p`       |                                                                   |
+
+Leaving `size` and `weight` out inherits them, as a bare `p` does, so Text fits inside a Card or
+an Alert. The lede sets its own size and weight, so `size` and `weight` are ignored on it.
+
+All Text uses `font.lineHeight.paragraph` (1.4) and `text-wrap: pretty`, which keeps a single word
+off the last line (not in albertcss; other browsers wrap as usual). A Text after another Text gets
+`spacing.4` above it, albertcss's `p + p`. Those base rules sit in `:where()`, so a container that
+spaces its children, like Card's body, wins.
+
+## States
+
+Text isn't interactive and has no states.
+
+## Responsive behavior
+
+No change across breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Focus order**: not focusable.
+- **ARIA role**: native `p`, `span` or `div`.
+- **Contrast requirements**: `semantic/text/muted` is 6.45:1 on the light surface and 9.05:1 on
+  the dark one. axe passes on every story in Light and Dark. The lede's weight 200 is thin: keep
+  it for short intros.
+- **Keyboard interaction**: none.
+
+## Using outside React
+
+`Text.tsx` renders `<p class="text …">` (or `span`/`div`). All styling lives in plain `Text.css`:
+
+1. Load both stylesheets, in this order:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Text.css" />
+   ```
+2. Set `color-scheme: light dark;` on `:root`, for the muted tone's `light-dark()`.
+3. Apply the classes:
+   ```html
+   <p class="text text--lede">A short introduction.</p>
+   <p class="text text--sm text--muted">A small, muted note.</p>
+   ```
+   - Base class: `text` (always).
+   - `text--lede`; `text--{sm|base|lg}`; `text--{light|normal|semibold}`; `text--muted`. There is
+     no `text--body` or `text--default`: the base class is the default.
+
+## Out of scope for this pass
+
+- Status text colours (`.text-primary`, `.text-danger`, …): utilities (#70)
+- `text-xs`, `text-xl`, `text-2xl`, uppercase and alignment: utilities (#70)
+- `code`, `pre`, lists and `blockquote`
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #97.

@@ -269,7 +269,7 @@ export const figmaStyles = ({ dictionary }) => {
       description: `font-size: ${cssVar(t.path)}; line-height: var(--font-line-height-base). Inter stands in for the system-ui stack.`,
     }))
     .sort((a, b) => a.fontSize.px - b.fontSize.px);
-  // Headings inherit the body line height, as they do in the CSS.
+  const headingLineHeight = tokens.get("font.lineHeight.heading").$value;
   const headings = sizes
     .filter((t) => t.path[2] === "heading")
     .map((t) => {
@@ -288,8 +288,8 @@ export const figmaStyles = ({ dictionary }) => {
           px: toPx(resolveAlias(tokens, t).original.$value).value,
         },
         fontWeight: { variable: weightPath.join("/"), value: weight.$value },
-        lineHeight: { unit: "PERCENT", value: lineHeight * 100 },
-        description: `font-size: ${cssVar(t.path)}; font-weight: ${cssVar(weightPath)}; font-family: var(--font-family-heading); line-height: var(--font-line-height-base).`,
+        lineHeight: { unit: "PERCENT", value: headingLineHeight * 100 },
+        description: `font-size: ${cssVar(t.path)}; font-weight: ${cssVar(weightPath)}; font-family: var(--font-family-heading); line-height: var(--font-line-height-heading).`,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
