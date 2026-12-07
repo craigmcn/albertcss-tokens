@@ -28,6 +28,7 @@ New this component:
 | `font.weight.semibold`      | 600                               | h5–h6, `.fw-bold`; also replaces Card's literal 600                                                                             |
 | `font.size.heading.1`–`.6`  | 2, 1.5, 1.17, 1, 0.83, 0.67 rem   | The browser's h1–h6 defaults, which albertcss relies on, as rem so they can bind in Figma. `heading.4` aliases `font.size.base` |
 | `font.lineHeight.paragraph` | 1.4                               | albertcss's `p { line-height: 1.4 }`                                                                                            |
+| `font.lineHeight.control`   | 1.2                               | Button (not in albertcss, where buttons inherit 1.5); for the form controls next                                                |
 | `font.lineHeight.heading`   | 1.25                              | Not in albertcss, where headings inherit the body's 1.5, which looked loose                                                     |
 | `color.semantic.text.muted` | `grey.700` light, `grey.200` dark | albertcss's `.text-muted` (`--grey700`, which swaps to `$grey-200` in dark mode)                                                |
 
