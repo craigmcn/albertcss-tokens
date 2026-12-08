@@ -1,0 +1,25 @@
+/*
+ * Ported from albertcss's .form__label (_forms.scss), renamed .label; see
+ * docs/components/label.md. Colour, weight and line height are inherited.
+ *
+ * In :where(), like Heading and Text, so a container rule (an inline form's
+ * display: inline-block) wins without a specificity fight.
+ */
+:where(.label) {
+  display: block;
+  /* All four sides, so a legend loses its own inline padding too. */
+  padding: 0 0 var(--spacing-2);
+}
+
+.label--sm {
+  font-size: var(--font-size-sm);
+  padding-bottom: var(--spacing-1);
+}
+
+.label--base {
+  font-size: var(--font-size-base);
+}
+
+.label--lg {
+  font-size: var(--font-size-lg);
+}

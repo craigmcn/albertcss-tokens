@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as LabelStories from "./Label.stories";
+
+<Meta of={LabelStories} />
+
+# Label
+
+The form label, ported from albertcss's `.form__label` (`_forms.scss`) and renamed `.label`,
+scoped down (see "Out of scope" below).
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=67-81)**: the Label component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
+
+<Canvas of={LabelStories.AllSizes} />
+
+## Props
+
+<Controls of={LabelStories.Default} />
+
+## Variants and options
+
+| Prop      | Values             | Default   | Tokens                                            |
+| --------- | ------------------ | --------- | ------------------------------------------------- |
+| `size`    | `sm`, `base`, `lg` | inherited | `font.size.*`; `sm` also has `spacing.1` below it |
+| `as`      | `label`, `legend`  | `label`   | A legend names a checkbox or radio group          |
+| `htmlFor` | string             |           | The control's `id`; ignored on a legend           |
+
+Every label is a block with `spacing.2` below it (`spacing.1` when small). Colour, weight and line
+height are inherited, and so is the size when `size` is left out (the `InheritsSize` story), as
+albertcss's label does. The base rule sits in `:where()`, so a container's own rule wins.
+
+`as="legend"` gives a fieldset's legend the same look (the `Legend` story), with its default inline
+padding removed. The fieldset's own reset (no border or padding) isn't part of Label.
+
+In Figma, `Size` is a variant axis (sm, base, lg) with a `Label text` property; each size uses its
+`Body/*` text style. `base` stands for the inherited size, so Code Connect (`Label.figma.ts`) writes
+no `size` for it, and it always writes a placeholder `htmlFor="field-id"` to replace with the
+control's `id`.
+
+## States
+
+Label isn't interactive. Clicking it focuses or toggles its control, which is native behaviour
+(the `ClickFocusesControl` story tests it). Disabled and error styling belong to the Form field
+molecule.
+
+## Responsive behavior
+
+No change across breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Focus order**: not focusable.
+- **ARIA role**: native `<label>` or `<legend>`. Give a label `htmlFor` matching its control's
+  `id` (or nest the control inside it), or the control has no accessible name. A legend must be
+  its fieldset's first child.
+- **Contrast requirements**: the colour is inherited from the page. axe passes on every story in
+  Light and Dark.
+- **Keyboard interaction**: none.
+
+## Using outside React
+
+`Label.tsx` renders `<label class="label …">` (or `<legend>`). All styling lives in plain
+`Label.css`:
+
+1. Load both stylesheets, in this order:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Label.css" />
+   ```
+2. Apply the classes:
+
+   ```html
+   <label class="label label--sm" for="email">Email address</label>
+   <input id="email" type="email" />
+
+   <fieldset>
+     <legend class="label">Notify me by</legend>
+     …
+   </fieldset>
+   ```
+
+   - Base class: `label` (always).
+   - `label--{sm|base|lg}`; without one the size is inherited.
+
+albertcss markup uses `form__label`, `form__label--sm` and `form__label--lg`; the classes map one
+to one.
+
+## Out of scope for this pass
+
+- A required or optional marker: the control's `required` attribute tells assistive tech
+- Help text, error text and disabled styling: the Form field molecule
+- The fieldset reset and `.form--inline`'s inline labels
+- Labels styled as buttons: Button group
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #99.
