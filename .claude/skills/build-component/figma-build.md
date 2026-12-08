@@ -149,6 +149,8 @@ Setting `characters` renames an auto-named text layer to its content, so a name 
 lost and later lookups by name fail: set `name` after `characters`, and `autoRename = false`. A
 wrapping text layer (`textAutoResize = "HEIGHT"`) needs `resize()` to a real width before
 `layoutSizingHorizontal = "FILL"`, or it stays 0 wide and grows hundreds of px tall (Heading did).
+`resize()` also turns auto height off, so set `textAutoResize = "HEIGHT"` after it, not before:
+Label's sm and lg text stayed at the 24px it was resized to (28 and 32px tall, not 25 and 38).
 Font weight binds like size: `text.setBoundVariable("fontWeight", v)` on a node or a text style,
 after setting a `fontName` whose style matches the weight.
 

@@ -28,6 +28,9 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   `light`/`normal`/`semibold` weights, `muted` tone, rendered as `p`, `span` or `div`) components,
   with Storybook docs, including `InCard` and `InAlert` stories. Their base rules sit in
   `:where()`, so a container's own rules win.
+- `Label` component (`.label`, ported from albertcss's `.form__label`): `sm`/`base`/`lg` sizes, and
+  `as="legend"` for checkbox and radio groups, with Storybook docs and a `play` test that clicking
+  the label focuses its control.
 - Typography tokens: `font.weight.*` (200–600), `font.size.heading.1`–`6` (the browser's heading
   sizes, in rem), and `font.lineHeight.heading` (1.25), `.paragraph` (1.4) and `.control` (1.2).
 - `color.semantic.text.muted` (`grey.700`, `grey.200` in dark mode).

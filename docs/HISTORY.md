@@ -249,3 +249,30 @@ The first component built new through the build-component skill, from Phase 3, b
 - **For next time:** a new component's steps 1–4 found a canvas gap (line height) and a missing font
   that a rework hadn't, because a typography component makes them visible. Check what the canvas
   loads, not just what the CSS declares (`CSS.getPlatformFontsForNode` shows the real font).
+
+## 2026-12-08: Label (#99)
+
+The second new component from Phase 3, batch 1 (#63). Contract: `docs/components/label.md`.
+
+- **Scope, the person's calls:** `.label` rather than albertcss's `.form__label` (each component
+  here has its own block name; the classes map one to one for the merge, #80), `as="legend"` for
+  checkbox and radio groups, and no required or optional marker (the control's `required` attribute
+  covers assistive tech; a visible marker can come with Form field, which knows the control).
+- **No new tokens:** every value was already one (`spacing.1`/`.2`, `font.size.*`), so step 5 was
+  skipped and the `Body/*` text styles fitted the Figma build exactly.
+- **Size inherits when left out,** as albertcss's label does and as Text's `size` works; `base`
+  sets 1rem. The base rule is in `:where()`, like Heading's and Text's.
+- **Stories use a plain `<input>`** until the Input atom exists, so every label names a real
+  control; a `play` test checks that clicking the label focuses it.
+- **Docs pages in dark mode:** Storybook's light docs theme painted each Canvas block white while
+  stories inherited the body's dark-mode text colour, so white text vanished on every docs page
+  (the person spotted it). `index.css` now gives `.sbdocs .docs-story` the canvas surface.
+- **Figma:** [Label](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=67-81),
+  3 variants built with one `make(size)` function, so nothing to rewire. 21/21 bindings checked by
+  name; heights match Storybook. `resize()` on a text layer turns auto height off (now in
+  `figma-build.md`).
+- **Code Connect:** `base` writes no prop; `htmlFor="field-id"` is a placeholder, since a copied
+  snippet without it leaves the control unnamed.
+- **Found on the Alert page while reviewing:** nine of the Alert set's main components show their
+  black placeholder paint instead of the bound white (#100; instances are fine), and the close × sits
+  low in Figma's sm alert, the Inter side of #86.
