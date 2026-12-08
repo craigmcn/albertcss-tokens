@@ -81,7 +81,7 @@ No change across breakpoints, as in albertcss.
   `id` (or the control nested inside it); without one the control has no accessible name and axe
   fails it. A legend must be the first child of its `<fieldset>`, which names the group.
 - **Contrast requirements**: the colour is inherited, so it's the page's (`semantic.text.default`,
-  black on white and white on black). Checked with axe on every story in Light and Dark once built.
+  #222 on white and white on #222). Checked with axe on every story in Light and Dark once built.
 - **Keyboard interaction**: none.
 
 ## Using outside React

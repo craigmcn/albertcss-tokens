@@ -25,9 +25,9 @@ body {
   line-height: var(--font-line-height-base);
 }
 
-/* Docs pages keep Storybook's light theme, which paints each Canvas block
- * white, while stories inherit the body's dark-mode text colour. Give the
- * story area the canvas surface, so white text isn't drawn on white. */
+/* Storybook's light docs theme paints Canvas blocks white, but stories take
+ * the body's dark-mode text colour. These are Storybook-internal classes:
+ * recheck a dark docs page after a Storybook upgrade. */
 .sbdocs .docs-story {
   background-color: light-dark(
     var(--color-semantic-surface-default),
