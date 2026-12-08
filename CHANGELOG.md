@@ -64,6 +64,9 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 - Alert's close button is centred on the first line of text, so it no longer sits high and stays
   level with line one when the message wraps.
+- A small Alert's text has an explicit 1.125 line height instead of `normal`, so its close button
+  stays centred in fonts whose normal line height differs from system-ui's on macOS (Segoe UI's is
+  about 1.33). No change on macOS.
 - A disabled Button no longer fills in on hover.
 - Button's keyboard focus stays visible in forced-colors (high contrast) mode, where the box-shadow
   ring isn't drawn.

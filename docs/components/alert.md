@@ -103,7 +103,7 @@ button. All styling lives in plain `Alert.css` (`light-dark()` + `var(--color-..
    - Size: `alert--sm` is the only size modifier (no `alert--base`, same no-op pattern).
    - `.alert__icon` and `.alert__close` are optional structural classes; `.alert__text` is always
      present.
-   - Children of `.alert__text` inherit its line height (1.6, or `normal` for `sm`), which the close
+   - Children of `.alert__text` inherit its line height (1.6, or 1.125 for `sm`), which the close
      button is aligned to, even if they set their own (a `<Text>`'s 1.4).
    - Wiring the close button's click handler (hide vs. remove from the DOM) is left entirely to the
      surrounding code — see "Out of scope" below for why this differs from albertcss's own JS.
