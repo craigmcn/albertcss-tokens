@@ -1,0 +1,82 @@
+/*
+ * Ported from albertcss's .form__control (_forms.scss), renamed .input; see
+ * docs/components/input.md. The field's margin and error text are Form field's.
+ */
+.input {
+  background-clip: padding-box;
+  background-color: light-dark(
+    var(--color-semantic-surface-default),
+    var(--color-dark-mode-semantic-surface-default)
+  );
+  border: var(--border-width-base) solid
+    light-dark(
+      var(--color-semantic-input-border),
+      var(--color-dark-mode-semantic-input-border)
+    );
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  color: light-dark(
+    var(--color-semantic-text-default),
+    var(--color-dark-mode-semantic-text-default)
+  );
+  display: block;
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  /* Explicit, not inherited: gives 2.5em + 2px in any font, the height
+   * albertcss's select hack aims for, so Select can match it. */
+  line-height: var(--font-line-height-base);
+  margin: 0;
+  padding: 0.5em;
+  width: 100%;
+}
+
+.input::placeholder {
+  color: light-dark(
+    var(--color-semantic-text-muted),
+    var(--color-dark-mode-semantic-text-muted)
+  );
+  opacity: 1;
+}
+
+/* :focus, not :focus-visible: a text field shows focus however it got it. */
+.input:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-focus-ring-primary),
+      var(--color-dark-mode-semantic-focus-ring-primary)
+    );
+  /* Invisible normally; forced-colors mode drops box-shadow but paints this. */
+  outline: 2px solid transparent;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The attribute too, so plain HTML needs no class for the error state. */
+.input--invalid,
+.input[aria-invalid="true"] {
+  border-color: light-dark(
+    var(--color-semantic-input-error-border),
+    var(--color-dark-mode-semantic-input-error-border)
+  );
+}
+
+.input--invalid:focus,
+.input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-focus-ring-danger),
+      var(--color-dark-mode-semantic-focus-ring-danger)
+    );
+}
+
+.input--sm {
+  font-size: var(--font-size-sm);
+}
+
+.input--lg {
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-lg);
+}

@@ -182,6 +182,15 @@
         "default": { "$type": "color", "$value": "{color.grey.400}" }
       },
       "focusRing": {
+        "primary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0, 0.3569, 0.6],
+            "alpha": 0.5,
+            "hex": "#005b99"
+          }
+        },
         "danger": {
           "$type": "color",
           "$value": {
@@ -483,6 +492,10 @@
             "$value": "{color.semantic.focusRing.warning}"
           }
         }
+      },
+      "input": {
+        "border": { "$type": "color", "$value": "{color.grey.600}" },
+        "errorBorder": { "$type": "color", "$value": "{color.red}" }
       }
     },
     "dark-mode": {
@@ -554,6 +567,15 @@
           "default": { "$type": "color", "$value": "{color.grey.500}" }
         },
         "focusRing": {
+          "primary": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.298, 0.7098, 0.9804],
+              "alpha": 0.5,
+              "hex": "#4cb5fa"
+            }
+          },
           "danger": {
             "$type": "color",
             "$value": {
@@ -880,6 +902,10 @@
               "$value": "{color.dark-mode.semantic.focusRing.warning}"
             }
           }
+        },
+        "input": {
+          "border": { "$type": "color", "$value": "{color.grey.300}" },
+          "errorBorder": { "$type": "color", "$value": "{color.dark-mode.red}" }
         }
       }
     }
