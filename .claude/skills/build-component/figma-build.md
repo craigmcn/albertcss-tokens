@@ -248,6 +248,49 @@ return { checked, problems };
 
 Report the result as "N/N bindings checked by name".
 
+Then check that every bound paint also _shows_ its bound value. A main component can keep drawing
+the placeholder colour under the binding (the `paint()` helper's black), while its instances render
+correctly: Alert's set showed nine black backgrounds this way (#100). Compare each paint's raw colour
+with what the variable resolves to, and rebind the ones that differ on a paint of that colour (a
+fresh black placeholder would only repeat the bug):
+
+```js
+const set = await figma.getNodeByIdAsync("7:21");
+const sameRgb = (a, b) =>
+  ["r", "g", "b"].every((k) => Math.abs(a[k] - b[k]) < 0.01);
+const stale = [];
+for (const node of [set, ...set.findAll(() => true)])
+  for (const k of ["fills", "strokes"]) {
+    if (!Array.isArray(node[k])) continue; // figma.mixed on mixed-style text
+    let changed = false;
+    const next = [];
+    for (const p of node[k]) {
+      const id = p.boundVariables?.color?.id;
+      const v = id && (await figma.variables.getVariableByIdAsync(id));
+      if (id && !v) stale.push(`${node.id} ${k} missing variable ${id}`);
+      if (!v) {
+        next.push(p);
+        continue;
+      }
+      const { r, g, b } = v.resolveForConsumer(node).value;
+      if (sameRgb({ r, g, b }, p.color)) {
+        next.push(p);
+        continue;
+      }
+      stale.push(`${node.id} ${k} ${v.name}`);
+      const base = {
+        type: "SOLID",
+        color: { r, g, b },
+        opacity: p.opacity ?? 1,
+      };
+      next.push(figma.variables.setBoundVariableForPaint(base, "color", v));
+      changed = true;
+    }
+    if (changed) node[k] = next;
+  }
+return stale; // what was rebound; run again and it should be empty
+```
+
 ## 5. Review frame, one column per mode
 
 Instances of the variants that match the main stories, in a Light column and a Dark column. Setting

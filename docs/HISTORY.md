@@ -276,3 +276,21 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
 - **Found on the Alert page while reviewing:** nine of the Alert set's main components show their
   black placeholder paint instead of the bound white (#100; instances are fine), and the close × sits
   low in Figma's sm alert, the Inter side of #86.
+
+## 2026-12-08: Alert fixes (#86, #100)
+
+- **#86, the sm close offset:** `.alert--sm .alert__text` now sets `line-height: 1.125` instead of
+  `normal`. 1.125 is system-ui's normal on macOS, so nothing moves there, and the close button's
+  calc (already written with 1.125) now holds in other fonts too. It departs from albertcss's
+  `normal`; a literal rather than `font.lineHeight.control` (1.2), which would have moved the
+  macOS rendering and means something else.
+- **The Figma side of #86:** the sm Message layer uses 112.5% instead of `AUTO` (Inter's ~1.21).
+  The × was then measured, not calculated: its glyph's ink (a flattened copy's bounds) against the
+  first line's centre. In Inter the × sits about 2px low in its line box, the same as the CSS's
+  −0.09em correction. The × now has a 20px line height and a literal top padding (4.6 base,
+  0.8 sm), centred to 0.02px in both sizes.
+- **#100, the black backgrounds:** the build bound every paint to a black placeholder, and nine of
+  Alert's main components (plus `default/sm`'s border and text) kept drawing it under a correct
+  binding; instances were fine. Rebound on paints of the resolved colour. A scan of every component
+  set (Button, Card, Heading, Text, Label) found no others. `figma-build.md` now has the check, after
+  the binding audit.
