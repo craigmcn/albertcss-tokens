@@ -24,6 +24,7 @@ function colorScopes(path) {
   const role = [
     "default",
     "muted",
+    "primary",
     "danger",
     "info",
     "success",

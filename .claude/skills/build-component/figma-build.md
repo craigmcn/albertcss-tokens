@@ -142,7 +142,8 @@ text at it.
 
 Don't give a text property the same name as a variant axis (Card's `Title` axis and `Title`
 text): both show in `componentPropertyDefinitions` and the Code Connect template can't tell them
-apart. Name text properties `<Thing> text`. CSS borders take up space, so set
+apart. Name text properties `<Thing> text`. A property that changes a colour (Input's placeholder) can't be a boolean, which only
+hides a layer: make it a `true`/`false` variant axis, which Figma shows as a toggle. CSS borders take up space, so set
 `strokesIncludedInLayout = true` on bordered frames, or each one is 1px short per border.
 
 Setting `characters` renames an auto-named text layer to its content, so a name set before it is
@@ -246,7 +247,7 @@ for (const v of set.children) {
 return { checked, problems };
 ```
 
-Report the result as "N/N bindings checked by name".
+Report the result as "N/N bindings checked by name". Compare effect spreads with a tolerance: 3.2 comes back as 3.2000000477.
 
 Then check that every bound paint also _shows_ its bound value. A main component can keep drawing
 the placeholder colour under the binding (the `paint()` helper's black), while its instances render

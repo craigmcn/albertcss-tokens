@@ -1,0 +1,109 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as InputStories from "./Input.stories";
+
+<Meta of={InputStories} />
+
+# Input
+
+The single-line text input, ported from albertcss's `.form__control` (`_forms.scss`) and renamed
+`.input`, scoped down (see "Out of scope" below).
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=90-135)**: the Input component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
+
+<Canvas of={InputStories.AllStates} />
+
+## Props
+
+<Controls of={InputStories.Default} />
+
+## Variants and options
+
+| Prop      | Values             | Default | Tokens                                                    |
+| --------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*`; `lg` also uses `radius.lg`                 |
+| `invalid` | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+| `type`    | text types         | `text`  | Passed through, as is every other `<input>` attribute     |
+
+Every input is a full-width block: `semantic.surface.default` behind `semantic.text.default`, a
+`border.width.base` border in `semantic.input.border`, `radius.md` corners and 0.5em padding. The
+line height is 1.5, so the base input is 42px tall in any font. The placeholder is
+`semantic.text.muted`.
+
+`size` replaces the native `size` attribute (width in characters), which a full-width input
+doesn't use.
+
+In Figma, `Size`, `State` (default, focus, error, error focus, disabled) and `Placeholder` are
+variant axes, with a `Value text` property. `Placeholder` is an axis rather than a boolean because
+it changes the text colour. Code Connect (`Input.figma.ts`) writes `placeholder` or `defaultValue`
+from the text, and a placeholder `id="field-id"` to match the Label's `htmlFor`.
+
+## States
+
+| State     | Visual                                                       |
+| --------- | ------------------------------------------------------------ |
+| Focus     | 0.2rem `semantic.focusRing.primary` ring, on any focus       |
+| Invalid   | `semantic.input.errorBorder` border; `focusRing.danger` ring |
+| Disabled  | 50% opacity, `not-allowed` cursor                            |
+| Read-only | No change; still focusable                                   |
+
+There's no hover style, as in albertcss. The `TypeAndFocus` story tests that the label click
+focuses the input and that typing works; `Invalid` tests `aria-invalid`, and `InvalidFocus` shows
+the danger ring and tests that `invalid` wins over a forwarded `aria-invalid={false}`.
+
+## Responsive behavior
+
+No change across breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Name**: pair the input with a `<Label htmlFor>` matching its `id`, or give it `aria-label`. A
+  placeholder isn't a name.
+- **Error**: `invalid` sets `aria-invalid="true"`. Point `aria-describedby` at the error message;
+  the message itself is the Form field molecule's job.
+- **Contrast**: the border is 4.79:1 on white and 7.28:1 on #222 (WCAG 1.4.11 asks 3:1); the
+  placeholder is 6.45:1 and 9.05:1. axe passes on every story in Light and Dark.
+- **Focus**: the ring is a box-shadow, with a transparent outline that forced-colors mode paints.
+
+## Using outside React
+
+`Input.tsx` renders `<input class="input …">`. All styling lives in plain `Input.css`:
+
+1. Load both stylesheets, in this order, and set `color-scheme: light dark` on `:root` so
+   `light-dark()` follows the system:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Input.css" />
+   ```
+2. Apply the classes:
+
+   ```html
+   <label class="label" for="email">Email address</label>
+   <input class="input input--lg" id="email" type="email" />
+
+   <input
+     class="input"
+     id="code"
+     aria-invalid="true"
+     aria-describedby="code-error"
+   />
+   ```
+
+   - Base class: `input` (always).
+   - `input--sm` or `input--lg`; base has no class.
+   - Error: `aria-invalid="true"` alone is enough; `input--invalid` does the same.
+   - Disabled and read-only are the native attributes.
+
+albertcss markup uses `form__control`, `form__control--sm`, `form__control--lg` and
+`form__control--hasError`; the classes map one to one.
+
+## Out of scope for this pass
+
+- Error and help text, the field's margin and the label pairing: the Form field molecule
+- File inputs, checkbox, radio, range and colour
+- Textarea and Select: their own components
+- Inline forms, and add-ons inside the field (icons, units, buttons)
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #103.

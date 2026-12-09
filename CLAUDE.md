@@ -77,5 +77,5 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 Open work is on the [GitHub Project board](https://github.com/users/craigmcn/projects/19); check it
 rather than this file. Phase 0, the Alert pilot, the build-component skill, text and effect styles
 (#53), the Button rework (#60), Storybook 11, the Card rework (#61), Heading and Text (#97, the
-first component built new) and Label (#99) are done; next is the rest of Phase 3, batch 1 (form
+first component built new), Label (#99) and Input (#103) are done; next is the rest of Phase 3, batch 1 (form
 controls, badge) with that skill.

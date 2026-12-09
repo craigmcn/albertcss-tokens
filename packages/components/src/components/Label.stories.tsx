@@ -1,12 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
+import { Input } from "./Input";
 import { Label } from "./Label";
 
-// A plain control until the Input atom exists: the label needs something to
-// name, and clicking it should move focus there.
-const control = (id: string) => (
-  <input id={id} type="text" style={{ display: "block", font: "inherit" }} />
-);
+// The label needs a control to name, and clicking it should move focus there.
+const control = (id: string) => <Input id={id} />;
 
 const meta: Meta<typeof Label> = {
   title: "Components/Label",
