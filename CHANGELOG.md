@@ -33,7 +33,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   the label focuses its control.
 - `Input` component (`.input`, ported from albertcss's `.form__control`): `sm`/`base`/`lg` sizes,
   an `invalid` state that sets `aria-invalid`, a focus ring on any focus, and a muted placeholder,
-  with Storybook docs and `play` tests. Plain HTML gets the error style from `aria-invalid="true"`.
+  with Storybook docs and `play` tests. It takes a `ref`. Plain HTML gets the error style from
+  `aria-invalid="true"`.
 - `color.semantic.input.border` (`grey.600`, `grey.300` in dark mode: 3:1 against the page, which
   `semantic.border.default` isn't), `color.semantic.input.errorBorder` and the shared
   `color.semantic.focusRing.primary`.

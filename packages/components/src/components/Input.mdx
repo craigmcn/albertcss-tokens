@@ -48,7 +48,8 @@ from the text, and a placeholder `id="field-id"` to match the Label's `htmlFor`.
 | Read-only | No change; still focusable                                   |
 
 There's no hover style, as in albertcss. The `TypeAndFocus` story tests that the label click
-focuses the input and that typing works; `Invalid` tests `aria-invalid`.
+focuses the input and that typing works; `Invalid` tests `aria-invalid`, and `InvalidFocus` shows
+the danger ring and tests that `invalid` wins over a forwarded `aria-invalid={false}`.
 
 ## Responsive behavior
 

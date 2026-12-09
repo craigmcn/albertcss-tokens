@@ -21,6 +21,7 @@ const meta: Meta<typeof Input> = {
       options: ["text", "email", "password", "search", "number"],
     },
   },
+  // email, not the component's text default: it matches the label and value.
   args: { defaultValue: "ada@example.com", type: "email" },
   render: (args) => field("input-email", "Email address", args),
 };
@@ -45,6 +46,18 @@ export const Invalid: Story = {
       "aria-invalid",
       "true",
     );
+  },
+};
+
+// The danger ring, and invalid winning over a forwarded aria-invalid, as a
+// Form field passing its props through might do.
+export const InvalidFocus: Story = {
+  args: { defaultValue: "ada@example", invalid: true, "aria-invalid": false },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole("textbox");
+    await userEvent.click(input);
+    await expect(input).toHaveFocus();
+    await expect(input).toHaveAttribute("aria-invalid", "true");
   },
 };
 
@@ -105,6 +118,8 @@ export const AllStates: Story = {
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
       {field("state-default", "Default", args)}
       {field("state-placeholder", "Placeholder", {
+        ...args,
+        defaultValue: undefined,
         placeholder: "name@example.com",
       })}
       {field("state-invalid", "Invalid", {

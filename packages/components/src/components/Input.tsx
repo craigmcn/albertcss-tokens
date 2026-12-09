@@ -1,12 +1,11 @@
-import type { InputHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import "./Input.css";
 
 export type InputSize = "sm" | "base" | "lg";
 
-export interface InputProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "size"
-> {
+// ComponentProps, not InputHTMLAttributes: it includes React 19's ref, which
+// form libraries and focus-the-first-error code need.
+export interface InputProps extends Omit<ComponentProps<"input">, "size"> {
   /** Replaces the native `size` (width in characters), which `width: 100%` makes moot. */
   size?: InputSize;
   /** Error state: sets `aria-invalid`, so it isn't colour only. */
@@ -18,6 +17,7 @@ export function Input({
   invalid = false,
   type = "text",
   className,
+  "aria-invalid": ariaInvalid,
   ...rest
 }: InputProps) {
   const classes = [
@@ -29,11 +29,13 @@ export function Input({
     .filter(Boolean)
     .join(" ");
 
+  // invalid wins over a forwarded aria-invalid, so the error state always
+  // reaches assistive tech, not just the border colour.
   return (
     <input
       className={classes}
       type={type}
-      aria-invalid={invalid || undefined}
+      aria-invalid={invalid || ariaInvalid || undefined}
       {...rest}
     />
   );
