@@ -183,8 +183,8 @@
 }
 
 .alert--sm .alert__text {
-  /* albertcss uses "normal", which is 1.125 in system-ui on macOS but ~1.33 in
-   * Segoe UI and ~1.21 in Figma's Inter: fixed, so the × offset holds in all. */
+  /* albertcss's "normal" (1.125 in macOS system-ui, ~1.33 in Segoe UI), fixed so
+   * the × offset holds in any font. Not lineHeight.control (1.2): that moves it. */
   line-height: 1.125;
 }
 
