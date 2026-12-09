@@ -9,9 +9,23 @@ is `Input.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. A component set on its own page of the AlbertCSS Library, with `Size` (sm, base,
-lg), `State` (default, focus, error, error focus, disabled), a `Value` text property and a
-`Placeholder` boolean (placeholder colour instead of text colour).
+Built with `use_figma` (#103), on its own page of the AlbertCSS Library:
+[Input component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=90-135).
+`Size` (sm, base, lg), `State` (default, focus, error, error focus, disabled), `Placeholder` (true,
+false) and a `Value text` property: 30 variants. `Placeholder` is a variant axis rather than a
+boolean, because a boolean can only hide a layer, not change its colour; Figma shows a true/false
+axis as a toggle.
+
+The fill binds `semantic/surface/default`, the border `semantic/input/border` (or `errorBorder`) at
+`border/width/base`, the corners `radius/md` (`radius/lg` for lg), and the text
+`semantic/text/default` (or `text/muted` for a placeholder) in the `Body/*` text style for its
+size. Focus is a drop shadow with 3.2px spread bound to `semantic/focusRing/primary` (or `danger`).
+Code Connect: `Input.figma.ts`, which writes a placeholder `id="field-id"` for the Label's
+`htmlFor`, and `placeholder` or `defaultValue` from the text.
+
+Literal, as in the CSS: padding 0.5em (7, 8, 10px), the 0.2rem ring spread, disabled opacity 0.5;
+Inter stands in for `system-ui`. 504/504 checks by name; heights (37, 42, 52px) match Storybook in
+Light and Dark.
 
 ## Tokens
 
@@ -98,7 +112,13 @@ No change across breakpoints, as in albertcss.
 
 ## Using outside React
 
-Filled in once built.
+`Input.tsx` is a thin wrapper. All styling lives in plain `Input.css`, loaded after `tokens.css`:
+
+- `input` always, plus `input--sm` or `input--lg` (base has no class).
+- The error state is `aria-invalid="true"` alone, or the `input--invalid` class; disabled and
+  read-only are the native attributes.
+- albertcss's `form__control`, `--sm`, `--lg` and `--hasError` map one to one.
+- `light-dark()` needs `color-scheme: light dark` on `:root`.
 
 ## Out of scope for this pass
 
@@ -113,4 +133,4 @@ Filled in once built.
 
 ## Status
 
-Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19).
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #103.

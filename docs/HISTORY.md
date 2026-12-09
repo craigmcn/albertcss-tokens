@@ -294,3 +294,24 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   binding; instances were fine. Rebound on paints of the resolved colour. A scan of every component
   set (Button, Card, Heading, Text, Label) found no others. `figma-build.md` now has the check, after
   the binding audit.
+
+## 2026-12-09: Input (#103)
+
+- **Three new tokens, the person's call at the contract:** `semantic.border.default` (grey 400) is
+  2.77:1 on white, under the 3:1 WCAG 1.4.11 asks for an input's outline, so Input has its own
+  `input.border` with albertcss's values (grey 600, 4.79:1; grey 300 on #222, 7.28:1). Also
+  `input.errorBorder` and a shared `focusRing.primary` (albertcss's `--focusShadow`). Button's
+  primary focus ring holds the same value; re-pointing it is a follow-up.
+- **`figma-export.js` maps scopes by leaf name,** so `focusRing.primary` failed the build until
+  `primary` joined the leaf list.
+- **Line height 1.5, explicit,** so the base input is 2.5em + 2px (42px) in any font: the height
+  albertcss's `select.form__control` hack aims for, which Select can reuse.
+- **Departures from albertcss:** `:focus` stays (not `:focus-visible`, since a text field shows
+  focus however it got it), disabled is 50% opacity like Button, the placeholder is `text.muted`,
+  and there's no outer margin (Form field's job).
+- **Figma:** [Input](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=90-135),
+  30 variants from one `make(size, state, placeholder)` function. `Placeholder` became a variant
+  axis, not the boolean the contract planned: a boolean only hides a layer and can't change the
+  text colour. Paints were bound on their resolved light colour from the start, so the #100 check
+  came back empty. 504/504 checks by name; heights 37, 42 and 52px match Storybook. The import
+  dropped `STROKE_COLOR` from all 17 focus-ring variables again; reapplied.

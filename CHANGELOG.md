@@ -31,6 +31,12 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Label` component (`.label`, ported from albertcss's `.form__label`): `sm`/`base`/`lg` sizes, and
   `as="legend"` for checkbox and radio groups, with Storybook docs and a `play` test that clicking
   the label focuses its control.
+- `Input` component (`.input`, ported from albertcss's `.form__control`): `sm`/`base`/`lg` sizes,
+  an `invalid` state that sets `aria-invalid`, a focus ring on any focus, and a muted placeholder,
+  with Storybook docs and `play` tests. Plain HTML gets the error style from `aria-invalid="true"`.
+- `color.semantic.input.border` (`grey.600`, `grey.300` in dark mode: 3:1 against the page, which
+  `semantic.border.default` isn't), `color.semantic.input.errorBorder` and the shared
+  `color.semantic.focusRing.primary`.
 - Typography tokens: `font.weight.*` (200–600), `font.size.heading.1`–`6` (the browser's heading
   sizes, in rem), and `font.lineHeight.heading` (1.25), `.paragraph` (1.4) and `.control` (1.2).
 - `color.semantic.text.muted` (`grey.700`, `grey.200` in dark mode).

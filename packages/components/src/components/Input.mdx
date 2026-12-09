@@ -8,7 +8,8 @@ import * as InputStories from "./Input.stories";
 The single-line text input, ported from albertcss's `.form__control` (`_forms.scss`) and renamed
 `.input`, scoped down (see "Out of scope" below).
 
-**View in Figma**: not built yet.
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=90-135)**: the Input component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
 
 <Canvas of={InputStories.AllStates} />
 
@@ -31,6 +32,11 @@ line height is 1.5, so the base input is 42px tall in any font. The placeholder 
 
 `size` replaces the native `size` attribute (width in characters), which a full-width input
 doesn't use.
+
+In Figma, `Size`, `State` (default, focus, error, error focus, disabled) and `Placeholder` are
+variant axes, with a `Value text` property. `Placeholder` is an axis rather than a boolean because
+it changes the text colour. Code Connect (`Input.figma.ts`) writes `placeholder` or `defaultValue`
+from the text, and a placeholder `id="field-id"` to match the Label's `htmlFor`.
 
 ## States
 
