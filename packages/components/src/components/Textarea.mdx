@@ -20,16 +20,22 @@ same tokens as the code below. Code Connect (`Textarea.figma.ts`) writes `placeh
 
 ## Variants and options
 
-| Prop      | Values             | Default | Tokens                                                    |
-| --------- | ------------------ | ------- | --------------------------------------------------------- |
-| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*`; `lg` also uses `radius.lg`                 |
-| `invalid` | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
-| `rows`    | number             | `3`     | Native; the browser default of 2 is too short             |
+| Prop       | Values             | Default | Tokens                                                    |
+| ---------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size`     | `sm`, `base`, `lg` | `base`  | `font.size.*`; `lg` also uses `radius.lg`                 |
+| `invalid`  | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+| `rows`     | number             | `3`     | Native; the browser default of 2 is too short             |
+| `autoGrow` | boolean            | `false` | Grows with its content from `rows` tall (`field-sizing`)  |
 
 Every other `<textarea>` attribute passes through. The look is Input's: `semantic.surface.default`
 behind `semantic.text.default`, a `border.width.base` border in `semantic.input.border`,
 `radius.md` corners, 0.5em padding and line height 1.5. With 3 rows the base textarea is 90px tall
 (sm 79px, lg 112px).
+
+`autoGrow` uses CSS `field-sizing: content` (Baseline 2026), so the field grows with each line and
+shrinks back, with no JavaScript. It starts `rows` tall, has no drag handle, and has no maximum:
+cap it with `max-height` if you need one. Browsers without `field-sizing` keep the fixed height.
+The `AutoGrow` story tests that typing grows it and clearing shrinks it back.
 
 The `textarea` class adds `resize: vertical`, since dragging it wider would break the layout, and a
 minimum height of one line, so it can't be dragged shorter than an Input.
@@ -66,11 +72,12 @@ on `:root`:
 
 - Classes: `input textarea` always, plus `input--sm` or `input--lg`.
 - Error: `aria-invalid="true"` or `input--invalid`. Disabled and read-only are native.
+- Auto-grow: add `textarea--auto-grow`. It starts 3 rows tall; for another height set
+  `style="--textarea-rows: 5"`.
 - albertcss's `<textarea class="form__control">` maps to `input textarea`.
 
 ## Out of scope for this pass
 
-- Auto-grow: planned as an opt-in using CSS `field-sizing: content`, a follow-up (Baseline 2026)
 - A character counter, error text and help text: the Form field molecule
 
 ## Status

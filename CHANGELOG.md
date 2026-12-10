@@ -36,7 +36,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   with Storybook docs and `play` tests. It takes a `ref`. Plain HTML gets the error style from
   `aria-invalid="true"`.
 - `Textarea` component: Input's look, tokens and `invalid` state on a `<textarea>` (`input textarea`
-  classes), three rows by default, resizable vertically only. It takes a `ref`.
+  classes), three rows by default, resizable vertically only, and an opt-in `autoGrow` that grows
+  with its content using CSS `field-sizing: content`. It takes a `ref`.
 - `color.semantic.input.border` (`grey.600`, `grey.300` in dark mode: 3:1 against the page, which
   `semantic.border.default` isn't), `color.semantic.input.errorBorder` and the shared
   `color.semantic.focusRing.primary`.

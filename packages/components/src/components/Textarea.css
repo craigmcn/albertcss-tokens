@@ -10,3 +10,16 @@
     var(--font-line-height-base) * 1em + 1em + 2 * var(--border-width-base)
   );
 }
+
+/* Opt-in auto-grow. field-sizing: content would start at one line, so the
+ * min-height keeps rows (--textarea-rows, set by Textarea.tsx) as the start.
+ * Browsers without field-sizing keep the fixed rows height. */
+.textarea--auto-grow {
+  field-sizing: content;
+  min-height: calc(
+    var(--textarea-rows, 3) * var(--font-line-height-base) * 1em + 1em + 2 *
+      var(--border-width-base)
+  );
+  /* It sizes itself, so a drag handle would only fight it. */
+  resize: none;
+}

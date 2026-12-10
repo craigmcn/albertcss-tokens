@@ -42,11 +42,12 @@ The literals are Input's too: 0.5em padding, a 0.2rem ring and 0.5 opacity when 
 `value`, `placeholder`, `required`, `disabled`, `readOnly`, `maxLength`, `id`,
 `aria-describedby`) passes through.
 
-| Prop      | Values             | Default | CSS                                                       |
-| --------- | ------------------ | ------- | --------------------------------------------------------- |
-| `size`    | `sm`, `base`, `lg` | `base`  | `input--sm` / `input--lg`, as Input                       |
-| `invalid` | boolean            | `false` | `input--invalid` and `aria-invalid="true"`                |
-| `rows`    | number             | `3`     | Native. The browser default of 2 is too short for a field |
+| Prop       | Values             | Default | CSS                                                             |
+| ---------- | ------------------ | ------- | --------------------------------------------------------------- |
+| `size`     | `sm`, `base`, `lg` | `base`  | `input--sm` / `input--lg`, as Input                             |
+| `invalid`  | boolean            | `false` | `input--invalid` and `aria-invalid="true"`                      |
+| `rows`     | number             | `3`     | Native. The browser default of 2 is too short for a field       |
+| `autoGrow` | boolean            | `false` | `textarea--auto-grow`: grows with its content, from `rows` tall |
 
 The `textarea` modifier adds only:
 
@@ -56,6 +57,16 @@ The `textarea` modifier adds only:
   can't make it shorter than an Input.
 
 That makes a base Textarea 3 × 24 + 16 + 2 = 90px tall (sm 79px, lg 112px).
+
+`autoGrow` (added after the contract was agreed, once `field-sizing` turned out to be Baseline
+2026: Chrome 123, Safari 26.2, Firefox 152) adds `textarea--auto-grow`:
+
+- **`field-sizing: content`**, so the field grows with each line and shrinks back, with no
+  JavaScript. Browsers without it keep the fixed `rows` height.
+- **`min-height` of `rows` lines.** `field-sizing` ignores `rows` and would start at one line, so
+  Textarea sets `--textarea-rows` from `rows` and the CSS reads it (3 if unset, for plain HTML).
+- **`resize: none`**, since the field sizes itself.
+- No maximum. A consumer can cap it with `max-height`, after which it scrolls.
 
 ## States
 
@@ -86,9 +97,6 @@ No change across breakpoints.
 
 ## Out of scope for this pass
 
-- Auto-grow. When it comes, use CSS `field-sizing: content` as an opt-in prop, not a JavaScript
-  `scrollHeight` hack. It became Baseline in 2026 (Chrome 123, Safari 26.2,
-  Firefox 152), after this contract was agreed; older browsers would keep the fixed `rows` height.
 - A character counter, error text and help text: Form field molecule.
 - Turning off resizing (`resize: none`). A consumer can do that with `className` or `style`.
 

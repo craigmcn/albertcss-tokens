@@ -323,9 +323,10 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   `resize: vertical` (a horizontal drag broke the full width) and a one-line `min-height`.
 - **`rows` defaults to 3** (the browser's 2 is too short): 79, 90 and 112px for sm, base and lg.
   The contract first said 77 and 110; the measuring script caught it, as it should.
-- **Auto-grow is deferred, and when it comes it's CSS `field-sizing: content`** as an opt-in prop,
-  not a JavaScript `scrollHeight` hack (a deliberate choice). The contract called it Chromium only, but it's
-  Baseline 2026 (Safari 26.2, Firefox 152); the review caught that.
+- **Auto-grow is CSS `field-sizing: content`,** an opt-in `autoGrow` prop, not a JavaScript
+  `scrollHeight` hack (a deliberate choice). The contract deferred it as Chromium only; the review
+  found it's Baseline 2026 (Safari 26.2, Firefox 152), so it went into this PR. `field-sizing`
+  ignores `rows`, so Textarea passes `rows` to the CSS as `--textarea-rows` for the min-height.
 - **Figma:** [Textarea](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=99-75)
   was cloned from Input's set rather than built: cloning a whole component set keeps its property
   references (cloning a variant drops them). Changes: fixed heights, top alignment, and text

@@ -47,6 +47,22 @@ export const Placeholder: Story = {
 
 export const Rows: Story = { args: { rows: 6 } };
 
+// Starts at rows tall and grows with each line, with no JavaScript.
+export const AutoGrow: Story = {
+  args: { autoGrow: true, defaultValue: undefined },
+  play: async ({ canvas }) => {
+    const textarea = canvas.getByRole("textbox");
+    const start = textarea.offsetHeight;
+    await userEvent.type(
+      textarea,
+      "One{Enter}Two{Enter}Three{Enter}Four{Enter}Five",
+    );
+    await expect(textarea.offsetHeight).toBeGreaterThan(start);
+    await userEvent.clear(textarea);
+    await expect(textarea.offsetHeight).toBe(start);
+  },
+};
+
 export const Invalid: Story = {
   args: { defaultValue: "Too short", invalid: true },
   play: async ({ canvas }) => {
