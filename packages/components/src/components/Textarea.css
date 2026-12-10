@@ -1,0 +1,10 @@
+/*
+ * Textarea is an Input with a few extra rules: it has the .input class too,
+ * as albertcss's textarea takes .form__control. See docs/components/textarea.md.
+ */
+.textarea {
+  /* "both" lets a drag push it wider than its width: 100% and break the layout. */
+  resize: vertical;
+  /* One line plus padding and border, so dragging can't make it shorter than an Input. */
+  min-height: calc(1.5em + 1em + 2 * var(--border-width-base));
+}

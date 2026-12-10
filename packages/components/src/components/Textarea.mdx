@@ -1,0 +1,76 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as TextareaStories from "./Textarea.stories";
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+The multi-line text field. albertcss has no textarea rules of its own (a textarea takes
+`.form__control`), so this one has Input's `input` class and tokens, plus a `textarea` modifier.
+
+**View in Figma**: the Textarea component set in the AlbertCSS Library (link added once built).
+
+<Canvas of={TextareaStories.AllStates} />
+
+## Props
+
+<Controls of={TextareaStories.Default} />
+
+## Variants and options
+
+| Prop      | Values             | Default | Tokens                                                    |
+| --------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*`; `lg` also uses `radius.lg`                 |
+| `invalid` | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+| `rows`    | number             | `3`     | Native; the browser default of 2 is too short             |
+
+Every other `<textarea>` attribute passes through. The look is Input's: `semantic.surface.default`
+behind `semantic.text.default`, a `border.width.base` border in `semantic.input.border`,
+`radius.md` corners, 0.5em padding and line height 1.5. With 3 rows the base textarea is 90px tall
+(sm 79px, lg 112px).
+
+The `textarea` class adds `resize: vertical`, since dragging it wider would break the layout, and a
+minimum height of one line, so it can't be dragged shorter than an Input.
+
+## States
+
+| State     | Visual                                                       |
+| --------- | ------------------------------------------------------------ |
+| Focus     | 0.2rem `semantic.focusRing.primary` ring, on any focus       |
+| Invalid   | `semantic.input.errorBorder` border; `focusRing.danger` ring |
+| Disabled  | 50% opacity, `not-allowed` cursor                            |
+| Read-only | No change; still focusable                                   |
+
+`TypeAndFocus` tests that the label click focuses the textarea and that Enter adds a line;
+`Invalid` tests `aria-invalid`, and `InvalidFocus` tests that `invalid` wins over a forwarded
+`aria-invalid={false}`.
+
+## Accessibility
+
+- **Name**: pair it with a `<Label htmlFor>` matching its `id`, or give it `aria-label`. A
+  placeholder isn't a name.
+- **Error**: `invalid` sets `aria-invalid="true"`. Point `aria-describedby` at the error message.
+- **Contrast**: as Input. axe passes on every story in Light and Dark.
+
+## Using outside React
+
+Load `tokens.css`, `Input.css` and `Textarea.css`, in that order, with `color-scheme: light dark`
+on `:root`:
+
+```html
+<label class="label" for="message">Message</label>
+<textarea class="input textarea input--lg" id="message" rows="3"></textarea>
+```
+
+- Classes: `input textarea` always, plus `input--sm` or `input--lg`.
+- Error: `aria-invalid="true"` or `input--invalid`. Disabled and read-only are native.
+- albertcss's `<textarea class="form__control">` maps to `input textarea`.
+
+## Out of scope for this pass
+
+- Auto-grow: planned as an opt-in using CSS `field-sizing: content`, once browser support allows
+- A character counter, error text and help text: the Form field molecule
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #105.
