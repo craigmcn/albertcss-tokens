@@ -11,11 +11,15 @@ is `Select.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. Planned: a component set on its own page of the AlbertCSS Library, cloned from
-Input's set (cloning the whole set keeps its property references): `Size` (sm, base, lg), `State`
+Built with `use_figma` (#107), on its own page of the AlbertCSS Library:
+[Select component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=105-91),
+cloned from Input's whole set, so it keeps Input's properties: `Size` (sm, base, lg), `State`
 (default, focus, error, error focus, disabled), `Placeholder` (true, false) and a `Value text`
-property, so 30 variants. The bindings are Input's, plus a caret vector bound to
-`semantic/text/default` and the extra right padding.
+property, so 30 variants. The bindings are Input's. The differences are 2em of right padding
+(28, 32 and 40px) and a `Caret` vector, a 0.5em × 0.25em triangle 0.75em inside the border,
+filled with `semantic/text/default` (`semantic/text/muted` when `Placeholder` is true, as
+`currentColor` is in the CSS). 492/492 checks by name against Input's matching variants; heights
+37, 42 and 52px; Light and Dark match Storybook.
 
 ## Tokens
 
