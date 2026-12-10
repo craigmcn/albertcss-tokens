@@ -47,16 +47,19 @@ export const Small: Story = { args: { size: "sm" } };
 export const Base: Story = { args: { size: "base" } };
 export const Large: Story = { args: { size: "lg" } };
 
-// Starts on the placeholder even though it's disabled, and can't go back to it.
+// Starts on the placeholder even though it's disabled, muted like Input's,
+// and once something else is chosen the placeholder can't be chosen back.
 export const Placeholder: Story = {
   args: { defaultValue: undefined, placeholder: "Choose a language" },
   play: async ({ canvas }) => {
-    const select = canvas.getByRole("combobox");
+    const select = canvas.getByRole("combobox") as HTMLSelectElement;
     await expect(select).toHaveValue("");
-    await expect(
-      canvas.getByRole("option", { name: "Choose a language" }),
-    ).toBeDisabled();
+    const muted = getComputedStyle(select).color;
     await userEvent.selectOptions(select, "Lisp");
+    await expect(select).toHaveValue("Lisp");
+    await expect(getComputedStyle(select).color).not.toBe(muted);
+    // user-event skips a disabled option, as a person's click would.
+    await userEvent.selectOptions(select, "");
     await expect(select).toHaveValue("Lisp");
   },
 };
@@ -139,7 +142,21 @@ export const KeyboardAndFocus: Story = {
   },
 };
 
+// The caret and the extra padding move to the inline end, as a native arrow does.
+export const RightToLeft: Story = {
+  render: (args) => (
+    <div dir="rtl">{field("select-rtl", "Language", args)}</div>
+  ),
+};
+
+// Equal to Input at every size: one line plus padding and border.
 export const AllSizes: Story = {
+  play: async ({ canvas }) => {
+    const heights = canvas
+      .getAllByRole("combobox")
+      .map((select) => select.offsetHeight);
+    await expect(heights).toEqual([37, 42, 52]);
+  },
   render: (args) => (
     <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
       {(["sm", "base", "lg"] as const).map((size) => (

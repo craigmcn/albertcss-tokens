@@ -34,14 +34,17 @@ The look is Input's: `semantic.surface.default` behind `semantic.text.default`, 
 `select` class adds:
 
 - `appearance: none` and a ▾ caret drawn with CSS gradients in `currentColor`, so it follows the
-  text colour in Light, Dark and forced colours with no image.
-- 2em of right padding, so long option text stops before the caret.
+  text colour in Light and Dark with no image. Forced-colours mode drops gradients, so there the
+  native look and arrow come back.
+- 2em of padding at the inline end, so long option text stops before the caret. In right-to-left
+  text both move to the left (the `RightToLeft` story).
 - A fixed height of one line plus padding and border: 42px at base (sm 37px, lg 52px), equal to
-  Input.
+  Input (the `AllSizes` story checks it).
 
 `placeholder` adds an empty first option, disabled so it can't be chosen again, and starts an
 uncontrolled select on it. With `required`, leaving it there fails validation (the `Required`
-story).
+story). `multiple` ignores it, and don't combine it with an option of your own whose value is
+`""`: both match, and the placeholder wins.
 
 ## States
 
@@ -54,7 +57,7 @@ story).
 A select has no read-only state. The open list is the browser's own and isn't styled.
 
 `KeyboardAndFocus` tests that the label click focuses the select and that choosing an option
-changes its value; `Placeholder` tests that the placeholder can't be chosen again; `Invalid` and
+changes its value; `Placeholder` tests that the placeholder is muted and can't be chosen again; `Invalid` and
 `InvalidFocus` test `aria-invalid`, including `invalid` winning over a forwarded
 `aria-invalid={false}`.
 

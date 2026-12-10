@@ -5,8 +5,8 @@
 .select {
   /* Safari ignores the border and background unless the native look is off. */
   appearance: none;
-  /* A ▾ from two half-filled squares. currentColor, not an SVG data URI, so it
-   * follows the text token in Light, Dark and forced colours. */
+  /* A ▾ from two half-filled squares, in currentColor (an SVG data URI can't
+   * read a token), so it follows the text token in Light and Dark. */
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
@@ -19,7 +19,22 @@
   height: calc(
     var(--font-line-height-base) * 1em + 1em + 2 * var(--border-width-base)
   );
-  padding-right: 2em;
+  padding-inline-end: 2em;
+}
+
+/* The caret sits at the inline end, as a native select's arrow does. */
+.select:dir(rtl) {
+  background-position:
+    left 0.75em center,
+    left 1em center;
+}
+
+/* Forced colours drop gradient backgrounds, which would leave no caret at
+ * all; the native arrow comes back instead, in the system colours. */
+@media (forced-colors: active) {
+  .select {
+    appearance: auto;
+  }
 }
 
 /* The placeholder option (disabled, empty value) reads as empty, like Input's. */
@@ -30,7 +45,8 @@
   );
 }
 
-/* Some browsers draw the open list in the select's colour: keep options full strength. */
+/* Some browsers draw the open list in the select's colour: keep options full
+ * strength, except a disabled one (the placeholder), which shouldn't look choosable. */
 .select option {
   color: light-dark(
     var(--color-semantic-text-default),
@@ -38,9 +54,16 @@
   );
 }
 
+.select option:disabled {
+  color: light-dark(
+    var(--color-semantic-text-muted),
+    var(--color-dark-mode-semantic-text-muted)
+  );
+}
+
 /* A list box shows its options, so it needs neither the caret nor one line's height. */
 .select[multiple] {
   background-image: none;
   height: auto;
-  padding-right: 0.5em;
+  padding-inline-end: 0.5em;
 }

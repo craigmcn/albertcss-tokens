@@ -10,7 +10,7 @@ export interface SelectProps extends Omit<ComponentProps<"select">, "size"> {
   size?: SelectSize;
   /** Error state: sets `aria-invalid`, so it isn't colour only. */
   invalid?: boolean;
-  /** Text of an empty first option, disabled so it can't be chosen again. */
+  /** Text of an empty first option, disabled so it can't be chosen again. Ignored with `multiple`. */
   placeholder?: string;
 }
 
@@ -37,13 +37,12 @@ export function Select({
     .filter(Boolean)
     .join(" ");
 
+  // A list box has no "nothing chosen" line to show, so multiple ignores it.
+  const hasPlaceholder = placeholder !== undefined && !multiple;
   // A browser skips a disabled option when it picks the first one, so an
   // uncontrolled select has to start on the placeholder explicitly.
   const startOnPlaceholder =
-    placeholder !== undefined &&
-    !multiple &&
-    value === undefined &&
-    defaultValue === undefined;
+    hasPlaceholder && value === undefined && defaultValue === undefined;
 
   // invalid wins over a forwarded aria-invalid, so the error state always
   // reaches assistive tech, not just the border colour.
@@ -56,7 +55,7 @@ export function Select({
       aria-invalid={invalid || ariaInvalid || undefined}
       {...rest}
     >
-      {placeholder !== undefined && (
+      {hasPlaceholder && (
         <option value="" disabled>
           {placeholder}
         </option>

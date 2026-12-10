@@ -61,18 +61,23 @@ The `select` modifier adds:
 - **`appearance: none` and a caret of its own.** Native selects look different in every browser,
   and Safari ignores the border and background unless the native look is off. The caret is a
   small ▾ drawn with two `linear-gradient`s in `currentColor`, so it follows the text colour in
-  Light, Dark and forced colours, and is muted with the placeholder, with no image (an SVG data
-  URI can't read a custom property).
-- **`padding-right: 2em`**, so a long option's text stops before the caret.
+  Light and Dark, and is muted with the placeholder, with no image (an SVG data URI can't read a
+  custom property). Forced-colours mode drops gradient backgrounds, so there the native look
+  comes back (`appearance: auto`) and with it the native arrow.
+- **`padding-inline-end: 2em`**, so a long option's text stops before the caret. The caret and
+  padding sit at the inline end, so they move to the left in right-to-left text, as a native
+  arrow does.
 - **A fixed height** of one line plus padding and border, the formula Textarea's `min-height`
   uses: 42px at base (sm 37px, lg 52px), equal to Input. Some browsers ignore `line-height` on a
   select, so the height is set rather than left to the line height.
-- **List boxes** (`multiple`): no caret, normal right padding and `height: auto`.
+- **List boxes** (`multiple`): no caret, normal end padding and `height: auto`.
 
 `placeholder`: a select has no native placeholder, so the prop renders the usual empty first
 option, disabled so it can't be chosen again. While it's the chosen option the field's text is
-`text.muted` (`:has(option[value=""]:checked)`), and the options in the open list stay
-`text.default`. With `required`, choosing nothing fails validation, as a native select does.
+`text.muted` (`:has(> option[value=""][disabled]:checked)`, so a consumer's own enabled empty
+option isn't muted), and the other options in the open list stay `text.default`. `multiple`
+ignores `placeholder`, since a list box has no "nothing chosen" line, and `placeholder` shouldn't
+be combined with an option of your own whose value is `""`: both match, and the placeholder wins. With `required`, choosing nothing fails validation, as a native select does.
 
 ## States
 
@@ -94,8 +99,8 @@ No change across breakpoints. On touch devices the browser shows its own picker.
   Space/Enter or Alt+Down opens the list (it varies by platform).
 - **Contrast**: as Input. The caret is text colour, so it passes wherever the text does. Checked
   with axe on every story in Light and Dark once built.
-- **Forced colours**: the gradient caret is a background image, which forced-colors mode keeps,
-  and the transparent outline shows focus, as Input.
+- **Forced colours**: forced-colors mode removes gradient backgrounds, so the select goes back to
+  its native look there, arrow included. The transparent outline shows focus, as Input.
 
 ## Using outside React
 

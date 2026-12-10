@@ -320,9 +320,11 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
 
 - **Reuses Input again:** `input select` classes and `Input.css`, no new tokens. `Select.css`
   turns the native look off (Safari ignores a select's border and background otherwise), draws a
-  ▾ caret with two `linear-gradient`s in `currentColor` (an SVG data URI can't read a token, and
-  `currentColor` also follows forced colours) and sets the height, since some browsers ignore
+  ▾ caret with two `linear-gradient`s in `currentColor` (an SVG data URI can't read a token) and sets the height, since some browsers ignore
   `line-height` on a select. 37, 42 and 52px, equal to Input.
+- **Review fixes:** forced-colours mode drops gradient backgrounds, which left no caret, so the
+  native look comes back there (`appearance: auto`). The caret and padding use the inline end,
+  so right-to-left text gets them on the left. `multiple` ignores `placeholder`.
 - **`placeholder` prop:** a disabled, empty first option. A browser skips a disabled option when it
   picks the default, so an uncontrolled Select starts on `""` explicitly. The text and caret are
   `text.muted` while it's chosen (`:has(> option[value=""][disabled]:checked)`).
