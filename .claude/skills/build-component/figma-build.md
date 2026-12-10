@@ -148,6 +148,8 @@ text): both show in `componentPropertyDefinitions` and the Code Connect template
 apart. Name text properties `<Thing> text`. A property that changes a colour (Input's placeholder) can't be a boolean, which only
 hides a layer: make it a `true`/`false` variant axis, which Figma shows as a toggle. CSS borders take up space, so set
 `strokesIncludedInLayout = true` on bordered frames, or each one is 1px short per border.
+An absolutely positioned child (Select's caret) is placed from the frame's outer edge, while CSS
+`background-position` measures from inside the border: take the border width off.
 
 Setting `characters` renames an auto-named text layer to its content, so a name set before it is
 lost and later lookups by name fail: set `name` after `characters`, and `autoRename = false`. A

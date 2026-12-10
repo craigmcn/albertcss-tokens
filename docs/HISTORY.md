@@ -316,6 +316,24 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   came back empty. 504/504 checks by name; heights 37, 42 and 52px match Storybook. The import
   dropped `STROKE_COLOR` from all 17 focus-ring variables again; reapplied.
 
+## 2026-12-10: Select (#107)
+
+- **Reuses Input again:** `input select` classes and `Input.css`, no new tokens. `Select.css`
+  turns the native look off (Safari ignores a select's border and background otherwise), draws a
+  ▾ caret with two `linear-gradient`s in `currentColor` (an SVG data URI can't read a token, and
+  `currentColor` also follows forced colours) and sets the height, since some browsers ignore
+  `line-height` on a select. 37, 42 and 52px, equal to Input.
+- **`placeholder` prop:** a disabled, empty first option. A browser skips a disabled option when it
+  picks the default, so an uncontrolled Select starts on `""` explicitly. The text and caret are
+  `text.muted` while it's chosen (`:has(> option[value=""][disabled]:checked)`).
+- **`appearance: base-select` left out:** Chrome 135 and Safari 27 have it, Firefox only behind a
+  flag (caniuse, November 2026). Revisit it once it's Baseline, as `field-sizing` was.
+- **Figma:** [Select](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=105-91)
+  is Input's set cloned, plus 2em right padding and an absolutely positioned `Caret` vector.
+  An absolute child is placed from the frame's outer edge, but CSS `background-position` measures
+  from inside the border, so the caret needed the border width taken off. 492/492 checks by name
+  against Input's variants.
+
 ## 2026-12-10: Textarea (#105)
 
 - **No new tokens or CSS duplication:** albertcss styles a textarea with `.form__control` alone, so
