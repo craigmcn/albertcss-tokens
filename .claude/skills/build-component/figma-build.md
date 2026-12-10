@@ -36,6 +36,9 @@ it into a set and clone it for every other variant. **`clone()` drops every
 afterwards. Keep all styling in one `style(node, variant, size)` function, so the base and the
 clones are styled by the same code.
 
+A component that shares another's bindings (Textarea from Input) can instead clone the whole
+`COMPONENT_SET`: that keeps the property references, so only the differences need changing.
+
 ```js
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });
 const page = figma.root.children.find((p) => p.name === "Alert"); // page per component

@@ -8,7 +8,9 @@ import * as TextareaStories from "./Textarea.stories";
 The multi-line text field. albertcss has no textarea rules of its own (a textarea takes
 `.form__control`), so this one has Input's `input` class and tokens, plus a `textarea` modifier.
 
-**View in Figma**: the Textarea component set in the AlbertCSS Library (link added once built).
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=99-75)**: the Textarea component set in the AlbertCSS Library, bound to the
+same tokens as the code below. Code Connect (`Textarea.figma.ts`) writes `placeholder` or
+`defaultValue` from the text, and a placeholder `id="field-id"` to match the Label's `htmlFor`.
 
 <Canvas of={TextareaStories.AllStates} />
 

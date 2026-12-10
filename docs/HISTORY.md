@@ -315,3 +315,17 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   text colour. Paints were bound on their resolved light colour from the start, so the #100 check
   came back empty. 504/504 checks by name; heights 37, 42 and 52px match Storybook. The import
   dropped `STROKE_COLOR` from all 17 focus-ring variables again; reapplied.
+
+## 2026-12-10: Textarea (#105)
+
+- **No new tokens or CSS duplication:** albertcss styles a textarea with `.form__control` alone, so
+  Textarea renders `input textarea` and imports `Input.css`. `Textarea.css` adds only
+  `resize: vertical` (a horizontal drag broke the full width) and a one-line `min-height`.
+- **`rows` defaults to 3** (the browser's 2 is too short): 79, 90 and 112px for sm, base and lg.
+  The contract first said 77 and 110; the measuring script caught it, as it should.
+- **Auto-grow is deferred, and when it comes it's CSS `field-sizing: content`** as an opt-in prop,
+  not a JavaScript `scrollHeight` hack (the person's preference). It's Chromium only so far.
+- **Figma:** [Textarea](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=99-75)
+  was cloned from Input's set rather than built: cloning a whole component set keeps its property
+  references (cloning a variant drops them). Changes: fixed heights, top alignment, and text
+  `maxLines` 3 (Input truncates to 1). 564/564 checks by name. No variable import was needed.

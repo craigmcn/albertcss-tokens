@@ -10,10 +10,13 @@ is `Textarea.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-To be built with `use_figma` (#105) on its own page of the AlbertCSS Library, as a separate
-component set from Input: `Size` (sm, base, lg), `State` (default, focus, error, error focus,
+Built with `use_figma` (#105), on its own page of the AlbertCSS Library:
+[Textarea component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=99-75),
+cloned from Input's set: `Size` (sm, base, lg), `State` (default, focus, error, error focus,
 disabled), `Placeholder` (true, false) and a `Value text` property, so 30 variants. The bindings
-are the same as Input's, and the height is three lines tall.
+are the same as Input's. The differences are the fixed heights (79, 90 and 112px), top-aligned text
+and text wrapping to 3 lines. Code Connect: `Textarea.figma.ts`, which works like Input's. 564/564
+checks by name; Light and Dark match Storybook.
 
 ## Tokens
 
