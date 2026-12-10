@@ -1,0 +1,46 @@
+/*
+ * Select is an Input with its own caret and a fixed height: it has the .input
+ * class too, as albertcss's select takes .form__control. See docs/components/select.md.
+ */
+.select {
+  /* Safari ignores the border and background unless the native look is off. */
+  appearance: none;
+  /* A ▾ from two half-filled squares. currentColor, not an SVG data URI, so it
+   * follows the text token in Light, Dark and forced colours. */
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 1em center,
+    right 0.75em center;
+  background-repeat: no-repeat;
+  background-size: 0.25em 0.25em;
+  /* Set, not left to line-height, which some browsers ignore on a select. */
+  height: calc(
+    var(--font-line-height-base) * 1em + 1em + 2 * var(--border-width-base)
+  );
+  padding-right: 2em;
+}
+
+/* The placeholder option (disabled, empty value) reads as empty, like Input's. */
+.select:has(> option[value=""][disabled]:checked) {
+  color: light-dark(
+    var(--color-semantic-text-muted),
+    var(--color-dark-mode-semantic-text-muted)
+  );
+}
+
+/* Some browsers draw the open list in the select's colour: keep options full strength. */
+.select option {
+  color: light-dark(
+    var(--color-semantic-text-default),
+    var(--color-dark-mode-semantic-text-default)
+  );
+}
+
+/* A list box shows its options, so it needs neither the caret nor one line's height. */
+.select[multiple] {
+  background-image: none;
+  height: auto;
+  padding-right: 0.5em;
+}

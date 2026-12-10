@@ -1,0 +1,115 @@
+# Component Contract: Select
+
+The drop-down field atom (Phase 3, batch 1). albertcss styles `<select class="form__control">`
+with the same `.form__control` rules as an input, plus a height hack (`calc(2.5em + 2px)`) so it
+lines up with them. This does the same: the select has the `input` class (from `Input.css`) plus
+a `select` modifier, and Input's explicit line height already gives the 2.5em + 2px height.
+Atomic level: Atom.
+
+This is the pre-build planning artifact, kept for the record. Once built, the published reference
+is `Select.mdx` in `packages/components/src/components/`.
+
+## Figma
+
+Not built yet. Planned: a component set on its own page of the AlbertCSS Library, cloned from
+Input's set (cloning the whole set keeps its property references): `Size` (sm, base, lg), `State`
+(default, focus, error, error focus, disabled), `Placeholder` (true, false) and a `Value text`
+property, so 30 variants. The bindings are Input's, plus a caret vector bound to
+`semantic/text/default` and the extra right padding.
+
+## Tokens
+
+None new. Select uses Input's tokens with the same meaning, so it shares them rather than
+duplicating them under `semantic.select.*`:
+
+| Value              | Token                                                         |
+| ------------------ | ------------------------------------------------------------- |
+| Background         | `semantic.surface.default`                                    |
+| Text / placeholder | `semantic.text.default` / `semantic.text.muted`               |
+| Caret              | `currentColor`: `text.default` (`muted` with the placeholder) |
+| Border / error     | `semantic.input.border` / `input.errorBorder`                 |
+| Focus ring / error | `semantic.focusRing.primary` / `danger`                       |
+| Border width       | `border.width.base`                                           |
+| Radius             | `radius.md` (`radius.lg` for lg)                              |
+| Font size          | `font.size.sm` / `base` / `lg`                                |
+| Line height        | `font.lineHeight.base` (1.5)                                  |
+
+The literals are Input's (0.5em padding, a 0.2rem ring, 0.5 opacity when disabled) plus the
+caret's size and the right padding that makes room for it, all in em.
+
+## Variants
+
+`<Select>` renders `<select class="input select …">` with its children (`<option>` and
+`<optgroup>`). Every other attribute (`value`, `defaultValue`, `onChange`, `name`, `required`,
+`disabled`, `multiple`, `id`, `aria-describedby`) passes through.
+
+| Prop          | Values             | Default | CSS / markup                                                   |
+| ------------- | ------------------ | ------- | -------------------------------------------------------------- |
+| `size`        | `sm`, `base`, `lg` | `base`  | `input--sm` / `input--lg`, as Input                            |
+| `invalid`     | boolean            | `false` | `input--invalid` and `aria-invalid="true"`                     |
+| `placeholder` | string             | none    | A first `<option value="" disabled>`, shown muted while chosen |
+
+`size` replaces the native `size` (rows shown as a list box), as Input's does; `multiple` is the
+way to get a list box.
+
+The `select` modifier adds:
+
+- **`appearance: none` and a caret of its own.** Native selects look different in every browser,
+  and Safari ignores the border and background unless the native look is off. The caret is a
+  small ▾ drawn with two `linear-gradient`s in `currentColor`, so it follows the text colour in
+  Light, Dark and forced colours, and is muted with the placeholder, with no image (an SVG data
+  URI can't read a custom property).
+- **`padding-right: 2em`**, so a long option's text stops before the caret.
+- **A fixed height** of one line plus padding and border, the formula Textarea's `min-height`
+  uses: 42px at base (sm 37px, lg 52px), equal to Input. Some browsers ignore `line-height` on a
+  select, so the height is set rather than left to the line height.
+- **List boxes** (`multiple`): no caret, normal right padding and `height: auto`.
+
+`placeholder`: a select has no native placeholder, so the prop renders the usual empty first
+option, disabled so it can't be chosen again. While it's the chosen option the field's text is
+`text.muted` (`:has(option[value=""]:checked)`), and the options in the open list stay
+`text.default`. With `required`, choosing nothing fails validation, as a native select does.
+
+## States
+
+Input's states, unchanged: default, focus (`:focus` ring), disabled (opacity 0.5,
+`not-allowed`), and error (border plus danger ring). A select has no read-only state (`readonly`
+doesn't apply to it). No hover, active or loading state. The open list is the browser's and isn't
+styled.
+
+## Responsive behavior
+
+No change across breakpoints. On touch devices the browser shows its own picker.
+
+## Accessibility
+
+- **Name**: `<Label htmlFor>` matching its `id`, or `aria-label`; the placeholder isn't a name.
+  Every story pairs it with a Label.
+- **Error**: `invalid` sets `aria-invalid="true"` and wins over a forwarded `aria-invalid`, as Input.
+- **Keyboard**: native. Arrow keys change the value, typing jumps to an option, and
+  Space/Enter or Alt+Down opens the list (it varies by platform).
+- **Contrast**: as Input. The caret is text colour, so it passes wherever the text does. Checked
+  with axe on every story in Light and Dark once built.
+- **Forced colours**: the gradient caret is a background image, which forced-colors mode keeps,
+  and the transparent outline shows focus, as Input.
+
+## Using outside React
+
+- `<select class="input select">`, plus `input--sm` or `input--lg`. Load `Input.css` and
+  `Select.css` after `tokens.css`.
+- The placeholder is `<option value="" disabled selected>Choose…</option>` as the first option.
+- The error state is `aria-invalid="true"` or `input--invalid`, as Input.
+- albertcss's `<select class="form__control">` maps to `input select`.
+
+## Out of scope for this pass
+
+- **`appearance: base-select`** (the customizable select: styled options, icons, a styled list).
+  Chrome 135 and Safari 27 have it, but Firefox only behind a flag (caniuse, November 2026), so
+  it isn't Baseline yet. Worth revisiting when it is, as `field-sizing` was for Textarea.
+- A searchable select, combobox or custom list box: separate components.
+- An `options` array prop. Children are plain `<option>`s, so the markup stays HTML.
+- Error text and help text: Form field molecule.
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #107.
