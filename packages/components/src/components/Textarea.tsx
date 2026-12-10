@@ -30,6 +30,8 @@ export function Textarea({
     .filter(Boolean)
     .join(" ");
 
+  // invalid wins over a forwarded aria-invalid, so the error state always
+  // reaches assistive tech, not just the border colour.
   return (
     <textarea
       className={classes}

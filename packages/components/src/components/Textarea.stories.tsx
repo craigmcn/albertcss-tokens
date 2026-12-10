@@ -28,7 +28,14 @@ const meta: Meta<typeof Textarea> = {
 export default meta;
 type Story = StoryObj<typeof Textarea>;
 
-export const Default: Story = {};
+// rows=3 and Input's classes are the two choices that set the look.
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    const textarea = canvas.getByRole("textbox");
+    await expect(textarea).toHaveAttribute("rows", "3");
+    await expect(textarea).toHaveClass("input", "textarea");
+  },
+};
 
 export const Small: Story = { args: { size: "sm" } };
 export const Base: Story = { args: { size: "base" } };

@@ -52,7 +52,7 @@ The `textarea` modifier adds only:
 
 - **`resize: vertical`.** The browser default, `both`, lets someone drag the field wider than its
   `width: 100%` and break the layout.
-- **`min-height`** of one line plus padding and border (`calc(1.5em + 1em + 2px)`), so dragging
+- **`min-height`** of one line plus padding and border (line height × 1em, plus 1em of padding and two `border.width.base`), so dragging
   can't make it shorter than an Input.
 
 That makes a base Textarea 3 × 24 + 16 + 2 = 90px tall (sm 79px, lg 112px).
@@ -87,8 +87,8 @@ No change across breakpoints.
 ## Out of scope for this pass
 
 - Auto-grow. When it comes, use CSS `field-sizing: content` as an opt-in prop, not a JavaScript
-  `scrollHeight` hack. It isn't in v1 only because it's Chromium only so far; other browsers would
-  keep the fixed `rows` height.
+  `scrollHeight` hack. It became Baseline in 2026 (Chrome 123, Safari 26.2,
+  Firefox 152), after this contract was agreed; older browsers would keep the fixed `rows` height.
 - A character counter, error text and help text: Form field molecule.
 - Turning off resizing (`resize: none`). A consumer can do that with `className` or `style`.
 

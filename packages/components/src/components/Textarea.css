@@ -6,5 +6,7 @@
   /* "both" lets a drag push it wider than its width: 100% and break the layout. */
   resize: vertical;
   /* One line plus padding and border, so dragging can't make it shorter than an Input. */
-  min-height: calc(1.5em + 1em + 2 * var(--border-width-base));
+  min-height: calc(
+    var(--font-line-height-base) * 1em + 1em + 2 * var(--border-width-base)
+  );
 }
