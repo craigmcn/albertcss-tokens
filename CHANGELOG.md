@@ -38,6 +38,10 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Textarea` component: Input's look, tokens and `invalid` state on a `<textarea>` (`input textarea`
   classes), three rows by default, resizable vertically only, and an opt-in `autoGrow` that grows
   with its content using CSS `field-sizing: content`. It takes a `ref`.
+- `Select` component: Input's look, tokens and `invalid` state on a `<select>` (`input select`
+  classes), with its own caret in the text colour (`appearance: none`), Input's height at every
+  size, and a `placeholder` prop that adds a disabled empty first option shown muted. It takes a
+  `ref`; `multiple` gives a list box with no caret.
 - `color.semantic.input.border` (`grey.600`, `grey.300` in dark mode: 3:1 against the page, which
   `semantic.border.default` isn't), `color.semantic.input.errorBorder` and the shared
   `color.semantic.focusRing.primary`.

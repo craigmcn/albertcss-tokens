@@ -1,0 +1,99 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as SelectStories from "./Select.stories";
+
+<Meta of={SelectStories} />
+
+# Select
+
+The drop-down field. albertcss styles a select with `.form__control` plus a height hack, so this
+one has Input's `input` class and tokens, plus a `select` modifier for the caret and height.
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=105-91)**: the Select component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
+
+<Canvas of={SelectStories.AllStates} />
+
+## Props
+
+<Controls of={SelectStories.Default} />
+
+## Variants and options
+
+| Prop          | Values             | Default | Tokens                                                    |
+| ------------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size`        | `sm`, `base`, `lg` | `base`  | `font.size.*`; `lg` also uses `radius.lg`                 |
+| `invalid`     | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+| `placeholder` | string             | none    | `semantic.text.muted` while it's the chosen option        |
+
+Children are plain `<option>` and `<optgroup>` elements, and every other `<select>` attribute
+passes through. `size` replaces the native `size`; use `multiple` for a list box, which drops the
+caret and grows to fit (the `Multiple` story).
+
+The look is Input's: `semantic.surface.default` behind `semantic.text.default`, a
+`border.width.base` border in `semantic.input.border`, `radius.md` corners and 0.5em padding. The
+`select` class adds:
+
+- `appearance: none` and a ▾ caret drawn with CSS gradients in `currentColor`, so it follows the
+  text colour in Light and Dark with no image. Forced-colours mode drops gradients, so there the
+  native look and arrow come back.
+- 2em of padding at the inline end, so long option text stops before the caret. In right-to-left
+  text both move to the left (the `RightToLeft` story).
+- A fixed height of one line plus padding and border: 42px at base (sm 37px, lg 52px), equal to
+  Input (the `AllSizes` story checks it).
+
+`placeholder` adds an empty first option, disabled so it can't be chosen again, and starts an
+uncontrolled select on it. With `required`, leaving it there fails validation (the `Required`
+story). `multiple` ignores it, and don't combine it with an option of your own whose value is
+`""`: both match, and the placeholder wins.
+
+## States
+
+| State    | Visual                                                       |
+| -------- | ------------------------------------------------------------ |
+| Focus    | 0.2rem `semantic.focusRing.primary` ring, on any focus       |
+| Invalid  | `semantic.input.errorBorder` border; `focusRing.danger` ring |
+| Disabled | 50% opacity, `not-allowed` cursor                            |
+
+A select has no read-only state. The open list is the browser's own and isn't styled.
+
+`KeyboardAndFocus` tests that the label click focuses the select and that choosing an option
+changes its value; `Placeholder` tests that the placeholder is muted and can't be chosen again; `Invalid` and
+`InvalidFocus` test `aria-invalid`, including `invalid` winning over a forwarded
+`aria-invalid={false}`.
+
+## Accessibility
+
+- **Name**: pair it with a `<Label htmlFor>` matching its `id`, or give it `aria-label`. The
+  placeholder isn't a name.
+- **Error**: `invalid` sets `aria-invalid="true"`. Point `aria-describedby` at the error message.
+- **Keyboard**: native; arrow keys and typing change the value.
+- **Contrast**: as Input. axe passes on every story in Light and Dark.
+
+## Using outside React
+
+Load `tokens.css`, `Input.css` and `Select.css`, in that order, with `color-scheme: light dark`
+on `:root`:
+
+```html
+<label class="label" for="language">Language</label>
+<select class="input select input--lg" id="language" required>
+  <option value="" disabled selected>Choose a language</option>
+  <option>Ada</option>
+  <option>Lisp</option>
+</select>
+```
+
+- Classes: `input select` always, plus `input--sm` or `input--lg`.
+- Placeholder: an empty, disabled first option with `selected`.
+- Error: `aria-invalid="true"` or `input--invalid`. Disabled is native.
+- albertcss's `<select class="form__control">` maps to `input select`.
+
+## Out of scope for this pass
+
+- `appearance: base-select` (styled options and list): not in Firefox yet
+- A searchable select or combobox: separate components
+- Error text and help text: the Form field molecule
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #107.
