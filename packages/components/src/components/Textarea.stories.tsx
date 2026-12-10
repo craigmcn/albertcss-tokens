@@ -47,7 +47,8 @@ export const Placeholder: Story = {
 
 export const Rows: Story = { args: { rows: 6 } };
 
-// Starts at rows tall and grows with each line, with no JavaScript.
+// Starts at rows tall and grows with each line, with no JavaScript. The play
+// test needs field-sizing support (Chromium runs it); elsewhere it won't grow.
 export const AutoGrow: Story = {
   args: { autoGrow: true, defaultValue: undefined },
   play: async ({ canvas }) => {

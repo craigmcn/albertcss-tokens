@@ -33,7 +33,7 @@ behind `semantic.text.default`, a `border.width.base` border in `semantic.input.
 (sm 79px, lg 112px).
 
 `autoGrow` uses CSS `field-sizing: content` (Baseline 2026), so the field grows with each line and
-shrinks back, with no JavaScript. It starts `rows` tall, has no drag handle, and has no maximum:
+shrinks back, with no JavaScript. It starts `rows` tall, has no drag handle (browsers without `field-sizing` keep one), and has no maximum:
 cap it with `max-height` if you need one. Browsers without `field-sizing` keep the fixed height.
 The `AutoGrow` story tests that typing grows it and clearing shrinks it back.
 
@@ -72,8 +72,9 @@ on `:root`:
 
 - Classes: `input textarea` always, plus `input--sm` or `input--lg`.
 - Error: `aria-invalid="true"` or `input--invalid`. Disabled and read-only are native.
-- Auto-grow: add `textarea--auto-grow`. It starts 3 rows tall; for another height set
-  `style="--textarea-rows: 5"`.
+- Auto-grow: add `textarea--auto-grow`, and set `rows` and `--textarea-rows` to the same number,
+  as `Textarea.tsx` does: `rows="5" style="--textarea-rows: 5"`. `rows` sets the height in
+  browsers without `field-sizing`; the custom property (3 if unset) sets it in the rest.
 - albertcss's `<textarea class="form__control">` maps to `input textarea`.
 
 ## Out of scope for this pass

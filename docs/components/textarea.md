@@ -53,8 +53,8 @@ The `textarea` modifier adds only:
 
 - **`resize: vertical`.** The browser default, `both`, lets someone drag the field wider than its
   `width: 100%` and break the layout.
-- **`min-height`** of one line plus padding and border (line height × 1em, plus 1em of padding and two `border.width.base`), so dragging
-  can't make it shorter than an Input.
+- **`min-height`** of one line plus padding and border (line height × 1em, plus 1em of padding
+  and two `border.width.base`), so dragging can't make it shorter than an Input.
 
 That makes a base Textarea 3 × 24 + 16 + 2 = 90px tall (sm 79px, lg 112px).
 
@@ -65,7 +65,8 @@ That makes a base Textarea 3 × 24 + 16 + 2 = 90px tall (sm 79px, lg 112px).
   JavaScript. Browsers without it keep the fixed `rows` height.
 - **`min-height` of `rows` lines.** `field-sizing` ignores `rows` and would start at one line, so
   Textarea sets `--textarea-rows` from `rows` and the CSS reads it (3 if unset, for plain HTML).
-- **`resize: none`**, since the field sizes itself.
+- **`resize: none`** where `field-sizing` is supported, since the field sizes itself. Elsewhere it
+  keeps the drag handle, as a plain Textarea.
 - No maximum. A consumer can cap it with `max-height`, after which it scrolls.
 
 ## States

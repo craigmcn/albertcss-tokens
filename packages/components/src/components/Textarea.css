@@ -20,6 +20,12 @@
     var(--textarea-rows, 3) * var(--font-line-height-base) * 1em + 1em + 2 *
       var(--border-width-base)
   );
-  /* It sizes itself, so a drag handle would only fight it. */
-  resize: none;
+}
+
+/* Only where it grows by itself: elsewhere it's a fixed height again, and
+ * the drag handle is the user's only way to make room. */
+@supports (field-sizing: content) {
+  .textarea--auto-grow {
+    resize: none;
+  }
 }
