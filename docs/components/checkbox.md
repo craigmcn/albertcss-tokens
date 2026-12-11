@@ -12,9 +12,17 @@ is `Checkbox.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. Planned: a `Checkbox` page in the AlbertCSS Library with one component set,
-`Checked` (false, true, indeterminate) × `State` (default, focus, error, disabled) × `Size` (sm,
-base, lg), so 36 variants, and a `Label` text property.
+Built with `use_figma` (#109), on its own page of the AlbertCSS Library:
+[Checkbox component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=113-301).
+`Size` (sm, base, lg) × `State` (default, focus, error, error focus, disabled) × `Checked`
+(false, true, indeterminate), so 45 variants, and a `Label text` property. The error focus state
+is Input's, added so the danger ring is designed too. A `Box` frame inside a one-line-tall
+`Control` frame carries the bindings: fill `surface.default` (`input.checked` when checked),
+stroke `input.border` (`input.checked`, or `input.errorBorder` with an error) at
+`border/width/base`, corners `radius/md`, and the focus ring in `focusRing.primary` or `danger`.
+The tick (a vector of the CSS polygon) and the bar are `input.checkedMark`; the label is a
+`Body/*` text style with its size bound, in `text.default`. 1230/1230 checks by name across
+Checkbox and Radio; heights 21, 24 and 30px; Light and Dark match Storybook.
 
 ## Tokens
 
@@ -70,6 +78,8 @@ Every other attribute (`checked`, `defaultChecked`, `onChange`, `name`, `value`,
 
 The `check` layout: the box sits at the start of the first line (`flex`, so long text wraps
 beside it, not under it), 0.5em before the text, and moves to the right in right-to-left text.
+The label is only as wide as its text (`fit-content`), so a click on the empty space after a
+short label doesn't toggle the box.
 
 ## States
 

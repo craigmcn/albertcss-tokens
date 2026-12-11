@@ -10,9 +10,12 @@ is `Radio.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. Planned: a `Radio` page in the AlbertCSS Library with one component set, `Checked`
-(false, true) × `State` (default, focus, error, disabled) × `Size` (sm, base, lg), so 24 variants,
-and a `Label` text property.
+Built with `use_figma` (#110), on its own page of the AlbertCSS Library:
+[Radio component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=113-438).
+`Size` × `State` (as Checkbox, error focus included) × `Checked` (false, true), so 30 variants,
+and a `Label text` property. Bindings as Checkbox, except that checked fills the circle with
+`input.checkedMark` around an `input.checked` dot, and the circle's radius is a literal (half the
+box: `radius.circle` is 50%, which Figma can't bind).
 
 ## Tokens
 

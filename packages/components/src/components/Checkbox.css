@@ -13,6 +13,8 @@
   gap: 0.5em;
   /* Explicit, so the box's offset below centres it on the first line. */
   line-height: var(--font-line-height-base);
+  /* Only the text is clickable, not the empty line after it; long text still wraps. */
+  width: fit-content;
 }
 
 .check--sm {
