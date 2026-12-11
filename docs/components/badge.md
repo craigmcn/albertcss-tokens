@@ -8,9 +8,17 @@ is `Badge.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. Planned: one component set on its own page of the AlbertCSS Library, `Variant`
-(the nine below) × `Shape` (default, pill), so 18 variants, and a `Label text` property. Shape is
-a variant axis, not a boolean, because it changes the radius and the padding.
+Built with `use_figma` (#114), on its own page of the AlbertCSS Library:
+[Badge component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=122-179).
+`Variant` (the nine below) × `Shape` (default, pill), so 18 variants, and a `Label text`
+property. Shape is a variant axis, not a boolean, because it changes the radius and the padding.
+Each variant's fill binds `semantic/badge/<variant>/bg`, its text `semantic/badge/<variant>/text`,
+its corners `radius/md` or `radius/pill`, and the text weight `font/weight/semibold`.
+
+Literal, as in the CSS: the 14px font size (0.875em), line height 100%, and padding 3.5 × 7px
+(8.4px inline for a pill). Inter stands in for `system-ui`, so a badge is about 1px wider than in
+Storybook. 198/198 checks by name, no stale paints; 21px tall, as in Storybook; Light and Dark
+match Storybook. Forced-colours mode's outline isn't drawn.
 
 ## Tokens
 
