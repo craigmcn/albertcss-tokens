@@ -32,7 +32,7 @@ export function Radio({
         aria-invalid={invalid || ariaInvalid || undefined}
         {...rest}
       />
-      {children !== undefined && (
+      {children != null && children !== false && children !== "" && (
         <span className="check__label">{children}</span>
       )}
     </label>

@@ -4,13 +4,15 @@
 import figma from "figma";
 const instance = figma.selectedInstance;
 
-// Escaped so a quote can't break value= or a brace the JSX child.
+// Escaped so a quote can't break value= or a brace or entity the JSX child.
 const raw = instance.getString("Label text");
 const label = raw
+  .replace(/&/g, "&amp;")
   .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
   .replace(/{/g, "&#123;")
   .replace(/}/g, "&#125;");
-const value = raw.replace(/"/g, "&quot;");
+const value = raw.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const size = instance.getEnum("Size", { sm: "sm", base: "base", lg: "lg" });
 // Focus is a CSS state with no prop; error maps to invalid.
 const invalid = instance.getEnum("State", {

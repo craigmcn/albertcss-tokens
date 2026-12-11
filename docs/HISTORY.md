@@ -374,5 +374,9 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   in a row. This time every variable's scopes were compared with the token build's in one
   `use_figma` script instead of reapplied from the list in `DESIGN_PROCESS.md`: a script printed by
   the build, like `figma-styles.js`, would make step 3 of the import one paste.
+- **Review fix:** `:indeterminate` also matches every radio in a group with nothing chosen, so
+  the shared checked fill drew them all as chosen until it was limited to checkboxes. Visual review
+  missed it (`NoneChosen` was never screenshotted); its play test now compares border colours
+  before and after a choice. `indeterminate` is re-applied on every render, since a click clears it.
 - **Code Connect:** Checked maps to `defaultChecked` or `indeterminate`. Radio's snippet carries a
   placeholder `name` and the label as `value`, since Figma draws one radio, not its group.

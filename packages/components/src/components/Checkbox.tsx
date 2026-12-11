@@ -45,9 +45,11 @@ export function Checkbox({
 }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+  // Every render, not only when the prop changes: a click clears the DOM
+  // property, and a controlled parent may keep the prop true.
   useEffect(() => {
     if (inputRef.current) inputRef.current.indeterminate = indeterminate;
-  }, [indeterminate]);
+  });
 
   // The caller's ref and ours both need the input.
   const setRef = useCallback(
@@ -67,7 +69,7 @@ export function Checkbox({
         aria-invalid={invalid || ariaInvalid || undefined}
         {...rest}
       />
-      {children !== undefined && (
+      {children != null && children !== false && children !== "" && (
         <span className="check__label">{children}</span>
       )}
     </label>

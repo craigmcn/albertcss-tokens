@@ -53,8 +53,19 @@ export const Default: Story = {
   },
 };
 
+// No radio may look chosen until one is: :indeterminate matches them all.
 export const NoneChosen: Story = {
   render: (args) => group(args, { chosen: "" }),
+  play: async ({ canvas }) => {
+    const [email, text] = canvas.getAllByRole("radio");
+    // The border, not the fill: a chosen radio's fill is the mark colour.
+    const border = (el: HTMLElement) => getComputedStyle(el).borderTopColor;
+    const empty = border(email);
+    await expect(border(text)).toBe(empty);
+    await userEvent.click(text);
+    await expect(border(text)).not.toBe(empty);
+    await expect(border(email)).toBe(empty);
+  },
 };
 
 export const Small: Story = { args: { size: "sm" } };

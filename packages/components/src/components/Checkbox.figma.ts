@@ -4,10 +4,12 @@
 import figma from "figma";
 const instance = figma.selectedInstance;
 
-// Escaped so a brace or angle bracket can't break the JSX child.
+// Escaped so a brace, angle bracket or entity can't break the JSX child.
 const label = instance
   .getString("Label text")
+  .replace(/&/g, "&amp;")
   .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
   .replace(/{/g, "&#123;")
   .replace(/}/g, "&#125;");
 const size = instance.getEnum("Size", { sm: "sm", base: "base", lg: "lg" });
