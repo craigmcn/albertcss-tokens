@@ -36,7 +36,11 @@ badge in both modes.
 ## States
 
 Badge isn't interactive. Inside a link or button, the parent shows hover and focus, and a
-disabled button's opacity dims the badge with it.
+disabled button's opacity dims the badge with it. Pick a variant that differs from the button's
+hover fill: a `primary` badge in a hovered `primary` button is the same colour and loses its
+shape (`light` works on every filled hover).
+
+Badges don't wrap (`white-space: nowrap`, as in albertcss), so keep labels short.
 
 Button is `inline-flex`, which drops the space between its text and a badge, so give the badge a
 margin there (the `InButton` story), as albertcss's example does with `ms-1`.

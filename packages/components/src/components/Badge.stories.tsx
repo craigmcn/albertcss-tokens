@@ -56,6 +56,7 @@ export const Pill: Story = {
     await expect(parseFloat(getComputedStyle(badge).borderTopLeftRadius)).toBe(
       800,
     );
+    await expect(getComputedStyle(badge).paddingInlineStart).toBe("8.4px");
   },
 };
 
@@ -133,18 +134,24 @@ export const AllVariants: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    // Every variant has its own fill and keeps 14px in body text.
+    // Every variant has its own fill, text unlike its fill, and 14px in body
+    // text; light and dark swap, so their text colours differ too.
     const fills = new Set<string>();
+    const text: Record<string, string> = {};
     for (const v of variants) {
       const [square, pill] = canvas.getAllByText(
         v[0].toUpperCase() + v.slice(1),
       );
-      fills.add(getComputedStyle(square).backgroundColor);
+      const style = getComputedStyle(square);
+      fills.add(style.backgroundColor);
+      text[v] = style.color;
+      await expect(style.color).not.toBe(style.backgroundColor);
       await expect(px(square)).toBe(14);
       await expect(getComputedStyle(pill).backgroundColor).toBe(
         getComputedStyle(square).backgroundColor,
       );
     }
     await expect(fills.size).toBe(variants.length);
+    await expect(text.light).not.toBe(text.dark);
   },
 };

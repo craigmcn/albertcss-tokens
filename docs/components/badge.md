@@ -84,6 +84,10 @@ Not interactive, so only Default applies.
 | Error    | N/A                      | `danger` is a colour, not a state                                     |
 | Loading  | N/A                      |                                                                       |
 
+Inside a button, a badge of the button's own hover colour (a `primary` badge in a `primary`
+button) loses its shape on hover and focus; `light` works on every filled hover. Badges don't
+wrap, as in albertcss, so labels should stay short.
+
 ## Responsive behavior
 
 No change across breakpoints, as in albertcss.
