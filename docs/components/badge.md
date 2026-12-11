@@ -67,7 +67,8 @@ padding already assumes this.
 | `variant` | `default`, `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark` | `default` | `badge--<variant>` |
 | `pill`    | boolean                                                                                    | `false`   | `badge--pill`      |
 
-All badges: `display: inline-block`, `text-align: center`, `vertical-align: baseline`,
+An empty badge isn't drawn (`:empty { display: none }`), so a count of nothing leaves no bare
+chip; albertcss draws one. All badges: `display: inline-block`, `text-align: center`, `vertical-align: baseline`,
 `white-space: nowrap`.
 
 ## States

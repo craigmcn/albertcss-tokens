@@ -40,7 +40,9 @@ disabled button's opacity dims the badge with it. Pick a variant that differs fr
 hover fill: a `primary` badge in a hovered `primary` button is the same colour and loses its
 shape (`light` works on every filled hover).
 
-Badges don't wrap (`white-space: nowrap`, as in albertcss), so keep labels short.
+Badges don't wrap (`white-space: nowrap`, as in albertcss), so keep labels short. An empty badge
+isn't drawn (`:empty`, the `Empty` story), so `<Badge>{count || ""}</Badge>` shows nothing for 0;
+albertcss draws a bare chip there.
 
 Button is `inline-flex`, which drops the space between its text and a badge, so give the badge a
 margin there (the `InButton` story), as albertcss's example does with `ms-1`.

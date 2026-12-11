@@ -24,6 +24,11 @@
   white-space: nowrap;
 }
 
+/* Not in albertcss: an empty badge (a count of nothing) drew a bare chip. */
+.badge:empty {
+  display: none;
+}
+
 .badge--pill {
   border-radius: var(--radius-pill);
   padding-inline: 0.6em;

@@ -390,6 +390,9 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   docs say badges scale with their parent, and only em does. Same 14px in body text.
 - **Forced colours:** the fill disappears, leaving plain text, so an outline (a border would change
   the size) keeps the shape.
+- **Review fixes:** an empty badge isn't drawn (`:empty`, the person's call; albertcss draws a bare
+  chip). Docs say to avoid a badge of a button's own hover colour, which loses its shape, and to
+  keep labels short, since badges don't wrap.
 - **Button drops the space before a badge,** being `inline-flex`; albertcss patches it with `ms-1`.
   The `InButton` story does the same for now; a gap on Button is #115.
 - **Figma:** [Badge](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=122-179),

@@ -82,6 +82,19 @@ export const InHeading: Story = {
   },
 };
 
+// Nothing to show, so nothing is drawn: a count of zero rendered as "".
+export const Empty: Story = {
+  render: (args) => (
+    <p>
+      Unread messages <Badge {...args} data-testid="empty" />
+    </p>
+  ),
+  args: { variant: "danger", pill: true, children: undefined },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByTestId("empty")).not.toBeVisible();
+  },
+};
+
 // A bare count needs words beside it to say what it counts.
 export const Count: Story = {
   render: (args) => (

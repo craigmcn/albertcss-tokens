@@ -49,7 +49,7 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Badge` component (`.badge`, ported from albertcss): nine colour variants (`default`, `primary`,
   `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`) and a `pill` shape, on a
   `<span>`. Its size is `0.875em`, so it grows with a heading (albertcss's is `0.875rem`). An
-  outline keeps its shape in forced-colours mode.
+  outline keeps its shape in forced-colours mode, and an empty badge isn't drawn.
 - `color.semantic.badge.<variant>.bg` and `.text` for the nine Badge variants, with dark-mode
   pairs.
 - `color.semantic.input.checked` (`primary`, `dark-mode.primary` in dark mode) and
