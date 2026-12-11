@@ -380,3 +380,20 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   checked radio's border, without clicking one, so the story stays unchosen. `indeterminate` is re-applied on every render, since a click clears it.
 - **Code Connect:** Checked maps to `defaultChecked` or `indeterminate`. Radio's snippet carries a
   placeholder `name` and the label as `value`, since Figma draws one radio, not its group.
+
+## 2026-12-11: Badge (#114)
+
+- **18 new tokens,** `semantic.badge.<variant>.bg` and `.text`, Card's and Alert's per-component
+  pattern. All nine pairs are over 6.4:1 in both modes. albertcss's dark mode swaps white and black,
+  so text on a fill is #222 there and `light` and `dark` trade places.
+- **`0.875em`, not albertcss's `0.875rem`,** the person's call at the contract: albertcss's own
+  docs say badges scale with their parent, and only em does. Same 14px in body text.
+- **Forced colours:** the fill disappears, leaving plain text, so an outline (a border would change
+  the size) keeps the shape.
+- **Button drops the space before a badge,** being `inline-flex`; albertcss patches it with `ms-1`.
+  The `InButton` story does the same for now; a gap on Button is #115.
+- **Figma:** [Badge](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=122-179),
+  Variant × Shape, 18 variants built from one function. 198/198 checks by name. The audit first
+  failed every font weight: a text node's bindings are lists, so the check read the wrong shape.
+  The import dropped the same 19 stroke scopes again; one script comparing every variable with
+  the build fixed them, as #113 proposes to keep.

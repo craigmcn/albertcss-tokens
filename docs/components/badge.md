@@ -104,7 +104,12 @@ No change across breakpoints, as in albertcss.
 
 ## Using outside React
 
-Filled in once built.
+`Badge.tsx` is a thin wrapper. All styling lives in plain `Badge.css`, loaded after `tokens.css`:
+
+- `badge` always; it is the default variant, so `badge--default` has no rule.
+- `badge--primary`, `--secondary`, `--success`, `--danger`, `--warning`, `--info`, `--light` and
+  `--dark`, and `badge--pill`. albertcss's class names are the same.
+- `color-scheme: light dark` on `:root`, so `light-dark()` follows the user's mode.
 
 ## Out of scope for this pass
 
