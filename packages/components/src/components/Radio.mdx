@@ -1,0 +1,82 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as RadioStories from "./Radio.stories";
+
+<Meta of={RadioStories} />
+
+# Radio
+
+A radio button and its label text in one `<label>`. It shares [Checkbox](?path=/docs/components-checkbox--docs)'s
+layout, sizes, states, tokens and `check-group` class; this page lists the differences.
+
+**View in Figma**: the Radio component set isn't built yet.
+
+<Canvas of={RadioStories.AllStates} />
+
+## Props
+
+<Controls of={RadioStories.Default} />
+
+## Variants and options
+
+| Prop      | Values             | Default | Tokens                                                    |
+| --------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*` on the label; the circle is 1em             |
+| `invalid` | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+
+`children`, `className` and the other props work as Checkbox's. There's no `indeterminate`.
+`name` is what makes radios one group, so give every radio in a group the same one.
+
+The circle (`radius.circle`) has Checkbox's border and fill. Checked, its border and a 0.5em dot
+are `semantic.input.checked`, with `semantic.input.checkedMark` between them.
+
+## States
+
+Checkbox's, without indeterminate: checked, keyboard focus ring, invalid (border, danger ring)
+and disabled (50% opacity). `Default` tests that clicking another option's text moves the
+choice; `KeyboardAndFocus` that Tab enters at the chosen radio with the ring and an arrow key moves
+the choice; `Invalid` that every radio has `aria-invalid` and a required group with none chosen is
+`valueMissing`.
+
+## Accessibility
+
+- **Group**: always a `<fieldset class="check-group">` with `<Label as="legend">`; the legend is
+  the question the options answer.
+- **Keyboard**: native. Tab enters the group at the chosen radio (the first, if none is chosen),
+  and arrow keys move the choice.
+- **Error**: set `invalid` on every radio of the group.
+- **Contrast and forced colours**: as Checkbox. axe passes on every story in Light and Dark.
+
+## Using outside React
+
+Load `tokens.css`, `Checkbox.css` and `Radio.css`, in that order:
+
+```html
+<fieldset class="check-group check-group--inline">
+  <legend class="label">Contact me by</legend>
+  <label class="check">
+    <input
+      class="check__input"
+      type="radio"
+      name="contact"
+      value="email"
+      checked
+    />
+    <span class="check__label">Email</span>
+  </label>
+  <label class="check">
+    <input class="check__input" type="radio" name="contact" value="post" />
+    <span class="check__label">Post</span>
+  </label>
+</fieldset>
+```
+
+albertcss's `<div class="form__check"><input type="radio"></div>` maps to the `check` label.
+
+## Out of scope for this pass
+
+- Radios styled as buttons: Button group
+- Group error text and a required marker: the Form field molecule
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #110.

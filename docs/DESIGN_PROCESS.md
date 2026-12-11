@@ -59,7 +59,7 @@ each new component rather than pre-building semantic tokens speculatively.
    reorder modes.
 3. Then reapply the scopes the import loses (after a re-import too), with `use_figma` or a plugin: palette colours to `[]`
    (hidden; an empty list imports as all scopes), `*border` to `STROKE_COLOR` and `focusRing` to
-   `STROKE_COLOR` + `EFFECT_COLOR` (the import drops `STROKE_COLOR`). Fills, text, effects and the
+   `STROKE_COLOR` + `EFFECT_COLOR`, and `input.checked` and `checkedMark` to fills + `STROKE_COLOR` (the import drops `STROKE_COLOR`). Fills, text, effects and the
    dimension scopes import correctly.
 4. Then update the text and effect styles: `node packages/tokens/scripts/figma-styles.js` prints a
    `use_figma` script built from `dist/figma/styles.json`, which an agent runs on the library. It
