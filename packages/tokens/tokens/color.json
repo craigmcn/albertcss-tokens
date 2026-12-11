@@ -498,6 +498,44 @@
         "errorBorder": { "$type": "color", "$value": "{color.red}" },
         "checked": { "$type": "color", "$value": "{color.primary}" },
         "checkedMark": { "$type": "color", "$value": "{color.white}" }
+      },
+      "badge": {
+        "default": {
+          "bg": { "$type": "color", "$value": "{color.grey.700}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "primary": {
+          "bg": { "$type": "color", "$value": "{color.primary}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "secondary": {
+          "bg": { "$type": "color", "$value": "{color.secondary}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "success": {
+          "bg": { "$type": "color", "$value": "{color.green}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "danger": {
+          "bg": { "$type": "color", "$value": "{color.red}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "warning": {
+          "bg": { "$type": "color", "$value": "{color.warning}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "info": {
+          "bg": { "$type": "color", "$value": "{color.info}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        },
+        "light": {
+          "bg": { "$type": "color", "$value": "{color.silver}" },
+          "text": { "$type": "color", "$value": "{color.black}" }
+        },
+        "dark": {
+          "bg": { "$type": "color", "$value": "{color.grey.900}" },
+          "text": { "$type": "color", "$value": "{color.white}" }
+        }
       }
     },
     "dark-mode": {
@@ -916,6 +954,44 @@
             "$value": "{color.dark-mode.primary}"
           },
           "checkedMark": { "$type": "color", "$value": "{color.black}" }
+        },
+        "badge": {
+          "default": {
+            "bg": { "$type": "color", "$value": "{color.grey.200}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "primary": {
+            "bg": { "$type": "color", "$value": "{color.dark-mode.primary}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "secondary": {
+            "bg": { "$type": "color", "$value": "{color.dark-mode.secondary}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "success": {
+            "bg": { "$type": "color", "$value": "{color.dark-mode.green}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "danger": {
+            "bg": { "$type": "color", "$value": "{color.dark-mode.red}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "warning": {
+            "bg": { "$type": "color", "$value": "{color.dark-mode.warning}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "info": {
+            "bg": { "$type": "color", "$value": "{color.dark-mode.info}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          },
+          "light": {
+            "bg": { "$type": "color", "$value": "{color.grey.900}" },
+            "text": { "$type": "color", "$value": "{color.white}" }
+          },
+          "dark": {
+            "bg": { "$type": "color", "$value": "{color.silver}" },
+            "text": { "$type": "color", "$value": "{color.black}" }
+          }
         }
       }
     }
