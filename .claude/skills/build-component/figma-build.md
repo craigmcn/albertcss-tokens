@@ -302,6 +302,10 @@ for (const node of [set, ...set.findAll(() => true)])
 return stale; // what was rebound; run again and it should be empty
 ```
 
+A text node's `boundVariables` for a text property (`fontSize`, `fontWeight`) is a list, one
+alias per styled range, not a single alias: read `[0].id`, or every entry, or a bound weight
+audits as unbound (Badge did).
+
 ## 5. Review frame, one column per mode
 
 Instances of the variants that match the main stories, in a Light column and a Dark column. Setting
