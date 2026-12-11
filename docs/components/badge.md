@@ -89,7 +89,8 @@ No change across breakpoints, as in albertcss.
   the app's `aria-live` region, not the badge's.
 - **Contrast requirements**: every pair above is over 4.5:1 (AA for normal text; the lowest is
   `default` in light mode, 6.45:1). The fill against the page needn't reach 3:1: the text, not the
-  shape, carries the information, so `light` on white (1.19:1) is fine. Checked with axe on every
+  shape, carries the information, so `light` on white (1.19:1) is fine. Forced-colours mode removes
+  the fill, so an outline (not a border, which would change the size) keeps the badge's shape. Checked with axe on every
   story in Light and Dark once built.
 - **Keyboard interaction**: none.
 

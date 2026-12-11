@@ -1,0 +1,88 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as BadgeStories from "./Badge.stories";
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+A short label or count on a coloured fill, ported from albertcss's `.badge` (`_badges.scss`).
+
+<Canvas of={BadgeStories.AllVariants} />
+
+## Props
+
+<Controls of={BadgeStories.Default} />
+
+Every other prop goes to the `<span>`.
+
+## Variants and options
+
+| Prop      | Values                                                                                     | Default   | Tokens                                       |
+| --------- | ------------------------------------------------------------------------------------------ | --------- | -------------------------------------------- |
+| `variant` | `default`, `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark` | `default` | `color.semantic.badge.<variant>.bg`, `.text` |
+| `pill`    | boolean                                                                                    | `false`   | `radius.pill`, and 0.6em inline padding      |
+
+Every badge is semibold (`font.weight.semibold`) with `radius.md` corners. Its size is `0.875em`
+of the text around it, so it's 14px in body text and grows in a heading (the `InHeading` story).
+albertcss uses `0.875rem`, which doesn't scale. Padding (`0.25em 0.5em`) and line height (`1`)
+are albertcss's em-based literals.
+
+In dark mode, text on a fill turns #222, and `light` and `dark` swap, so `light` stays the quiet
+badge in both modes.
+
+## States
+
+Badge isn't interactive. Inside a link or button, the parent shows hover and focus, and a
+disabled button's opacity dims the badge with it.
+
+Button is `inline-flex`, which drops the space between its text and a badge, so give the badge a
+margin there (the `InButton` story), as albertcss's example does with `ms-1`.
+
+## Responsive behavior
+
+No change across breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Focus order**: not focusable.
+- **ARIA role**: none, a plain `<span>` read in place. Put a bare count next to words that say
+  what it counts (the `Count` story), or add visually hidden text. Don't let colour alone carry
+  the meaning: a `danger` badge still needs words. A count that changes live belongs in the app's
+  own `aria-live` region.
+- **Contrast requirements**: every variant's text is over 4.5:1 on its fill, in both modes (the
+  lowest, `default` in light mode, is 6.45:1). axe passes on every story in Light and Dark. In
+  forced-colours mode the fill is removed, so an outline keeps the badge's shape.
+- **Keyboard interaction**: none.
+
+## Using outside React
+
+`Badge.tsx` renders `<span class="badge …">`. All styling lives in plain `Badge.css`:
+
+1. Load both stylesheets, in this order, with `color-scheme: light dark` on `:root` so
+   `light-dark()` follows the user's mode:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Badge.css" />
+   ```
+2. Apply the classes:
+
+   ```html
+   <span class="badge badge--primary">New</span>
+   <p>Unread messages <span class="badge badge--danger badge--pill">4</span></p>
+   ```
+
+   - Base class: `badge` (always). It is the default variant, so `badge--default` has no rule.
+   - `badge--{primary|secondary|success|danger|warning|info|light|dark}`
+   - `badge--pill` for rounded ends.
+
+albertcss markup uses the same class names.
+
+## Out of scope for this pass
+
+- Sizes: the em-based size follows the parent instead
+- A dismiss button or icon slot: a removable chip is a separate molecule if it's ever needed
+- A notification dot over an icon or avatar's corner
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #114.
