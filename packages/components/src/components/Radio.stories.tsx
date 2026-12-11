@@ -54,17 +54,24 @@ export const Default: Story = {
 };
 
 // No radio may look chosen until one is: :indeterminate matches them all.
+// A throwaway checked radio gives the chosen border, so the story stays unchosen.
 export const NoneChosen: Story = {
   render: (args) => group(args, { chosen: "" }),
-  play: async ({ canvas }) => {
-    const [email, text] = canvas.getAllByRole("radio");
-    // The border, not the fill: a chosen radio's fill is the mark colour.
-    const border = (el: HTMLElement) => getComputedStyle(el).borderTopColor;
-    const empty = border(email);
-    await expect(border(text)).toBe(empty);
-    await userEvent.click(text);
-    await expect(border(text)).not.toBe(empty);
-    await expect(border(email)).toBe(empty);
+  play: async ({ canvas, canvasElement }) => {
+    const chosen = Object.assign(document.createElement("input"), {
+      type: "radio",
+      className: "check__input",
+      checked: true,
+    });
+    canvasElement.append(chosen);
+    const chosenBorder = getComputedStyle(chosen).borderTopColor;
+    chosen.remove();
+    for (const radio of canvas.getAllByRole("radio")) {
+      await expect(radio).not.toBeChecked();
+      await expect(getComputedStyle(radio).borderTopColor).not.toBe(
+        chosenBorder,
+      );
+    }
   },
 };
 
