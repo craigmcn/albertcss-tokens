@@ -245,7 +245,7 @@ Card have been reworked: #60, #61). Atoms and Molecules both appear under "Compo
 
 | Level     | Components                                                                                                                                          |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Atoms     | Button ✅, Badge, Link, Icon wrapper, Image, Heading/Text ✅, Label ✅, Input ✅, Textarea ✅, Select ✅, Checkbox, Radio, Switch (new, #111)       |
+| Atoms     | Button ✅, Badge, Link, Icon wrapper, Image, Heading/Text ✅, Label ✅, Input ✅, Textarea ✅, Select ✅, Checkbox ✅, Radio ✅, Switch (new, #111) |
 | Molecules | Alert ✅, Card ✅, Button group, Form field (label, control, help text, error), Tooltip, Popover, Dropdown, Tab list, Accordion item, List variants |
 | Organisms | Navigation/header, Toolbar, Menu toggle, Modal, Table, Tabs, Accordion, Form layouts                                                                |
 | Templates | Container, Main, Sections, Sidebar layout, Header layout                                                                                            |

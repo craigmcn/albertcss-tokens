@@ -42,6 +42,13 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   classes), with its own caret in the text colour (`appearance: none`), Input's height at every
   size, and a `placeholder` prop that adds a disabled empty first option shown muted. It takes a
   `ref`; `multiple` gives a list box with no caret.
+- `Checkbox` and `Radio` components (`.check`, drawn with `appearance: none`): a 1em box with a
+  tick, an indeterminate bar (`indeterminate` prop) or a dot, `sm`/`base`/`lg` sizes, an `invalid`
+  state that sets `aria-invalid`, a keyboard-only focus ring, and the native control back in
+  forced-colours mode. The label wraps the input, so clicking the text toggles it. Checkbox takes a
+  `ref`. A `check-group` class stacks a fieldset's controls (`check-group--inline` for a row).
+- `color.semantic.input.checked` (`primary`, `dark-mode.primary` in dark mode) and
+  `color.semantic.input.checkedMark` (white, `black` in dark mode), the checked fill and the mark on it.
 - `color.semantic.input.border` (`grey.600`, `grey.300` in dark mode: 3:1 against the page, which
   `semantic.border.default` isn't), `color.semantic.input.errorBorder` and the shared
   `color.semantic.focusRing.primary`.
@@ -73,6 +80,7 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   so the close button stays aligned with the first line.
 - Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
   only: a mouse click no longer leaves a ring or a sticky fill.
+- Label's `Legend` story uses real checkboxes in a `check-group` fieldset.
 
 ### Fixed
 

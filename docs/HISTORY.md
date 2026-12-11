@@ -351,3 +351,28 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   was cloned from Input's set rather than built: cloning a whole component set keeps its property
   references (cloning a variant drops them). Changes: fixed heights, top alignment, and text
   `maxLines` 3 (Input truncates to 1). 564/564 checks by name. No variable import was needed.
+
+## 2026-12-11: Checkbox and Radio (#109, #110)
+
+- **One PR for both:** they share a label, sizes, states and CSS (`.check`, `Checkbox.css`), and
+  Radio adds only its circle and dot (`Radio.css`). `checkLabelClass` is exported so the two can't
+  drift apart. Switch (#111) was added to the roadmap at the same time, to build on Checkbox later.
+- **Drawn, not native:** `appearance: none` with a 1em box; `::before` draws the tick (a clip-path
+  polygon), the indeterminate bar and the dot, so they take the token colours in both modes. In
+  forced-colours mode the native control comes back (`appearance: auto`), with `!important` on
+  `content: none` because Radio.css's dot rule loads later at the same specificity.
+- **Two new tokens:** `input.checked` (primary) and `input.checkedMark` (white, #222 in dark mode),
+  7.1 and 7.0:1. The scope rule in `figma-export.js` needed them too, or the build failed.
+- **Label width:** the label first spanned its container, so a click in empty space to the right
+  of the text toggled the box. It's `width: fit-content` now; long labels still wrap.
+- **Error focus added as a state,** as Input and Select have, so 45 and 30 variants, not the 36 and
+  24 the contract planned.
+- **Figma:** [Checkbox](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=113-301)
+  and [Radio](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=113-438),
+  1230/1230 checks by name, no stale paints; heights 21, 24 and 30px match Storybook. The import
+  dropped `STROKE_COLOR` from 19 variables (every focus ring, and the two new ones), the third time
+  in a row. This time every variable's scopes were compared with the token build's in one
+  `use_figma` script instead of reapplied from the list in `DESIGN_PROCESS.md`: a script printed by
+  the build, like `figma-styles.js`, would make step 3 of the import one paste.
+- **Code Connect:** Checked maps to `defaultChecked` or `indeterminate`. Radio's snippet carries a
+  placeholder `name` and the label as `value`, since Figma draws one radio, not its group.
