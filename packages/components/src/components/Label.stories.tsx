@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent } from "storybook/test";
+import { Checkbox } from "./Checkbox";
 import { Input } from "./Input";
 import { Label } from "./Label";
 
@@ -53,18 +54,17 @@ export const InheritsSize: Story = {
   args: { htmlFor: "label-inherit" },
 };
 
-// The fieldset reset belongs to the Checkbox and Radio groups (out of scope
-// here), so it's inline.
+// A legend names a group of checkboxes; check-group resets the fieldset.
 export const Legend: Story = {
   render: (args) => (
-    <fieldset style={{ border: "none", margin: 0, padding: 0 }}>
+    <fieldset className="check-group">
       <Label {...args} as="legend">
         Notify me by
       </Label>
       {["Email", "Text message"].map((option) => (
-        <label key={option} style={{ display: "block" }}>
-          <input type="checkbox" name="notify" /> {option}
-        </label>
+        <Checkbox key={option} name="notify" value={option}>
+          {option}
+        </Checkbox>
       ))}
     </fieldset>
   ),

@@ -245,7 +245,7 @@ Card have been reworked: #60, #61). Atoms and Molecules both appear under "Compo
 
 | Level     | Components                                                                                                                                          |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Atoms     | Button ✅, Badge, Link, Icon wrapper, Image, Heading/Text ✅, Label ✅, Input ✅, Textarea ✅, Select ✅, Checkbox, Radio                           |
+| Atoms     | Button ✅, Badge, Link, Icon wrapper, Image, Heading/Text ✅, Label ✅, Input ✅, Textarea ✅, Select ✅, Checkbox ✅, Radio ✅, Switch (new, #111) |
 | Molecules | Alert ✅, Card ✅, Button group, Form field (label, control, help text, error), Tooltip, Popover, Dropdown, Tab list, Accordion item, List variants |
 | Organisms | Navigation/header, Toolbar, Menu toggle, Modal, Table, Tabs, Accordion, Form layouts                                                                |
 | Templates | Container, Main, Sections, Sidebar layout, Header layout                                                                                            |
@@ -254,7 +254,7 @@ Card have been reworked: #60, #61). Atoms and Molecules both appear under "Compo
 Batches, ordered so dependencies come first:
 
 1. Atoms: form controls, badge, text
-2. Static molecules: button group, form field, lists
+2. Static molecules: button group, form field, lists; and Switch (#111), built on Checkbox
 3. Overlay molecules: tooltip, popover, dropdown (native Popover API, decision 4)
 4. Organisms: modal, tabs, accordion, table, navigation
 5. Templates and the kitchen-sink page

@@ -1,0 +1,26 @@
+/*
+ * Radio's differences from the shared check in Checkbox.css: a circle, and a
+ * dot for checked. See docs/components/radio.md.
+ */
+.check__input[type="radio"] {
+  border-radius: var(--radius-circle);
+}
+
+/* The gap around the dot is the mark colour; the border and dot are the fill. */
+.check__input[type="radio"]:checked {
+  background-color: light-dark(
+    var(--color-semantic-input-checked-mark),
+    var(--color-dark-mode-semantic-input-checked-mark)
+  );
+}
+
+.check__input[type="radio"]:checked::before {
+  background-color: light-dark(
+    var(--color-semantic-input-checked),
+    var(--color-dark-mode-semantic-input-checked)
+  );
+  border-radius: var(--radius-circle);
+  content: "";
+  height: 0.5em;
+  width: 0.5em;
+}

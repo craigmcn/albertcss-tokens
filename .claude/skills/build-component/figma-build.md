@@ -160,6 +160,11 @@ Label's sm and lg text stayed at the 24px it was resized to (28 and 32px tall, n
 Font weight binds like size: `text.setBoundVariable("fontWeight", v)` on a node or a text style,
 after setting a `fontName` whose style matches the weight.
 
+A percentage radius can't be bound: `radius.circle` is `50%` and Figma radii are pixels only, so a
+round control (Radio) sets half its size as a literal and says so in the description. A mark drawn
+inside a bordered box (Checkbox's tick) sits in a `clipsContent` frame with an `INSIDE` stroke, so
+the box stays 1em with its border inside it, as CSS `border-box` sizing has it.
+
 A failed `use_figma` call rolled back completely in this file, so a fixed retry was safe. Still run
 a read-only check of the page before retrying, in case it didn't.
 

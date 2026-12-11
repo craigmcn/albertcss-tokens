@@ -1,0 +1,110 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as CheckboxStories from "./Checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+A checkbox and its label text in one `<label>`, so the text names the box and clicking it toggles
+the box. albertcss leaves checkboxes native; this one draws the box (`appearance: none`) so it
+looks the same in every browser, follows the theme and shows the error state on its border.
+Radio shares the layout, tokens and states.
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=113-301)**: the Checkbox component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
+
+<Canvas of={CheckboxStories.AllStates} />
+
+## Props
+
+<Controls of={CheckboxStories.Default} />
+
+## Variants and options
+
+| Prop            | Values             | Default | Tokens                                                    |
+| --------------- | ------------------ | ------- | --------------------------------------------------------- |
+| `size`          | `sm`, `base`, `lg` | `base`  | `font.size.*` on the label; the box is 1em                |
+| `invalid`       | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+| `indeterminate` | boolean            | `false` | As checked, with a bar instead of the tick                |
+
+`children` is the label text. `className` goes on the label; every other prop (`checked`,
+`defaultChecked`, `onChange`, `name`, `value`, `required`, `disabled`, `ref`) goes to the
+`<input>`. `indeterminate` is a DOM property with no attribute, so the component sets it after
+render; a click clears it, as in the browser.
+
+The box is 1em square with a `border.width.base` border in `semantic.input.border`, `radius.md`
+corners and a `semantic.surface.default` fill, centred on the first line of text with 0.5em
+before the text. A long label wraps beside the box, not under it (the `LongLabel` story).
+Checked, it fills and outlines in `semantic.input.checked` with a tick in
+`semantic.input.checkedMark`. In right-to-left text the box moves to the right.
+
+## States
+
+| State         | Visual                                                           |
+| ------------- | ---------------------------------------------------------------- |
+| Checked       | `semantic.input.checked` fill and border, `checkedMark` tick     |
+| Indeterminate | As checked, with a bar                                           |
+| Focus         | 0.2rem `semantic.focusRing.primary` ring, keyboard focus only    |
+| Invalid       | `semantic.input.errorBorder` border, checked or not; danger ring |
+| Disabled      | 50% opacity on the box and text, `not-allowed` cursor            |
+
+No hover or active state, as the other form controls. `Default` tests that clicking the text
+toggles the box; `Indeterminate` that the property is set and a click clears it;
+`KeyboardAndFocus` that Tab shows the ring and Space toggles; `InvalidChecked` that `invalid`
+wins over a forwarded `aria-invalid={false}`; `AllSizes` that the box is 14, 16 and 20px.
+
+## Groups
+
+Put checkboxes that answer one question in a `<fieldset class="check-group">` with
+`<Label as="legend">`. The class removes the fieldset's border, margin and padding and stacks the
+options 0.5rem (`spacing.2`) apart; add `check-group--inline` for a wrapping row, 1rem
+(`spacing.4`) apart (the `Group` and `InlineGroup` stories). Error and help text for a group
+belong to Form field.
+
+## Accessibility
+
+- **Name**: the label text. With no `children`, pass `aria-label`.
+- **Keyboard**: native. Space toggles; screen readers announce checked, unchecked and mixed.
+- **Contrast**: the mark on the fill is 7.1:1 (Light) and 7.0:1 (Dark); the unchecked border
+  4.8:1 and 7.3:1. axe passes on every story in Light and Dark.
+- **Forced colours**: the drawn colours would be replaced, so the native checkbox comes back.
+- **Error**: `invalid` sets `aria-invalid="true"`. Point `aria-describedby` at the message.
+
+## Using outside React
+
+Load `tokens.css` and `Checkbox.css`, with `color-scheme: light dark` on `:root`:
+
+```html
+<fieldset class="check-group">
+  <legend class="label">Languages you use</legend>
+  <label class="check">
+    <input class="check__input" type="checkbox" name="languages" value="Ada" />
+    <span class="check__label">Ada</span>
+  </label>
+  <label class="check check--lg">
+    <input
+      class="check__input"
+      type="checkbox"
+      name="languages"
+      value="Lisp"
+      checked
+    />
+    <span class="check__label">Lisp</span>
+  </label>
+</fieldset>
+```
+
+- Classes: `check` on the label, `check__input` on the input, plus `check--sm` or `check--lg`.
+- States are native: `checked`, `disabled`, `aria-invalid="true"`. Indeterminate is
+  `input.indeterminate = true` from script.
+- albertcss's `<div class="form__check">` maps to the `check` label.
+
+## Out of scope for this pass
+
+- A switch: Switch (#111)
+- Checkboxes styled as buttons: Button group
+- Group error and help text, and a React group: the Form field molecule
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #109.

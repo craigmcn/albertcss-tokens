@@ -495,7 +495,9 @@
       },
       "input": {
         "border": { "$type": "color", "$value": "{color.grey.600}" },
-        "errorBorder": { "$type": "color", "$value": "{color.red}" }
+        "errorBorder": { "$type": "color", "$value": "{color.red}" },
+        "checked": { "$type": "color", "$value": "{color.primary}" },
+        "checkedMark": { "$type": "color", "$value": "{color.white}" }
       }
     },
     "dark-mode": {
@@ -905,7 +907,15 @@
         },
         "input": {
           "border": { "$type": "color", "$value": "{color.grey.300}" },
-          "errorBorder": { "$type": "color", "$value": "{color.dark-mode.red}" }
+          "errorBorder": {
+            "$type": "color",
+            "$value": "{color.dark-mode.red}"
+          },
+          "checked": {
+            "$type": "color",
+            "$value": "{color.dark-mode.primary}"
+          },
+          "checkedMark": { "$type": "color", "$value": "{color.black}" }
         }
       }
     }

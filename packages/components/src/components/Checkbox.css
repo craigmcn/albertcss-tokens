@@ -1,0 +1,145 @@
+/*
+ * The shared check layout (Checkbox and Radio) and the checkbox box. albertcss
+ * leaves these native; see docs/components/checkbox.md for why they're drawn.
+ */
+.check {
+  align-items: flex-start;
+  color: light-dark(
+    var(--color-semantic-text-default),
+    var(--color-dark-mode-semantic-text-default)
+  );
+  cursor: pointer;
+  display: flex;
+  gap: 0.5em;
+  /* Explicit, so the box's offset below centres it on the first line. */
+  line-height: var(--font-line-height-base);
+  /* Only the text is clickable, not the empty line after it; long text still wraps. */
+  width: fit-content;
+}
+
+.check--sm {
+  font-size: var(--font-size-sm);
+}
+
+.check--lg {
+  font-size: var(--font-size-lg);
+}
+
+.check__input {
+  /* Native boxes differ by browser and can't take a border colour. */
+  appearance: none;
+  background-color: light-dark(
+    var(--color-semantic-surface-default),
+    var(--color-dark-mode-semantic-surface-default)
+  );
+  border: var(--border-width-base) solid
+    light-dark(
+      var(--color-semantic-input-border),
+      var(--color-dark-mode-semantic-input-border)
+    );
+  border-radius: var(--radius-md);
+  box-sizing: border-box;
+  cursor: inherit;
+  display: grid;
+  flex: none;
+  font: inherit;
+  height: 1em;
+  margin: calc((var(--font-line-height-base) - 1) * 0.5em) 0 0;
+  place-content: center;
+  width: 1em;
+}
+
+/* Typed: a radio is :indeterminate too, whenever its group has nothing chosen. */
+.check__input:checked,
+.check__input[type="checkbox"]:indeterminate {
+  background-color: light-dark(
+    var(--color-semantic-input-checked),
+    var(--color-dark-mode-semantic-input-checked)
+  );
+  border-color: light-dark(
+    var(--color-semantic-input-checked),
+    var(--color-dark-mode-semantic-input-checked)
+  );
+}
+
+/* The tick, a clipped square in the mark colour (an SVG can't read a token). */
+.check__input[type="checkbox"]:checked::before,
+.check__input[type="checkbox"]:indeterminate::before {
+  background-color: light-dark(
+    var(--color-semantic-input-checked-mark),
+    var(--color-dark-mode-semantic-input-checked-mark)
+  );
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  content: "";
+  height: 0.625em;
+  width: 0.625em;
+}
+
+/* After :checked, so it wins when both match, as the browser shows it. */
+.check__input[type="checkbox"]:indeterminate::before {
+  clip-path: none;
+  height: 0.125em;
+  width: 0.5em;
+}
+
+/* :focus-visible, as a button: a click shouldn't ring it, a Tab should. */
+.check__input:focus-visible {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-focus-ring-primary),
+      var(--color-dark-mode-semantic-focus-ring-primary)
+    );
+  /* Invisible normally; forced-colors mode drops box-shadow but paints this. */
+  outline: 2px solid transparent;
+}
+
+/* After the checked rule, so the error shows on a checked box's border too. */
+.check__input[aria-invalid="true"] {
+  border-color: light-dark(
+    var(--color-semantic-input-error-border),
+    var(--color-dark-mode-semantic-input-error-border)
+  );
+}
+
+.check__input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 0.2rem
+    light-dark(
+      var(--color-semantic-focus-ring-danger),
+      var(--color-dark-mode-semantic-focus-ring-danger)
+    );
+}
+
+/* On the label, so the text dims with the box, as Input's opacity does. */
+.check:has(> .check__input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Forced colours replace the drawn colours, which would hide the state, so
+ * the native control comes back, as Select's arrow does. */
+@media (forced-colors: active) {
+  .check__input {
+    appearance: auto;
+  }
+
+  /* !important: Radio.css loads later with an equally specific dot rule. */
+  .check__input::before {
+    content: none !important;
+  }
+}
+
+/* A fieldset of checks: no fieldset chrome, options stacked or in a row. */
+.check-group {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}
+
+.check-group--inline {
+  column-gap: var(--spacing-4);
+  flex-flow: row wrap;
+}

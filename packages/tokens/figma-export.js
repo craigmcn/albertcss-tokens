@@ -37,6 +37,9 @@ function colorScopes(path) {
   if (/text$/i.test(role)) return ["TEXT_FILL"];
   if (/border$/i.test(role)) return ["STROKE_COLOR"];
   if (role === "focusRing") return ["STROKE_COLOR", "EFFECT_COLOR"];
+  // A checked control fills and outlines its box (and Radio its ring) in these.
+  if (role === "checked" || role === "checkedMark")
+    return ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"];
   throw new Error(`No Figma scope for ${path.join(".")}`);
 }
 
