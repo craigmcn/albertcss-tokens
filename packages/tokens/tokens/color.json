@@ -499,6 +499,25 @@
         "checked": { "$type": "color", "$value": "{color.primary}" },
         "checkedMark": { "$type": "color", "$value": "{color.white}" }
       },
+      "link": {
+        "text": { "$type": "color", "$value": "{color.primary}" },
+        "hoverText": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0, 0.2157, 0.3608],
+            "hex": "#00375c"
+          }
+        },
+        "visitedText": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [0, 0.451, 0.7608],
+            "hex": "#0073c2"
+          }
+        }
+      },
       "badge": {
         "default": {
           "bg": { "$type": "color", "$value": "{color.grey.700}" },
@@ -954,6 +973,25 @@
             "$value": "{color.dark-mode.primary}"
           },
           "checkedMark": { "$type": "color", "$value": "{color.black}" }
+        },
+        "link": {
+          "text": { "$type": "color", "$value": "{color.dark-mode.primary}" },
+          "hoverText": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.0627, 0.6118, 0.9725],
+              "hex": "#109cf8"
+            }
+          },
+          "visitedText": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [0.4549, 0.7725, 0.9843],
+              "hex": "#74c5fb"
+            }
+          }
         },
         "badge": {
           "default": {
