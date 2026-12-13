@@ -16,7 +16,11 @@ same tokens as the code below.
 
 <Controls of={LinkStories.Default} />
 
-Every other prop goes to the `<a>`, so give it an `href`.
+`href` is required: an anchor without one isn't focusable and has no link role. Every other prop
+goes to the `<a>`.
+
+The underline is set (`text-decoration-line`), not left to the browser, so a reset's bare `a` rule
+can't remove it (the `WithReset` story).
 
 ## Variants and options
 
@@ -92,6 +96,8 @@ A router's own link component takes the same classes, so it needs no wrapper:
 ## Out of scope for this pass
 
 - Styling bare `a` elements globally: the global stylesheet's job (#68)
+- Links inside an Alert: Alert styles a plain `<a>` itself. A `Link` there takes Alert's colour
+  until visited or hovered, then the link colours, so use a plain `<a>` until Alert adopts Link
 - A link that looks like a button (#118)
 - An external-link icon: waits for the Icon wrapper (#119)
 - Nav, tab and dropdown links: their own components later

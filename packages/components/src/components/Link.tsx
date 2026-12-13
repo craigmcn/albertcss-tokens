@@ -3,7 +3,9 @@ import "./Link.css";
 
 export type LinkVariant = "default" | "inherit";
 
-export interface LinkProps extends ComponentProps<"a"> {
+// href is required: an anchor without one isn't focusable and has no link role.
+export interface LinkProps extends Omit<ComponentProps<"a">, "href"> {
+  href: string;
   /** `inherit` takes the parent's colour with no underline until hover: for a link that is a whole heading. */
   variant?: LinkVariant;
   /** Keep the unvisited colour once visited, for navigation links. */

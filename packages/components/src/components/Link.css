@@ -1,7 +1,8 @@
 /*
  * Ported from albertcss's `a` rules in _base.scss; see docs/components/link.md.
  * Rules run link, visited, hover, active so hover wins on a visited link too
- * (albertcss's order let :visited win). The underline is the browser's own.
+ * (albertcss's order let :visited win). Plain classes, not :where(), so a
+ * reset's bare `a` rule can't take the colour or underline away.
  */
 .link {
   /* Only seen on the focus ring. Clone gives each line of a wrapped link its
@@ -13,6 +14,9 @@
     var(--color-semantic-link-text),
     var(--color-dark-mode-semantic-link-text)
   );
+  /* Set, not left to the browser: colour alone is ~2.2:1 against body text,
+   * so a reset that drops the underline would fail WCAG 1.4.1. */
+  text-decoration-line: underline;
 }
 
 .link:visited {
@@ -33,10 +37,14 @@
 
 /* albertcss's link in a heading: only safe where the whole line is the link,
  * since its colour alone doesn't set it apart from text. */
-.link--inherit,
+.link--inherit {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+/* Colour only: browsers ignore every other property in a :visited rule. */
 .link--inherit:visited {
   color: inherit;
-  text-decoration: none;
 }
 
 .link:hover,
@@ -49,7 +57,7 @@
 
 .link--inherit:hover,
 .link--inherit:active {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .link:focus-visible {

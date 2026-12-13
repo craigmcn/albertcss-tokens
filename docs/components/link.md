@@ -39,17 +39,18 @@ they are hex literals, as Button's hover borders are. The `Text` suffix, as in B
 The page is `semantic.surface.default` (white, or #222 in dark mode). Everything else reuses an
 existing token:
 
-| Value             | Token or literal                   | albertcss                   |
-| ----------------- | ---------------------------------- | --------------------------- |
-| Focus ring colour | `semantic.focusRing.primary` (50%) | `--focusShadow`, same value |
-| Focus ring width  | `0.2rem` (literal, as in Button)   | `0.2rem`                    |
-| Focus ring radius | `radius.md`                        | `$border-radius`            |
-| Underline         | the browser's default (literal)    | the browser's default       |
-| Font              | inherited                          | inherited                   |
+| Value             | Token or literal                                                | albertcss                   |
+| ----------------- | --------------------------------------------------------------- | --------------------------- |
+| Focus ring colour | `semantic.focusRing.primary` (50%)                              | `--focusShadow`, same value |
+| Focus ring width  | `0.2rem` (literal, as in Button)                                | `0.2rem`                    |
+| Focus ring radius | `radius.md`                                                     | `$border-radius`            |
+| Underline         | `text-decoration-line: underline`, set so a reset can't drop it | the browser's default       |
+| Font              | inherited                                                       | inherited                   |
 
 ## Variants
 
-`<Link>` renders `<a class="link …">`. Every other prop goes to the anchor.
+`<Link>` renders `<a class="link …">`. `href` is required (an anchor without one isn't focusable
+and has no link role); every other prop goes to the anchor.
 
 | Prop        | Values               | Default   | CSS               |
 | ----------- | -------------------- | --------- | ----------------- |
@@ -121,7 +122,10 @@ No change across breakpoints, as in albertcss.
 - An external-link icon and a new-tab warning for `target="_blank"`: #119, once the Icon
   wrapper exists. Browsers already imply `rel="noopener"` for `target="_blank"`.
 - A polymorphic `as` prop for router links: the class names cover it (above).
-- Alert's links (inherit colour, bold): Alert styles its own.
+- Alert's links (inherit colour, bold): Alert styles a plain `<a>` itself (`.alert a`). A `<Link>`
+  inside an Alert takes Alert's colour until it is visited or hovered, then the link colours,
+  whose contrast on alert backgrounds isn't checked. Use a plain `<a>` there until Alert adopts
+  Link.
 - Nav, tab and dropdown links: their own components in later batches.
 
 ## Status

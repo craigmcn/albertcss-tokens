@@ -16,8 +16,9 @@ const variant = instance.getEnum("Variant", {
   default: "default",
   inherit: "inherit",
 });
-// State (hover, visited, focus) is the browser's, not a prop, so it's not
-// mapped. Figma has no URL, so href is a placeholder to replace.
+// State (hover, visited, focus) is the browser's, not a prop, and permanent
+// only changes visited, so neither is in Figma or mapped. Figma has no URL,
+// so href is a placeholder to replace.
 export default {
   example: figma.code`<Link href="/path"${variant !== "default" ? ` variant="${variant}"` : ""}>${label}</Link>`,
   imports: ['import { Link } from "@albertcss/components"'],

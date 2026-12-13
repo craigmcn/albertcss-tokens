@@ -32,7 +32,8 @@ export const Default: Story = {
     const link = canvas.getByRole("link");
     await expect(link.tagName).toBe("A");
     await expect(link).toHaveClass("link");
-    await expect(link).not.toHaveClass("link--inherit", "link--permanent");
+    await expect(link).not.toHaveClass("link--inherit");
+    await expect(link).not.toHaveClass("link--permanent");
     // Colour alone is under 3:1 against body text, so the underline stays.
     await expect(style(link).textDecorationLine).toBe("underline");
     await expect(style(link).color).not.toBe(style(link.parentElement!).color);
@@ -108,6 +109,24 @@ export const Wrapped: Story = {
   },
 };
 
+// A bare `a` reset, as Tailwind's preflight and many others ship, mustn't
+// take the underline or colour: Link sets both rather than relying on defaults.
+export const WithReset: Story = {
+  render: (args) => (
+    <>
+      <style>{"a { color: inherit; text-decoration: none; }"}</style>
+      <p>
+        Read the <Link {...args} /> before you upgrade.
+      </p>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link");
+    await expect(style(link).textDecorationLine).toBe("underline");
+    await expect(style(link).color).not.toBe(style(link.parentElement!).color);
+  },
+};
+
 export const AllStates: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "0.5rem" }}>
@@ -129,6 +148,11 @@ export const AllStates: Story = {
       <Heading level={3} style={{ margin: 0 }}>
         <Link {...args} variant="inherit">
           Heading link
+        </Link>
+      </Heading>
+      <Heading level={3} style={{ margin: 0 }}>
+        <Link {...args} href={visited()} variant="inherit">
+          Visited heading link
         </Link>
       </Heading>
     </div>

@@ -423,3 +423,8 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   text style owns the underline (set on a styled layer, it was gone by the next call), and a drop
   shadow needs a visible fill, so a transparent link's ring is an outside stroke. A 0% fill didn't
   work either: binding the paint reset its opacity. The import dropped the same 19 scopes again.
+- **Review fixes:** the underline was the browser's default, so a reset's bare `a` rule (Tailwind
+  preflight's, say) removed it and broke the 1.4.1 argument; it's now set, and a `WithReset`
+  story checks it (axe flags `link-in-text-block` without it). `href` is required. A `<Link>`
+  inside an Alert loses Alert's colour on visit or hover, since `.alert a` is weaker than
+  `.link:hover`; documented, with a plain `<a>` recommended until Alert adopts Link.
