@@ -125,7 +125,7 @@ No change across breakpoints, as in albertcss.
 - Alert's links (inherit colour, bold): Alert styles a plain `<a>` itself (`.alert a`). A `<Link>`
   inside an Alert takes Alert's colour until it is visited or hovered, then the link colours,
   whose contrast on alert backgrounds isn't checked. Use a plain `<a>` there until Alert adopts
-  Link.
+  Link (#121).
 - Nav, tab and dropdown links: their own components in later batches.
 
 ## Status
