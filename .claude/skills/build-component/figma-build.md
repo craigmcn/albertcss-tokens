@@ -136,7 +136,17 @@ return {
 A focus ring is a `DROP_SHADOW` with `spread` and `radius: 0`, its colour bound with
 `setBoundVariableForEffect`. **Figma only draws shadow spread on a frame that clips its content**,
 so set `clipsContent = true` on every variant that has one (Button's ring was invisible until it
-was). Review-frame rows and columns must not clip, or they cut the ring off.
+was). Review-frame rows and columns must not clip, or they cut the ring off. A shadow also needs
+a visible fill to spread from: a transparent component (Link) draws no ring with no fill or a 0%
+one. Use an `OUTSIDE` stroke of the ring's width instead, bound to the same `focusRing` variable
+(its scopes include `STROKE_COLOR`), with `strokesIncludedInLayout = false`. Don't try a 0%
+fill: `setBoundVariableForPaint` drops the paint's opacity, and setting it afterwards didn't
+persist to the next call.
+
+A text style owns `textDecoration`: on a layer with a style applied, an underline set by
+`textDecoration` or `setRangeTextDecoration` reads back in the same call and is gone in the
+next. For underlined text (Link), set the values on the layer and bind the font size instead of
+applying the style. Check anything you override on a styled layer in a separate call.
 
 For a component with interaction states (Button), make `State` a variant axis and build every
 variant with the same `make(variant, size, state)` function instead of cloning: nothing to rewire

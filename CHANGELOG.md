@@ -52,6 +52,13 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   outline keeps its shape in forced-colours mode, and an empty badge isn't drawn.
 - `color.semantic.badge.<variant>.bg` and `.text` for the nine Badge variants, with dark-mode
   pairs.
+- `Link` component (`.link`, ported from albertcss's `a` rules): the link colour, underlined, an
+  `inherit` variant for a link that is a whole heading (parent's colour, underline on hover), and
+  `permanent` to keep the colour once visited. `href` is required, and the underline is set
+  explicitly, so a reset can't remove it. Unlike albertcss, hover also changes a visited or
+  permanent link, and the focus ring is keyboard-only, survives forced-colours mode and wraps each
+  line of a wrapped link.
+- `color.semantic.link.text`, `.hoverText` and `.visitedText`, with dark-mode pairs.
 - `color.semantic.input.checked` (`primary`, `dark-mode.primary` in dark mode) and
   `color.semantic.input.checkedMark` (white, `black` in dark mode), the checked fill and the mark on it.
 - `color.semantic.input.border` (`grey.600`, `grey.300` in dark mode: 3:1 against the page, which

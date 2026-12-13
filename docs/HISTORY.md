@@ -400,3 +400,31 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   failed every font weight: a text node's bindings are lists, so the check read the wrong shape.
   The import dropped the same 19 stroke scopes again; one script comparing every variable with
   the build fixed them, as #113 proposes to keep.
+
+## 2026-12-13: Link (#117)
+
+- **Six new tokens,** `semantic.link.text`, `.hoverText` and `.visitedText`, with dark pairs.
+  Hover and visited are albertcss's Sass `color.adjust` results, so hex literals. They were
+  first named `hover` and `visited`, but `figma-export.js` gives scopes by name and threw on
+  them; the `Text` suffix, as in Button's `hoverText`, gets text-fill.
+- **The underline stays:** link colour against body text is about 2.2:1, under the 3:1 needed to
+  mark a link by colour alone. `inherit` (albertcss's heading-link style) drops it only where the
+  whole line is the link.
+- **Three departures, agreed at the contract:** hover wins over visited (albertcss's rule order
+  let `:visited` win), a `permanent` link still darkens on hover, and focus is `:focus-visible`
+  with a transparent outline for forced colours and `box-decoration-break: clone`.
+- **Visited can't be tested by script:** browsers hide it from `getComputedStyle`, and headless
+  Chromium keeps no history. It was checked by forcing `:visited` through the DevTools protocol
+  (`CSS.forcePseudoState`) and screenshotting both modes.
+- **Out of scope, now tracked:** a link that looks like a button (#118) and an external-link icon
+  with a new-tab warning (#119); before, they were only listed in the contracts.
+- **Figma:** [Link](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=129-91),
+  Variant × State, 8 variants, 108/108 checks by name. Two surprises, now in `figma-build.md`: a
+  text style owns the underline (set on a styled layer, it was gone by the next call), and a drop
+  shadow needs a visible fill, so a transparent link's ring is an outside stroke. A 0% fill didn't
+  work either: binding the paint reset its opacity. The import dropped the same 19 scopes again.
+- **Review fixes:** the underline was the browser's default, so a reset's bare `a` rule (Tailwind
+  preflight's, say) removed it and broke the 1.4.1 argument; it's now set, and a `WithReset`
+  story checks it (axe flags `link-in-text-block` without it). `href` is required. A `<Link>`
+  inside an Alert loses Alert's colour on visit or hover, since `.alert a` is weaker than
+  `.link:hover`; documented, with a plain `<a>` recommended until Alert adopts Link.

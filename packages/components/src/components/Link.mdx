@@ -1,0 +1,107 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as LinkStories from "./Link.stories";
+
+<Meta of={LinkStories} />
+
+# Link
+
+An inline text link, ported from albertcss's `a` rules (`_base.scss`).
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=129-91)**: the Link component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
+
+<Canvas of={LinkStories.AllStates} />
+
+## Props
+
+<Controls of={LinkStories.Default} />
+
+`href` is required: an anchor without one isn't focusable and has no link role. Every other prop
+goes to the `<a>`.
+
+The underline is set (`text-decoration-line`), not left to the browser, so a reset's bare `a` rule
+can't remove it (the `WithReset` story).
+
+## Variants and options
+
+| Prop        | Values               | Default   | Tokens                                                   |
+| ----------- | -------------------- | --------- | -------------------------------------------------------- |
+| `variant`   | `default`, `inherit` | `default` | `color.semantic.link.text`, `.hoverText`, `.visitedText` |
+| `permanent` | boolean              | `false`   | keeps `color.semantic.link.text` once visited            |
+
+- **`inherit`** takes the parent's colour with no underline, then shows `link.hoverText` and an
+  underline on hover (the `Inherit` story). Use it only where the whole line is the link, such as
+  a heading: its colour alone doesn't tell it apart from text.
+- **`permanent`** keeps the unvisited colour once visited, for navigation and "back to top" links
+  (albertcss's `.permanent`).
+
+## States
+
+| State   | Look                                                           |
+| ------- | -------------------------------------------------------------- |
+| Default | `link.text`, underlined                                        |
+| Visited | `link.visitedText` (not with `permanent` or `inherit`)         |
+| Hover   | `link.hoverText`, visited or not; `inherit` gains an underline |
+| Active  | Same as hover                                                  |
+| Focus   | 0.2rem `focusRing.primary` ring with `radius.md` corners       |
+
+Three differences from albertcss: hover now wins over visited (albertcss's rule order let a
+visited link ignore hover); a `permanent` link still darkens on hover; and the focus ring is
+`:focus-visible`, so a mouse click shows none. A link that wraps gets a whole ring on each line
+(the `Wrapped` story), and a transparent outline keeps focus visible in forced-colours mode.
+
+Browsers hide `:visited` from scripts, so the `Visited` and `Permanent` stories are checked by
+eye, and only once the story's own URL is in your history.
+
+## Responsive behavior
+
+No change across breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Focus order**: document order, like any `<a href>`.
+- **ARIA role**: none, a native link. Say where it goes ("Read the migration guide"), not "click
+  here".
+- **Contrast requirements**: every link colour is at least 4.5:1 on the page in both modes (the
+  lowest, visited in light mode, is 4.96:1). Against body text the link colour is only about
+  2.2:1, under the 3:1 needed to mark a link by colour alone, so the underline stays in running
+  text. axe passes on every story in Light and Dark.
+- **Keyboard interaction**: Tab to focus, Enter to follow (native).
+
+## Using outside React
+
+`Link.tsx` renders `<a class="link …">`. All styling lives in plain `Link.css`:
+
+1. Load both stylesheets, in this order, with `color-scheme: light dark` on `:root` so
+   `light-dark()` follows the user's mode:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Link.css" />
+   ```
+2. Apply the classes:
+
+   ```html
+   <p>Read the <a class="link" href="/guide">migration guide</a>.</p>
+   <h3><a class="link link--inherit" href="/notes">Release notes</a></h3>
+   <a class="link link--permanent" href="#top">Back to top</a>
+   ```
+
+   - Base class: `link` (always). The default variant has no class of its own.
+   - `link--inherit` and `link--permanent`.
+
+A router's own link component takes the same classes, so it needs no wrapper:
+`<RouterLink className="link" to="/guide">`. albertcss styles bare `a` elements and uses
+`.permanent`; here the classes are explicit.
+
+## Out of scope for this pass
+
+- Styling bare `a` elements globally: the global stylesheet's job (#68)
+- Links inside an Alert: Alert styles a plain `<a>` itself. A `Link` there takes Alert's colour
+  until visited or hovered, then the link colours, so use a plain `<a>` until Alert adopts Link (#121)
+- A link that looks like a button (#118)
+- An external-link icon: waits for the Icon wrapper (#119)
+- Nav, tab and dropdown links: their own components later
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #117.
