@@ -79,10 +79,10 @@ to it, per the note at the top).
 
 Deliberately not ported, to keep this milestone about proving the pipeline rather than full parity:
 
-- `link` variant
+- `link` variant (#118)
 - The `--dark` forced-dark-style variant (a distinct design concept from color-scheme dark mode —
   see the commit that added `color.semantic.button.*` for why)
-- `:visited` state (this component targets `<button>` elements, not link-styled-as-button)
+- `:visited` state (this component targets `<button>` elements, not link-styled-as-button; #118)
 - Loading state / spinner
 
 Follow-up work for these belongs as new issues on the [project board](https://github.com/users/craigmcn/projects/19),

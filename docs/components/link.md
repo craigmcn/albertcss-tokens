@@ -102,9 +102,9 @@ without a wrapper; `color-scheme: light dark` on `:root` for `light-dark()`.
 
 - Styling bare `a` elements globally: that's the global stylesheet's job (#68), which can reuse
   these rules.
-- A link that looks like a button: Button's job (button.md leaves out its `link` variant too).
-- An external-link icon or `target="_blank"` handling: an app decision, and icons wait for the
-  Icon wrapper. Browsers already imply `rel="noopener"` for `target="_blank"`.
+- A link that looks like a button: Button's job, now #118.
+- An external-link icon and a new-tab warning for `target="_blank"`: #119, once the Icon
+  wrapper exists. Browsers already imply `rel="noopener"` for `target="_blank"`.
 - A polymorphic `as` prop for router links: the class names cover it (above).
 - Alert's links (inherit colour, bold): Alert styles its own.
 - Nav, tab and dropdown links: their own components in later batches.
