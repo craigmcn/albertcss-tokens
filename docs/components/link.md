@@ -8,9 +8,19 @@ is `Link.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-Not built yet. Planned: a `Link` component set with `Variant` (default, inherit) × `State`
-(default, hover, visited, focus) and a `Label text` property. Visited isn't a variant in code (the
-browser applies it), but designers need to see it.
+Built with `use_figma` (#117), on its own page of the AlbertCSS Library:
+[Link component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=129-91).
+`Variant` (default, inherit) × `State` (default, hover, visited, focus), so 8 variants, and a
+`Label text` property. State isn't a prop in code (the browser applies it), but designers need to
+see each one. Text fills bind `semantic/link/text`, `hoverText` and `visitedText` (`inherit` uses
+`semantic/text/default`), corners `radius/md`, the font size `font/size/base`, and the focus ring
+`semantic/focusRing/primary`.
+
+The focus ring is a 3.2px outside stroke, not a shadow as in the CSS: Figma draws a shadow only
+under a visible fill, and a link has none. The text is Inter 16/150% set on the layer, not the
+Body/base style, which overrides the underline. Inter runs wider than `system-ui` (118 vs 112.9px
+for "migration guide"), and the ring wraps the 24px line where the browser's hugs the 18px text
+box. 108/108 checks by name, no stale paints; Light and Dark match Storybook.
 
 ## Tokens
 
@@ -94,9 +104,14 @@ No change across breakpoints, as in albertcss.
 
 ## Using outside React
 
-Filled in once built. Planned: `link`, `link--inherit` and `link--permanent` on any `<a>`, so a
-router's own link component (React Router's `<Link className="link">`) gets the same styles
-without a wrapper; `color-scheme: light dark` on `:root` for `light-dark()`.
+`Link.tsx` is a thin wrapper. All styling lives in plain `Link.css`, loaded after `tokens.css`:
+
+- `link` always; the default variant has no class of its own.
+- `link--inherit` and `link--permanent`. albertcss styles bare `a` elements and uses `.permanent`.
+- Hover, visited, active and focus are pseudo-classes, not classes.
+- A router's own link component takes the same classes, so it needs no wrapper (React Router's
+  `<Link className="link">`).
+- `color-scheme: light dark` on `:root`, so `light-dark()` follows the user's mode.
 
 ## Out of scope for this pass
 
