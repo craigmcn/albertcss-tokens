@@ -62,7 +62,7 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - `Icon` component (`.icon`, ported from albertcss): sizes any inline SVG to the text around it
   (`1em` tall, the glyph's own width, `-0.125em` below the baseline) and takes the text colour.
   `size` (`2xs`–`2xl`) scales it with Font Awesome's ratios, and `fixedWidth` gives a centred
-  `1.25em` box (albertcss's is `0.875em`). Decorative by default (`aria-hidden`); `label` makes it
+  `1.25em` box (albertcss's is `0.875em`). Decorative by default (`aria-hidden`); `label` (or `aria-label`) makes it
   `role="img"`. Font Awesome 7's fixed `1.25em` width is undone inside it. No glyphs ship with it.
 - `color.semantic.input.checked` (`primary`, `dark-mode.primary` in dark mode) and
   `color.semantic.input.checkedMark` (white, `black` in dark mode), the checked fill and the mark on it.

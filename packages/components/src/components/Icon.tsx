@@ -9,7 +9,7 @@ export interface IconProps extends ComponentProps<"span"> {
   size?: IconSize;
   /** A 1.25em-wide box, centred, so icons line up in a column. */
   fixedWidth?: boolean;
-  /** Names a meaningful icon for screen readers; without one it's decorative and hidden. */
+  /** Names a meaningful icon for screen readers (as `aria-label` does); without one it's hidden. */
   label?: string;
 }
 
@@ -28,9 +28,11 @@ export function Icon({
   ]
     .filter(Boolean)
     .join(" ");
-  // Most icons repeat the words beside them, so hidden unless labelled.
-  const a11y = label
-    ? { role: "img", "aria-label": label }
+  // Most icons repeat the words beside them, so hidden unless labelled. An
+  // aria-label passed directly counts too, or it would be hidden unheard.
+  const name = label ?? rest["aria-label"];
+  const a11y = name
+    ? { role: "img", "aria-label": name }
     : { "aria-hidden": true };
 
   return <span className={classes} {...a11y} {...rest} />;

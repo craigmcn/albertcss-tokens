@@ -22,6 +22,12 @@
   width: auto;
 }
 
+/* .icon on the svg itself ties .svg-inline--fa, so the sheet loaded last
+ * would win; the element selector wins whatever the order. */
+svg.icon:not(.icon--fw) {
+  width: auto;
+}
+
 /* Font Awesome's relative sizes: a share of the parent's font size (10–32
  * sixteenths), each with its own baseline nudge so it centres on the text. */
 .icon--2xs {

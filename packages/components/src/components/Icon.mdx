@@ -38,7 +38,9 @@ outline (the `HandWrittenSvg` story). Write your own SVGs with `currentColor`.
 No tokens: every value is em-based and follows the text.
 
 **Font Awesome 7** gives every icon a fixed 1.25em width. Inside `Icon` the glyph gets its own
-width back, as albertcss's override did, unless `fixedWidth` is set. `fixedWidth` is 1.25em, Font
+width back, as albertcss's override did, unless `fixedWidth` is set. Inside `Icon`, use Icon's
+`size` and `fixedWidth`: `FontAwesomeIcon`'s own `size`, `fixedWidth` and `widthAuto` have no
+effect there. `fixedWidth` is 1.25em, Font
 Awesome's width, not albertcss's 0.875em, which many glyphs overflowed. Load Font Awesome's CSS as
 the apps do (`config.autoAddCss = false` and its `styles.css`) so a strict CSP needs no
 `'unsafe-inline'`.
@@ -61,8 +63,9 @@ No change across breakpoints, as in albertcss.
 - **Decorative by default:** most icons repeat the words beside them, so an unlabelled Icon is
   `aria-hidden="true"`.
 - **Meaningful icons** get a `label` (the `Labelled` story): `<Icon label="Warning">` is read as
-  an image named "Warning". For an icon-only button, either label the icon or give the button an
-  `aria-label` and leave the icon decorative.
+  an image named "Warning". An `aria-label` counts as a label too. For an icon-only button,
+  either label the icon or give the button an `aria-label` and leave the icon decorative (the
+  `IconOnlyButton` story).
 - **Contrast**: the icon takes the text colour, which passes 3:1 against the page (WCAG 1.4.11).
   In forced-colours mode `currentColor` follows the system text colour. axe passes on every story
   in Light and Dark.
@@ -98,6 +101,7 @@ No change across breakpoints, as in albertcss.
 - An icon set or icon font: bring your own
 - Literal sizes (`1x`–`10x`): set `font-size`
 - Spin, pulse, rotation and flips: Font Awesome provides them
+- Font Awesome's `fa-border` (deprecated): its padding spills outside the icon
 - Alert using Icon for its icon slot, and Link's external-link icon (#119)
 
 ## Status

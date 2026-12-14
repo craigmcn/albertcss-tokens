@@ -48,7 +48,10 @@ export const Default: Story = {
     await expect(icon).toHaveAttribute("aria-hidden", "true");
     await expect(icon).not.toHaveAttribute("role");
     await expect(box(icon).height).toBe(px(icon));
-    await expect(getComputedStyle(icon).verticalAlign).toBe("-2px");
+    await expect(parseFloat(getComputedStyle(icon).verticalAlign)).toBeCloseTo(
+      px(icon) * -0.125,
+      1,
+    );
     // The glyph's own width (a check is 448/512 of its height), not Font
     // Awesome's 1.25em default.
     await expect(box(icon).width).toBeCloseTo(px(icon) * (448 / 512), 0);
@@ -62,13 +65,23 @@ export const Labelled: Story = {
     children: <FontAwesomeIcon icon={faTriangleExclamation} />,
   },
   render: (args) => (
-    <p>
-      <Icon {...args} /> Disk almost full
-    </p>
+    <>
+      <p>
+        <Icon {...args} /> Disk almost full
+      </p>
+      <p>
+        <Icon aria-label="Account">
+          <FontAwesomeIcon icon={faUser} />
+        </Icon>{" "}
+        aria-label works as label does
+      </p>
+    </>
   ),
   play: async ({ canvas }) => {
     const icon = canvas.getByRole("img", { name: "Warning" });
     await expect(icon).not.toHaveAttribute("aria-hidden");
+    const viaAria = canvas.getByRole("img", { name: "Account" });
+    await expect(viaAria).not.toHaveAttribute("aria-hidden");
   },
 };
 
@@ -238,12 +251,50 @@ export const ClassOnSvg: Story = {
         <path d="M12 7v5l3 3" />
       </svg>{" "}
       Pending
+      <br />
+      <FontAwesomeIcon icon={faCheck} className="icon" /> On a Font Awesome svg
     </p>
   ),
   play: async ({ canvasElement }) => {
-    const icon = canvasElement.querySelector("svg.icon")!;
+    const [icon, fa] = canvasElement.querySelectorAll("svg.icon");
     await expect(box(icon).height).toBe(px(icon));
     await expect(box(icon).width).toBe(px(icon));
+    // Font Awesome's width rule loaded after Icon.css must still lose.
+    const late = document.createElement("style");
+    late.textContent = ".svg-inline--fa { width: 1.25em; }";
+    document.head.append(late);
+    try {
+      await expect(box(fa).width).toBeCloseTo(px(fa) * (448 / 512), 0);
+    } finally {
+      late.remove();
+    }
+  },
+};
+
+// Two ways to name an icon-only button: label the icon, or label the
+// button and leave the icon decorative.
+export const IconOnlyButton: Story = {
+  render: () => (
+    <p style={{ display: "flex", gap: "0.5rem" }}>
+      <Button>
+        <Icon label="Settings">
+          <FontAwesomeIcon icon={faGear} />
+        </Icon>
+      </Button>
+      <Button aria-label="Messages">
+        <Icon>
+          <FontAwesomeIcon icon={faEnvelope} />
+        </Icon>
+      </Button>
+    </p>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("button", { name: "Settings" }),
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: "Messages" }),
+    ).toBeVisible();
   },
 };
 

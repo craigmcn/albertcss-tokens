@@ -23,7 +23,7 @@ has it.
 Built with `use_figma` (#122), on its own page of the AlbertCSS Library:
 [Icon component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=134-355).
 `Width` (auto, fixed) × `Size` (2xs, xs, sm, base, lg, xl, 2xl), so 14 variants, and a `Glyph`
-slot. `base` is 16px tall, the others 10–32px by the ratios above; a fixed variant is 1.25× its
+slot. `base` is 16px tall, the others 10–32px by the ratios below; a fixed variant is 1.25× its
 height wide. The library has no icon set, so the slot holds a placeholder check, stroked with
 `semantic/text/default` (14/14 checks by name); designers drop their own icon in and size it to
 the variant's height, since slot content doesn't scale with the variant.
@@ -76,7 +76,9 @@ None. Everything is em-based and follows the text, so it stays literal, as in al
   narrower than many icons, which then overflow it. Font Awesome 7 uses 1.25em, wide enough for its
   widest glyphs, so this uses that, centred (agreed).
 - **Font Awesome 7** gives every icon a fixed 1.25em width by default. Inside `.icon` the width is
-  the glyph's own again (as albertcss's override does), unless `fixedWidth` is set.
+  the glyph's own again (as albertcss's override does), unless `fixedWidth` is set, so
+  `FontAwesomeIcon`'s own `size`, `fixedWidth` and `widthAuto` have no effect inside `Icon`. With
+  `.icon` on a Font Awesome `<svg>` itself, `svg.icon` wins whichever stylesheet loads last.
 
 ## States
 
@@ -104,17 +106,19 @@ No change across breakpoints, as in albertcss.
   sit next to words that already say the same thing.
 - **Meaningful:** with a `label` ("Warning"), the span is `role="img"` with that `aria-label`, so
   an icon on its own (an icon-only button's content) is announced. An icon-only button can
-  instead label the button and leave the icon decorative; the docs will show both.
+  instead label the button and leave the icon decorative; `IconOnlyButton` shows both. An
+  `aria-label` passed straight to `Icon` counts as a `label`, rather than being hidden.
 - **Contrast**: the icon takes the text colour, so it meets whatever the text meets. A
   meaningful icon needs 3:1 (WCAG 1.4.11) against its background, which body text colours pass.
 - **Forced colours:** `currentColor` follows the system text colour, so nothing extra is needed.
-  Checked with axe in Light and Dark once built.
+  axe is clean on every story in Light and Dark.
 - **Keyboard interaction**: none.
 
 ## Using outside React
 
-Filled in once built. Planned: `<span class="icon">` (or `.icon` on the `<svg>` itself, as in
-albertcss), `icon--fw`, and the ARIA attributes above written by hand.
+`<span class="icon">` around the SVG (or `.icon` on the `<svg>` itself, as in albertcss), with
+`icon--fw` and `icon--<size>` modifiers and the ARIA attributes above written by hand; the MDX page
+has the markup.
 
 ## Icons for the stories
 
@@ -129,6 +133,7 @@ Pro token in CI, for no difference Icon cares about.
 - An icon set or icon font: consumers bring their own.
 - Literal sizes (`1x`–`10x`): set `font-size` instead.
 - Spin and pulse animations, rotation and flips: Font Awesome provides them.
+- Font Awesome's `fa-border` (deprecated): its padding spills outside the icon's box.
 - Duotone colour tokens (`--fa-primary-color` and so on): Font Awesome's own custom properties.
 - Alert adopting Icon for its icon slot: Alert keeps its own `.alert__icon` for now.
 - Link's external-link icon: #119, which this unblocks.
