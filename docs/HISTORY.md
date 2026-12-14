@@ -428,3 +428,25 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   story checks it (axe flags `link-in-text-block` without it). `href` is required. A `<Link>`
   inside an Alert loses Alert's colour on visit or hover, since `.alert a` is weaker than
   `.link:hover`; documented, with a plain `<a>` recommended until Alert adopts Link.
+
+## 2026-12-14: Icon wrapper (#122)
+
+- **No tokens:** every value is em-based and follows the text, as in albertcss's `.icon`.
+- **Fixed width is 1.25em,** Font Awesome 7's, not albertcss's 0.875em, which many glyphs
+  overflowed (agreed at the contract). Font Awesome 7 also fixes every icon at 1.25em wide;
+  `.icon > svg` undoes it, or a hand-written SVG with no width collapsed to 0.
+- **Relative sizes added after the first build:** `size` (2xs–2xl) copies Font Awesome's ratios
+  and baseline nudges, so an Icon lines up with an `fa-*` one; a parity script compared heights
+  and tops for every size. Literal sizes (`1x`–`10x`) stay out: `font-size` does that.
+- **Stories use free Font Awesome** (dev dependencies, `autoAddCss = false` as the apps do); the
+  Pro style would need the Pro token in CI for no difference Icon cares about.
+- **Storybook and Figma both sort components A–Z.** Storybook 11 ignores
+  `parameters.options.storySort` in `preview.ts` silently (reversing it changed nothing); it is
+  `storySorts` in `main.ts` now. Figma pages were reordered and `figma-build.md` says to insert
+  new pages in order.
+- **Figma:** [Icon](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=134-355),
+  Width × Size, 14 variants, 14/14 checks by name. A new slot is a fixed 100 × 100 box (it needs
+  auto layout to hug), and a cloned slot comes back as a frame that still takes `slotContentId`.
+  The default variant is the top-left one, not the first child, so `base` sits in the first
+  column. Reading `description` returns it HTML-escaped, so editing it in place escapes
+  apostrophes again on every write: write it whole.

@@ -20,9 +20,18 @@ has it.
 
 ## Figma
 
-Not built yet. Planned: an `Icon` component, 16 × 16 (1em at the base size), with a slot for the
-glyph and a placeholder glyph whose fill binds `semantic/text/default`, and a `Width` variant
-(`auto`, `fixed`). The library has no icon set, so designers drop their own icon into the slot.
+Built with `use_figma` (#122), on its own page of the AlbertCSS Library:
+[Icon component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=134-355).
+`Width` (auto, fixed) × `Size` (2xs, xs, sm, base, lg, xl, 2xl), so 14 variants, and a `Glyph`
+slot. `base` is 16px tall, the others 10–32px by the ratios above; a fixed variant is 1.25× its
+height wide. The library has no icon set, so the slot holds a placeholder check, stroked with
+`semantic/text/default` (14/14 checks by name); designers drop their own icon in and size it to
+the variant's height, since slot content doesn't scale with the variant.
+
+Everything else stays literal, as in the CSS. Figma can't show the baseline nudge, and an
+instance next to larger text is scaled by hand, as the set's description says. Code Connect
+(`Icon.figma.ts`) maps `Size` to `size` (leaving out `base`), `Width=fixed` to `fixedWidth`, and
+the slot to the child; the drawn placeholder has no code, so it shows as a comment.
 
 ## Tokens
 

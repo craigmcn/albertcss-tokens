@@ -126,7 +126,10 @@ for (const size of ["base", "sm"])
     v.name = `Variant=${variant}, Size=${size}`;
     style(v, variant, size);
   }
-// Lay variants out in a grid, then resize the set to fit.
+// Lay variants out in a grid, then resize the set to fit. The default variant is
+// the top-left one, not the first child: put the default values in the first row and column.
+// Write the description whole: reading it returns HTML-escaped text, so an edit
+// in place escapes apostrophes again on every write.
 set.description =
   "What it is, what each property does, and which values stay literal and why.";
 return {
