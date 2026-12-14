@@ -41,7 +41,8 @@ A component that shares another's bindings (Textarea from Input) can instead clo
 
 ```js
 await figma.loadFontAsync({ family: "Inter", style: "Regular" });
-const page = figma.root.children.find((p) => p.name === "Alert"); // page per component
+const page = figma.root.children.find((p) => p.name === "Alert"); // page per component, A–Z
+// A new page: figma.createPage(), then figma.root.insertChild(<index of its A–Z place>, page).
 await figma.setCurrentPageAsync(page);
 
 const vars = await figma.variables.getLocalVariablesAsync();
@@ -97,6 +98,8 @@ c.counterAxisSizingMode = "AUTO"; // hug height; clones copy whatever this is
 
 const slot = c.createSlot();
 slot.name = "Icon"; // later lookups use the name: type is SLOT only until cloned
+// A new slot is a fixed 100 × 100 box: give it auto layout (both axes AUTO) so it
+// hugs its content, or the component is 100px wide (Icon was).
 // ... text, close button and other children ...
 
 const pMsg = c.addComponentProperty("Message", "TEXT", "Alert message");
@@ -123,7 +126,10 @@ for (const size of ["base", "sm"])
     v.name = `Variant=${variant}, Size=${size}`;
     style(v, variant, size);
   }
-// Lay variants out in a grid, then resize the set to fit.
+// Lay variants out in a grid, then resize the set to fit. The default variant is
+// the top-left one, not the first child: put the default values in the first row and column.
+// Write the description whole: reading it returns HTML-escaped text, so an edit
+// in place escapes apostrophes again on every write.
 set.description =
   "What it is, what each property does, and which values stay literal and why.";
 return {

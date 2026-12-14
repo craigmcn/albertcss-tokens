@@ -102,7 +102,8 @@ scripts for each part:
    with the `measure-story.mjs` numbers from steps 3–4.
 
 Library file: [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library),
-one page per component, named like the story group. Call `create_session` first.
+one page per component, named like the story group. Pages are in A–Z order, as Storybook's sidebar
+is (`storySorts` in `.storybook/main.ts`): insert a new page at its place. Call `create_session` first.
 
 Apply the library's text styles (`Body/*`) and effect styles (`Elevation/*`) to a layer when the
 CSS uses exactly those values; when it doesn't (Alert's 160% line height), set the values on the
