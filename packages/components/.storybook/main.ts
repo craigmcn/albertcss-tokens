@@ -20,5 +20,13 @@ const config: StorybookConfig = {
     },
   ],
   framework: "@storybook/react-vite",
+  // Components A–Z, as the Figma library's pages are. Comparing titles only
+  // keeps each component's stories in the order its file lists them.
+  storySorts: [
+    (a, b) =>
+      a.title === b.title
+        ? 0
+        : a.title.localeCompare(b.title, undefined, { numeric: true }),
+  ],
 };
 export default config;
