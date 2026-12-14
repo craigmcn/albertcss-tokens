@@ -518,6 +518,9 @@
           }
         }
       },
+      "image": {
+        "border": { "$type": "color", "$value": "{color.grey.100}" }
+      },
       "badge": {
         "default": {
           "bg": { "$type": "color", "$value": "{color.grey.700}" },
@@ -992,6 +995,9 @@
               "hex": "#74c5fb"
             }
           }
+        },
+        "image": {
+          "border": { "$type": "color", "$value": "{color.grey.800}" }
         },
         "badge": {
           "default": {
