@@ -12,7 +12,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { expect } from "storybook/test";
 import { Button } from "./Button";
 import { Heading } from "./Heading";
-import { Icon } from "./Icon";
+import { Icon, type IconSize } from "./Icon";
 import { Link } from "./Link";
 
 // As the apps load it: Font Awesome's CSS from its stylesheet, not injected
@@ -22,6 +22,12 @@ config.autoAddCss = false;
 const meta: Meta<typeof Icon> = {
   title: "Components/Icon",
   component: Icon,
+  argTypes: {
+    size: {
+      control: "select",
+      options: [undefined, "2xs", "xs", "sm", "lg", "xl", "2xl"],
+    },
+  },
   args: { children: <FontAwesomeIcon icon={faCheck} /> },
   render: (args) => (
     <p>
@@ -97,6 +103,43 @@ export const FixedWidth: Story = {
     const svg = envelope.querySelector("svg")!;
     const gap = box(svg).left - box(envelope).left;
     await expect(gap).toBeCloseTo(box(envelope).right - box(svg).right, 0);
+  },
+};
+
+// Font Awesome's relative sizes: a share of the text's size, each nudged so
+// it centres on the line. Unset is 1em.
+const sizes: [IconSize, number, number][] = [
+  ["2xs", 10 / 16, 0.1],
+  ["xs", 12 / 16, 0],
+  ["sm", 14 / 16, -0.0714],
+  ["lg", 20 / 16, -0.2],
+  ["xl", 24 / 16, -0.25],
+  ["2xl", 32 / 16, -0.3125],
+];
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "0.5rem" }}>
+      {sizes.map(([size]) => (
+        <p key={size} style={{ margin: 0 }}>
+          <Icon size={size} data-size={size}>
+            <FontAwesomeIcon icon={faGear} />
+          </Icon>{" "}
+          {size}
+        </p>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    for (const [size, ratio, nudge] of sizes) {
+      const icon = canvasElement.querySelector(`[data-size="${size}"]`)!;
+      await expect(icon).toHaveClass(`icon--${size}`);
+      const text = px(icon.parentElement!);
+      await expect(box(icon).height).toBeCloseTo(text * ratio, 1);
+      await expect(
+        parseFloat(getComputedStyle(icon).verticalAlign),
+      ).toBeCloseTo(text * ratio * nudge, 1);
+    }
   },
 };
 
@@ -229,6 +272,14 @@ export const AllExamples: Story = {
           </li>
         ))}
       </ul>
+      <p style={{ margin: 0 }}>
+        {sizes.map(([size]) => (
+          <Icon key={size} size={size} style={{ marginInlineEnd: "0.5em" }}>
+            <FontAwesomeIcon icon={faGear} />
+          </Icon>
+        ))}
+        2xs to 2xl
+      </p>
       <Heading level={3} style={{ margin: 0 }}>
         <Icon>
           <FontAwesomeIcon icon={faGear} />

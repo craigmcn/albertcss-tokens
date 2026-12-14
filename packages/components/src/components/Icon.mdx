@@ -16,15 +16,18 @@ Icon ships no glyphs: bring your own (Font Awesome, another set, or a hand-writt
 
 The SVG goes in as the child. Every other prop goes to the `<span>`.
 
-| Prop         | Values  | Default | Effect                                                               |
-| ------------ | ------- | ------- | -------------------------------------------------------------------- |
-| `fixedWidth` | boolean | `false` | A 1.25em box with the glyph centred, so icons line up (`FixedWidth`) |
-| `label`      | string  | (none)  | `role="img"` and `aria-label`; without it the icon is `aria-hidden`  |
+| Prop         | Values      | Default | Effect                                                                     |
+| ------------ | ----------- | ------- | -------------------------------------------------------------------------- |
+| `size`       | `2xs`–`2xl` | (none)  | Scales the icon relative to the text, as Font Awesome's sizes do (`Sizes`) |
+| `fixedWidth` | boolean     | `false` | A 1.25em box with the glyph centred, so icons line up (`FixedWidth`)       |
+| `label`      | string      | (none)  | `role="img"` and `aria-label`; without it the icon is `aria-hidden`        |
 
 ## Size, colour and alignment
 
-An icon is `1em` tall at the glyph's own width, `-0.125em` below the baseline, as in albertcss. To
-make one bigger, set `font-size` on it or its parent (the `InHeading` story). It takes the text
+An icon is `1em` tall at the glyph's own width, `-0.125em` below the baseline, as in albertcss, so
+it follows the text (the `InHeading` story). `size` scales it relative to that text with Font
+Awesome's ratios and baseline nudges: `2xs` 0.625em, `xs` 0.75em, `sm` 0.875em, `lg` 1.25em, `xl`
+1.5em, `2xl` 2em (the `Sizes` story). For a literal size, set `font-size`. It takes the text
 colour through `currentColor`, so inside a link or button it follows the parent's colour and hover
 (the `InButtonAndLink` story). Icon doesn't set `fill`: a stroke icon (`fill="none"`) stays an
 outline (the `HandWrittenSvg` story). Write your own SVGs with `currentColor`.
@@ -83,14 +86,14 @@ No change across breakpoints, as in albertcss.
    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">…</svg>
    ```
 
-   - Base class: `icon`. `icon--fw` for a fixed width.
+   - Base class: `icon`. `icon--fw` for a fixed width, `icon--lg` (and the other sizes) to scale it.
    - The ARIA attributes are yours to write: `aria-hidden="true"` for a decorative icon, or
      `role="img"` and `aria-label` for a meaningful one.
 
 ## Out of scope for this pass
 
 - An icon set or icon font: bring your own
-- Sizes (`sm`, `lg`, `2x`): set `font-size`
+- Literal sizes (`1x`–`10x`): set `font-size`
 - Spin, pulse, rotation and flips: Font Awesome provides them
 - Alert using Icon for its icon slot, and Link's external-link icon (#119)
 

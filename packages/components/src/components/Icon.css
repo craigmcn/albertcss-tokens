@@ -22,6 +22,38 @@
   width: auto;
 }
 
+/* Font Awesome's relative sizes: a share of the parent's font size (10–32
+ * sixteenths), each with its own baseline nudge so it centres on the text. */
+.icon--2xs {
+  font-size: 0.625em;
+  vertical-align: 0.1em;
+}
+
+.icon--xs {
+  font-size: 0.75em;
+  vertical-align: 0;
+}
+
+.icon--sm {
+  font-size: 0.875em;
+  vertical-align: -0.0714em;
+}
+
+.icon--lg {
+  font-size: 1.25em;
+  vertical-align: -0.2em;
+}
+
+.icon--xl {
+  font-size: 1.5em;
+  vertical-align: -0.25em;
+}
+
+.icon--2xl {
+  font-size: 2em;
+  vertical-align: -0.3125em;
+}
+
 /* albertcss's 0.875em is narrower than many glyphs; 1.25em is Font
  * Awesome 7's, wide enough for its widest. */
 .icon--fw {
