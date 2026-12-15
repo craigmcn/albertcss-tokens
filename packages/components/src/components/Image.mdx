@@ -1,0 +1,130 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ImageStories from "./Image.stories";
+
+<Meta of={ImageStories} />
+
+# Image
+
+An `<img>` with albertcss's frame styles (`_images.scss`): a thumbnail, rounded or round corners,
+padding and a border, plus an aspect ratio from its `.ratio` utility.
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=151-99)**: the Image component set in the AlbertCSS Library, bound to the same
+tokens as the code below.
+
+<Canvas of={ImageStories.AllExamples} />
+
+## Props
+
+<Controls of={ImageStories.Default} />
+
+`alt` is required: write what the image shows, or `""` for a decorative one (the `Decorative`
+story). Every other prop goes to the `<img>`, so `srcSet`, `sizes`, `loading`, `width` and
+`height` work as usual.
+
+## Variants and options
+
+| Prop        | Values                                      | Default | Tokens / CSS                                                                      |
+| ----------- | ------------------------------------------- | ------- | --------------------------------------------------------------------------------- |
+| `thumbnail` | boolean                                     | `false` | `padded` and `bordered` together, with `radius.md` corners                        |
+| `padded`    | boolean                                     | `false` | `spacing.1` padding on `color.semantic.surface.default`                           |
+| `bordered`  | boolean                                     | `false` | `border.width.1`, `color.semantic.image.border`                                   |
+| `shape`     | `rounded`, `round`                          | (none)  | `radius.xl`; `radius.circle` with `object-fit: contain`                           |
+| `ratio`     | `1x1`, `4x3`, `3x2`, `16x9`, `21x9`, `9x16` | (none)  | `aspect-ratio` and `object-fit: cover`                                            |
+| `dim`       | boolean                                     | `true`  | In dark mode, `filter: brightness(0.8) contrast(1.2)`; `false` adds `img--no-dim` |
+
+- **`thumbnail`** is albertcss's `img--default`, and `bordered` its `img--border`. A `shape` with
+  `thumbnail` replaces its small radius (the `RoundThumbnail` story).
+- **`round`** shows the whole image (`object-fit: contain`), so a non-square one becomes an
+  ellipse. Use a square image, or add `ratio="1x1"` to crop to a circle (the `RoundCrop` story).
+- **`ratio`** crops the image to fill a box of that shape, on the `<img>` itself, with no wrapper
+  (the `Ratios` story). Give it a width (or let its container set one).
+- **The padded background** is the page's colour, as in albertcss, so it shows only on a
+  different background: in a card, or on a tinted section.
+
+Every image is `display: block` with `max-width: 100%`, as albertcss's reset makes it. With a
+`width`, it also gets `height: auto`, so an image with `width` and `height` attributes scales down
+without stretching (every story is 320px wide, half the image). An image with only a `height`, such
+as a logo, keeps that height (the `HeightOnly` story).
+
+## Dark mode
+
+In dark mode an Image is dimmed with albertcss's filter, so a bright photo doesn't glare on a dark
+page (the `DarkModeDim` story). Set `dim={false}` for logos, diagrams and screenshots whose colours
+must stay exact. A filter has no `light-dark()`, so this follows `prefers-color-scheme`, not the
+page's `color-scheme`: a page forced light on a dark OS still dims its images, and one forced dark
+on a light OS doesn't. Set `dim={false}` on such a page. albertcss's `data-mode` attribute isn't
+supported: no component here uses it, and merging with albertcss (#80) decides that. It also dims a padded frame and the border, as albertcss's does, so they
+show a little darker than the page.
+
+albertcss dims every `<img>` on the page. Here only `.img` is dimmed: a component shouldn't style
+elements it doesn't render.
+
+## States
+
+Not interactive, so only Default applies. Inside a link, the link's focus ring is drawn round the
+image.
+
+## Responsive behavior
+
+`max-width: 100%` keeps an image inside its container at every width. No other change across
+breakpoints, as in albertcss.
+
+## Accessibility
+
+- **Focus order**: not focusable.
+- **`alt`** is required by the props: a description, or `""` for a decorative image, which screen
+  readers skip. Without one they read the file name.
+- **Contrast**: the border is decoration (1.44:1 in light mode, 1.80:1 in dark), not the only way
+  to tell where the image is, so WCAG 1.4.11's 3:1 doesn't apply. axe passes on every story in
+  Light and Dark.
+- **Dimming** changes brightness, not content. Avoid text in images (WCAG 1.4.5); where colours
+  carry meaning, set `dim={false}`.
+
+## Using outside React
+
+`Image.tsx` renders `<img class="img …">`. All styling lives in plain `Image.css`:
+
+1. Load both stylesheets, in this order, with `color-scheme: light dark` on `:root` so the border
+   and padded background follow the user's mode:
+   ```html
+   <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
+   <link rel="stylesheet" href="packages/components/src/components/Image.css" />
+   ```
+2. Apply the classes:
+
+   ```html
+   <img
+     class="img img--thumbnail"
+     src="hills.jpg"
+     alt="Green hills"
+     width="640"
+     height="400"
+   />
+   <img
+     class="img img--round img--1x1"
+     src="portrait.jpg"
+     alt="Ada Lovelace"
+     width="120"
+   />
+   ```
+
+   - Base class: `img` (always).
+   - `img--thumbnail`, `img--padded`, `img--bordered`, `img--rounded`, `img--round`, which
+     combine.
+   - `img--{1x1|4x3|3x2|16x9|21x9|9x16}` for a ratio, and `img--no-dim` to keep the colours exact
+     in dark mode.
+
+albertcss's `img--round`, `img--rounded` and `img--padded` are the same; its `img--default` is
+`img--thumbnail` here, and `img--border` is `img--bordered`.
+
+## Out of scope for this pass
+
+- `<figure>` and `<figcaption>`: a caption pattern is its own molecule
+- `<picture>`: write it yourself, with `img` classes on its `<img>`
+- albertcss's `.ratio` wrapper for iframes and video
+- Dimming every `<img>` on the page, as albertcss does
+- A fallback for a broken image
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #124.

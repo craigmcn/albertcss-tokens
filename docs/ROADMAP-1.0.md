@@ -243,13 +243,13 @@ Goal: replace assumptions with tested facts before committing to an approach.
 Atomic Design inventory from the albertcss demo page. ✅ means it already exists in code (Button and
 Card have been reworked: #60, #61). Atoms and Molecules both appear under "Components" in navigation.
 
-| Level     | Components                                                                                                                                                   |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Atoms     | Button ✅, Badge ✅, Link ✅, Icon wrapper ✅, Image, Heading/Text ✅, Label ✅, Input ✅, Textarea ✅, Select ✅, Checkbox ✅, Radio ✅, Switch (new, #111) |
-| Molecules | Alert ✅, Card ✅, Button group, Form field (label, control, help text, error), Tooltip, Popover, Dropdown, Tab list, Accordion item, List variants          |
-| Organisms | Navigation/header, Toolbar, Menu toggle, Modal, Table, Tabs, Accordion, Form layouts                                                                         |
-| Templates | Container, Main, Sections, Sidebar layout, Header layout                                                                                                     |
-| Pages     | The albertcss demo page, rebuilt from the components as a "kitchen sink" Storybook page and Figma page                                                       |
+| Level     | Components                                                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Atoms     | Button ✅, Badge ✅, Link ✅, Icon wrapper ✅, Image ✅, Heading/Text ✅, Label ✅, Input ✅, Textarea ✅, Select ✅, Checkbox ✅, Radio ✅, Switch (new, #111) |
+| Molecules | Alert ✅, Card ✅, Button group, Form field (label, control, help text, error), Tooltip, Popover, Dropdown, Tab list, Accordion item, List variants             |
+| Organisms | Navigation/header, Toolbar, Menu toggle, Modal, Table, Tabs, Accordion, Form layouts                                                                            |
+| Templates | Container, Main, Sections, Sidebar layout, Header layout                                                                                                        |
+| Pages     | The albertcss demo page, rebuilt from the components as a "kitchen sink" Storybook page and Figma page                                                          |
 
 Batches, ordered so dependencies come first:
 
