@@ -85,9 +85,10 @@ node .claude/skills/build-component/measure-story.mjs components-alert--small .a
 
 The import updates existing variables but fails on new ones, so first run the `use_figma` script
 `node packages/tokens/scripts/figma-new-variables.js` prints. Then the person imports, Primitives
-first and Light before Dark, and should see 0 errors. Reapply the scopes the import drops
-("Importing variables" in `docs/DESIGN_PROCESS.md`) and rerun `figma-styles.js` if text styles
-changed.
+first and Light before Dark, and should see 0 errors. Then run the `use_figma` script
+`node packages/tokens/scripts/figma-scopes.js` prints to reapply the scopes the import drops; it
+should return `changed` with the dropped ones, and nothing `missing` or `extra`. Rerun
+`figma-styles.js` if text styles changed.
 
 ### 6–7. Figma
 
