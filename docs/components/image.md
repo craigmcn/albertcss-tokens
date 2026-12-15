@@ -16,11 +16,20 @@ an image with `width` and `height` attributes scales down without stretching.
 
 ## Figma
 
-Not built yet. Planned: an `Image` component set on its own page, a fixed frame with a placeholder
-image fill, `Shape` (square, rounded, round) × `Frame` (none, padded, bordered, thumbnail), so 12
-variants. Thumbnail is padded and bordered with `radius/md`; padded and bordered together without
-it isn't a variant (its only difference is the 2px radius). Ratio isn't a property: resize the
-instance. Dimming isn't shown: Figma has no image filter bound to a mode.
+Built with `use_figma` (#124), on its own page of the AlbertCSS Library:
+[Image component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=151-99).
+`Shape` (square, rounded, round) × `Frame` (none, padded, bordered, thumbnail), so 12 variants.
+The `Image` layer has the stories' landscape as an image fill, with its aspect ratio locked, so a
+designer swaps the fill and resizes the instance. Bindings (92/92 by name): padding `spacing/1`,
+background `semantic/surface/default`, border `semantic/image/border` at `border/width/1`, corners
+`radius/0`, `radius/md` or `radius/xl`. The frame counts its border in its size, as `border-box`
+does, so a 320-wide thumbnail is 320 × 203.75 in both.
+
+Literal: round's radius (half the width; Figma has no 50%) and the image layer's inner radius (the
+frame's minus padding and border). Figma's round crops to a circle, which is code's `round` with
+`ratio="1x1"`; Code Connect emits both. Padded and bordered without the thumbnail radius isn't a
+variant (its only difference is 2px). Ratio isn't a property, and dimming isn't shown: Figma has no
+filter bound to a mode.
 
 ## Tokens
 
@@ -105,9 +114,9 @@ no change across breakpoints, as in albertcss.
 
 ## Using outside React
 
-Filled in once built. Planned: `<img class="img img--thumbnail" alt="…">` with the modifiers
-above, `tokens.css` and `Image.css`, and `color-scheme: light dark` on `:root` for the border and
-background's `light-dark()`.
+`<img class="img img--thumbnail" alt="…">` with the modifiers above, `tokens.css` and
+`Image.css`, and `color-scheme: light dark` on `:root` for the border and background's
+`light-dark()`. The MDX page has the markup.
 
 ## Out of scope for this pass
 

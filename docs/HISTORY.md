@@ -450,3 +450,23 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   The default variant is the top-left one, not the first child, so `base` sits in the first
   column. Reading `description` returns it HTML-escaped, so editing it in place escapes
   apostrophes again on every write: write it whole.
+
+## 2026-12-15: Image (#124), the end of Phase 3, batch 1
+
+- **Agreed props:** `shape` (`rounded`, `round`) with `padded` and `bordered` booleans, so
+  albertcss's combinations (round and padded) still work; `thumbnail` is its `img--default`,
+  renamed. `ratio` sets `aspect-ratio` and `object-fit: cover` on the `<img>`, with no wrapper.
+- **Dimming scoped to `.img`:** albertcss dims every `<img>` on a dark page; a component shouldn't
+  style what it doesn't render. A filter has no `light-dark()`, so it follows
+  `prefers-color-scheme`. It dims a padded frame and the border too, as albertcss's does.
+- **`border-box` is the component's own:** albertcss gets it from its reset. Without it a
+  thumbnail was 330px wide in a 320px column; measuring the story for Figma caught it, and a test
+  now does. Components can't rely on albertcss's reset.
+- **One new token,** `semantic.image.border` (grey 100 / 800). The import dropped the same 19
+  scopes again (#113).
+- **Figma:** [Image](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=151-99),
+  Shape × Frame, 12 variants, 92/92 checks by name. `figma.createImage(figma.base64Decode(…))`
+  makes a real image fill from a small PNG, so designers swap it the usual way;
+  `strokesIncludedInLayout` gives `border-box` sizing, and `lockAspectRatio()` keeps the image's
+  shape on resize. A `use_figma` call that throws is rolled back whole: a script that fixed scopes
+  then failed on a typo had changed nothing.

@@ -126,6 +126,9 @@ for (const size of ["base", "sm"])
     v.name = `Variant=${variant}, Size=${size}`;
     style(v, variant, size);
   }
+// An image placeholder: figma.createImage(figma.base64Decode(pngBase64)) as an IMAGE fill,
+// with lockAspectRatio() on the layer. strokesIncludedInLayout = true sizes like border-box.
+// A call that throws is rolled back whole, so rerun it rather than assume partial changes.
 // Lay variants out in a grid, then resize the set to fit. The default variant is
 // the top-left one, not the first child: put the default values in the first row and column.
 // Write the description whole: reading it returns HTML-escaped text, so an edit
