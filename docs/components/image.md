@@ -67,7 +67,8 @@ quieter). The filter is a literal: it isn't a colour, and nothing else uses it.
 - **`dim`** (agreed): in dark mode an `.img` is dimmed with albertcss's filter, so a bright photo
   doesn't glare on a dark page. Set `dim={false}` for logos, diagrams and screenshots whose colours
   must stay exact. albertcss dims every `<img>` on the page; this dims only `.img`, as a component
-  shouldn't style elements it doesn't render.
+  shouldn't style elements it doesn't render. The filter covers the whole element, so a padded frame and the border
+  are dimmed too and show a little darker than the page, as in albertcss.
 
 ## States
 

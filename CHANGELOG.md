@@ -59,6 +59,12 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   permanent link, and the focus ring is keyboard-only, survives forced-colours mode and wraps each
   line of a wrapped link.
 - `color.semantic.link.text`, `.hoverText` and `.visitedText`, with dark-mode pairs.
+- `Image` component (`.img`, ported from albertcss's `_images.scss`): `thumbnail` (albertcss's
+  `img--default`), `padded`, `bordered` (its `img--border`) and `shape` (`rounded`, `round`), which
+  combine, and a `ratio` (`1x1`–`9x16`) that crops the image to fill its box. In dark mode it's
+  dimmed with albertcss's filter (`dim={false}` keeps colours exact); only `.img` is dimmed, not
+  every `<img>`. `alt` is required, and the image is `border-box`, so a frame stays inside
+  `max-width: 100%`.
 - `color.semantic.image.border` (`grey.100`, `grey.800` in dark mode), albertcss's image border.
 - `Icon` component (`.icon`, ported from albertcss): sizes any inline SVG to the text around it
   (`1em` tall, the glyph's own width, `-0.125em` below the baseline) and takes the text colour.
