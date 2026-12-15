@@ -4,14 +4,18 @@
  * ratios follow round (round with 1x1 crops to a circle).
  */
 
-/* albertcss's reset gives every image this; height: auto keeps the width and
- * height attributes' ratio when max-width scales an image down. border-box,
- * also from its reset, keeps a thumbnail's frame inside max-width. */
+/* albertcss's reset gives every image this; border-box, also from its reset,
+ * keeps a thumbnail's frame inside max-width. */
 .img {
   box-sizing: border-box;
   display: block;
-  height: auto;
   max-width: 100%;
+}
+
+/* With a width, height: auto keeps the attributes' ratio when max-width
+ * scales the image down; a height-only image (a logo) keeps its height. */
+.img[width] {
+  height: auto;
 }
 
 /* albertcss's img--default, renamed: "default" read as the unstyled image. */

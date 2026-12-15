@@ -41,16 +41,19 @@ story). Every other prop goes to the `<img>`, so `srcSet`, `sizes`, `loading`, `
 - **The padded background** is the page's colour, as in albertcss, so it shows only on a
   different background: in a card, or on a tinted section.
 
-Every image is `display: block` with `max-width: 100%` and `height: auto`, as albertcss's reset
-makes it, so an image with `width` and `height` attributes scales down without stretching (every
-story is 320px wide, half the image).
+Every image is `display: block` with `max-width: 100%`, as albertcss's reset makes it. With a
+`width`, it also gets `height: auto`, so an image with `width` and `height` attributes scales down
+without stretching (every story is 320px wide, half the image). An image with only a `height`, such
+as a logo, keeps that height (the `HeightOnly` story).
 
 ## Dark mode
 
 In dark mode an Image is dimmed with albertcss's filter, so a bright photo doesn't glare on a dark
 page (the `DarkModeDim` story). Set `dim={false}` for logos, diagrams and screenshots whose colours
 must stay exact. A filter has no `light-dark()`, so this follows `prefers-color-scheme`, not the
-page's `color-scheme`. It also dims a padded frame and the border, as albertcss's does, so they
+page's `color-scheme`: a page forced light on a dark OS still dims its images, and one forced dark
+on a light OS doesn't. Set `dim={false}` on such a page. albertcss's `data-mode` attribute isn't
+supported: no component here uses it, and merging with albertcss (#80) decides that. It also dims a padded frame and the border, as albertcss's does, so they
 show a little darker than the page.
 
 albertcss dims every `<img>` on the page. Here only `.img` is dimmed: a component shouldn't style

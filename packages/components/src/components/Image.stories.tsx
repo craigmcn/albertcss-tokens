@@ -39,8 +39,17 @@ type Story = StoryObj<typeof Image>;
 const css = (el: Element) => getComputedStyle(el);
 const box = (el: Element) => el.getBoundingClientRect();
 const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
-// semantic.image.border: grey.100, grey.800 in dark mode.
-const borderColour = () => (dark() ? "rgb(74, 74, 78)" : "rgb(215, 215, 219)");
+// semantic.image.border as the page resolves it, so a retuned grey needs no
+// test change: a probe element takes the same light-dark() pair.
+const borderColour = () => {
+  const probe = document.createElement("div");
+  probe.style.color =
+    "light-dark(var(--color-semantic-image-border), var(--color-dark-mode-semantic-image-border))";
+  document.body.append(probe);
+  const colour = css(probe).color;
+  probe.remove();
+  return colour;
+};
 
 export const Default: Story = {
   play: async ({ canvas }) => {
@@ -62,6 +71,16 @@ export const Decorative: Story = {
   play: async ({ canvasElement }) => {
     const img = canvasElement.querySelector("img")!;
     await expect(img).toHaveAttribute("alt", "");
+  },
+};
+
+// A logo sized by its height alone keeps that height (the width follows).
+export const HeightOnly: Story = {
+  args: { width: undefined, height: 48, dim: false },
+  play: async ({ canvasElement }) => {
+    const img = canvasElement.querySelector("img")!;
+    await expect(box(img).height).toBe(48);
+    await expect(box(img).width).toBeCloseTo(48 * (640 / 400), 0);
   },
 };
 
@@ -182,7 +201,8 @@ export const RoundCrop: Story = {
   },
 };
 
-// Switch Storybook (or the OS) to dark mode to see the difference.
+// Set the OS (or DevTools' emulation) to dark mode to see the difference.
+// The dim follows prefers-color-scheme, as the CSS does.
 export const DarkModeDim: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "1rem" }}>

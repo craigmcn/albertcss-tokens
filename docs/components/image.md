@@ -11,15 +11,16 @@ is `Image.mdx` in `packages/components/src/components/`.
 
 `<Image>` renders one `<img class="img …">`. Every prop it doesn't use goes to the `<img>`, so
 `srcSet`, `sizes`, `loading`, `width` and `height` work as usual. The base class also sets what
-albertcss's reset gives every image (`display: block`, `max-width: 100%`) and `height: auto`, so
-an image with `width` and `height` attributes scales down without stretching.
+albertcss's reset gives every image (`display: block`, `max-width: 100%`), and `height: auto` when
+there's a `width`, so an image with both attributes scales down without stretching and one with
+only a `height` keeps it.
 
 ## Figma
 
 Built with `use_figma` (#124), on its own page of the AlbertCSS Library:
 [Image component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=151-99).
-`Shape` (square, rounded, round) × `Frame` (none, padded, bordered, thumbnail), so 12 variants.
-The `Image` layer has the stories' landscape as an image fill, with its aspect ratio locked, so a
+`Shape` (square, rounded, round) × `Frame` (none, padded, bordered, thumbnail), so 12
+variants. The `Image` layer has the stories' landscape as an image fill, with its aspect ratio locked, so a
 designer swaps the fill and resizes the instance. Bindings (92/92 by name): padding `spacing/1`,
 background `semantic/surface/default`, border `semantic/image/border` at `border/width/1`, corners
 `radius/0`, `radius/md` or `radius/xl`. The frame counts its border in its size, as `border-box`
@@ -76,8 +77,11 @@ quieter). The filter is a literal: it isn't a colour, and nothing else uses it.
 - **`dim`** (agreed): in dark mode an `.img` is dimmed with albertcss's filter, so a bright photo
   doesn't glare on a dark page. Set `dim={false}` for logos, diagrams and screenshots whose colours
   must stay exact. albertcss dims every `<img>` on the page; this dims only `.img`, as a component
-  shouldn't style elements it doesn't render. The filter covers the whole element, so a padded frame and the border
-  are dimmed too and show a little darker than the page, as in albertcss.
+  shouldn't style elements it doesn't render. The filter covers the whole element, so a padded
+  frame and the border are dimmed too and show a little darker than the page, as in albertcss. It
+  follows `prefers-color-scheme`, since a filter has no `light-dark()`, so a page forced to one
+  scheme should set `dim={false}`; albertcss's `data-mode` isn't supported (no component here uses
+  it; #80 decides).
 
 ## States
 
@@ -105,8 +109,8 @@ no change across breakpoints, as in albertcss.
 - **ARIA role**: the native `<img>`. `alt` is required in the props, as `href` is on Link: `""`
   marks a decorative image, which screen readers skip; anything else is read as its description.
 - **Contrast**: a photo has no contrast requirement. The border is decoration (grey 100 on white
-  is 1.44:1, grey 800 on black 1.80:1), so it isn't meant to meet 3:1 (WCAG 1.4.11 covers a border only when it's needed
-  to identify the image, which it isn't).
+  is 1.44:1, grey 800 on black 1.80:1), so it isn't meant to meet 3:1: WCAG 1.4.11 covers a
+  border only when it's needed to identify the image, which it isn't.
 - **Dimming** lowers brightness, not information: text inside an image should be avoided anyway
   (WCAG 1.4.5), and `dim={false}` is there for images where colours carry meaning.
 - **Forced colours:** the border keeps its shape (borders survive), and the image is unchanged.

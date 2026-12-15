@@ -8,11 +8,11 @@ export type ImageRatio = "1x1" | "4x3" | "3x2" | "16x9" | "21x9" | "9x16";
 // screen readers read the file name instead.
 export interface ImageProps extends Omit<ComponentProps<"img">, "alt"> {
   alt: string;
-  /** `rounded` is an 8px radius; `round` a circle (from a square image, or with `ratio="1x1"`). */
+  /** `rounded` uses `radius.xl`; `round` a circle (from a square image, or with `ratio="1x1"`). */
   shape?: ImageShape;
   /** A 0.25rem frame in the page's background colour. */
   padded?: boolean;
-  /** A 1px light grey border. */
+  /** A `border.width.1` border in `semantic.image.border`. */
   bordered?: boolean;
   /** Padded and bordered with a small radius; a `shape` replaces the radius. */
   thumbnail?: boolean;
