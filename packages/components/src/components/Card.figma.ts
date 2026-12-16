@@ -18,16 +18,26 @@ const titleKind = instance.getEnum("Title", {
   heading: "heading",
   none: "none",
 });
-const titleText = instance.getString("Title text");
-const body = instance.getString("Body text");
+// Escaped so a quote or entity can't break the title attribute, and a brace,
+// angle bracket or entity can't break a JSX child.
+const child = (text) =>
+  text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/{/g, "&#123;")
+    .replace(/}/g, "&#125;");
+const titleRaw = instance.getString("Title text");
+const titleAttr = titleRaw.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+const body = child(instance.getString("Body text"));
 
 // Card renders its title as given; the heading variant stands for a title
 // wrapped in a heading, which picks up Card.css's larger title size.
 const title =
   titleKind === "text"
-    ? ` title="${titleText}"`
+    ? ` title="${titleAttr}"`
     : titleKind === "heading"
-      ? ` title={<h2>${titleText}</h2>}`
+      ? ` title={<h2>${child(titleRaw)}</h2>}`
       : "";
 
 export default {

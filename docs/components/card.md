@@ -13,7 +13,7 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 `Variant` (7) × `Title` (`text`, `heading`, `none`), plus `Title text` and `Body text`. Colours
 bind to `Color` (Light/Dark modes): `semantic/card/bg`, the variant's `border`, `titleBg` and
 `titleText`, and `semantic/text/default` for the body, which Card.css inherits from the page. Border
-width binds to `border/width/1`, radius to `radius/md`, padding to `spacing/4`, and font sizes
+width binds to `border/width/base`, radius to `radius/md`, padding to `spacing/4`, and font sizes
 to `font/size/base` (`font/size/lg` for a heading title). `Title=text` uses Inter Semi Bold, its weight
 bound to `font/weight/semibold`. Text is 150% line height, the body's inherited 1.5 (#97; it was
 Auto before Storybook's canvas set it). The body's `1em` child spacing has no Figma counterpart
@@ -44,8 +44,8 @@ In dark mode the `default` title background is `grey.900` (`#363640`), matching 
 `--silver` swaps to `$grey-900`. The first port kept `silver` in both modes, which put white
 text on a light background (contrast 1.18:1); fixed in #61.
 
-Layout: `radius.md`, `spacing.4` padding on the title and body, and a 1px border (literal, as in
-Button and Alert). Any element inside the title (typically a heading) gets `font.size.lg` (1.25rem; albertcss has 1.2rem,
+Layout: `radius.md`, `spacing.4` padding on the title and body, and a `border.width.base` (1px)
+border, as in Button and Alert. Any element inside the title (typically a heading) gets `font.size.lg` (1.25rem; albertcss has 1.2rem,
 which has no token) and no margin. Children of the body are spaced `1em` apart (em-based, so
 literal). Plain-text titles stay at the body size, at weight 600 (`.card__title:not(:has(> *))`):
 at the body's weight they didn't stand apart from the body. This isn't in albertcss; the weight is

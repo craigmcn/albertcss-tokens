@@ -12,7 +12,7 @@
     var(--color-semantic-button-default-bg),
     var(--color-dark-mode-semantic-button-default-bg)
   );
-  border: solid 1px
+  border: var(--border-width-base) solid
     light-dark(
       var(--color-semantic-button-default-border),
       var(--color-dark-mode-semantic-button-default-border)

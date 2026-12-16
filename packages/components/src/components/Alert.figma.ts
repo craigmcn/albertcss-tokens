@@ -4,7 +4,14 @@
 import figma from "figma";
 const instance = figma.selectedInstance;
 
-const message = instance.getString("Message");
+// Escaped so a brace, angle bracket or entity can't break the JSX child.
+const message = instance
+  .getString("Message")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/{/g, "&#123;")
+  .replace(/}/g, "&#125;");
 const variant = instance.getEnum("Variant", {
   default: "default",
   info: "info",

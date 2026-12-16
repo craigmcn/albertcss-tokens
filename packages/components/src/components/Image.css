@@ -24,7 +24,7 @@
     var(--color-semantic-surface-default),
     var(--color-dark-mode-semantic-surface-default)
   );
-  border: var(--border-width-1) solid
+  border: var(--border-width-base) solid
     light-dark(
       var(--color-semantic-image-border),
       var(--color-dark-mode-semantic-image-border)
@@ -42,7 +42,7 @@
 }
 
 .img--bordered {
-  border: var(--border-width-1) solid
+  border: var(--border-width-base) solid
     light-dark(
       var(--color-semantic-image-border),
       var(--color-dark-mode-semantic-image-border)

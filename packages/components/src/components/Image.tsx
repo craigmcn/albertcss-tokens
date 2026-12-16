@@ -12,7 +12,7 @@ export interface ImageProps extends Omit<ComponentProps<"img">, "alt"> {
   shape?: ImageShape;
   /** A 0.25rem frame in the page's background colour. */
   padded?: boolean;
-  /** A `border.width.1` border in `semantic.image.border`. */
+  /** A `border.width.base` border in `semantic.image.border`. */
   bordered?: boolean;
   /** Padded and bordered with a small radius; a `shape` replaces the radius. */
   thumbnail?: boolean;

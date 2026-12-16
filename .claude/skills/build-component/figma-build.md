@@ -68,7 +68,7 @@ function style(c, variant, size) {
     "strokeBottomWeight",
     "strokeLeftWeight",
   ])
-    c.setBoundVariable(s, need("border/width/1"));
+    c.setBoundVariable(s, need("border/width/base"));
   for (const r of [
     "topLeftRadius",
     "topRightRadius",
@@ -263,7 +263,7 @@ for (const v of set.children) {
   await check("fill", b.fills?.[0], "semantic/alert/default/bg");
   await check("stroke", b.strokes?.[0], `semantic/alert/${variant}/border`);
   await check("radius", b.topLeftRadius, "radius/md");
-  await check("stroke width", b.strokeTopWeight, "border/width/1");
+  await check("stroke width", b.strokeTopWeight, "border/width/base");
   await check("padding left", b.paddingLeft, "spacing/2");
   const msg = v.findOne((n) => n.name === "Message");
   await check(
