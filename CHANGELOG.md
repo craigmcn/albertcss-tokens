@@ -105,8 +105,13 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - Button's hover-style fill and focus ring use `:focus-visible`, so they appear for keyboard focus
   only: a mouse click no longer leaves a ring or a sticky fill.
 - Label's `Legend` story uses real checkboxes in a `check-group` fieldset.
+- Alert, Button, Card and Image borders use `--border-width-base` instead of a `1px` literal
+  (Image used `--border-width-1`, the same value). It's `0.0625rem`, so the border now grows with
+  the root font size; at the default 16px nothing changes. Their Figma sets bind
+  `border/width/base`.
 
 ### Fixed
+
 
 - Alert's close button is centred on the first line of text, so it no longer sits high and stays
   level with line one when the message wraps.

@@ -11,7 +11,7 @@ that page as canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Document
 
 [Button component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=19-243) in the AlbertCSS Library file, built with `use_figma` (#60).
 `Variant` (7) × `Size` (sm, base, lg) × `State` (default, hover, focus, disabled), plus `Label`
-(text). Colours bind to `Color` (Light/Dark modes); border width to `border/width/1`, radius to
+(text). Colours bind to `Color` (Light/Dark modes); border width to `border/width/base`, radius to
 `radius/md` (`radius/lg` for lg) and the base font size to `font/size/base`. The focus ring's
 colour binds to the variant's `focusRing`. The em-based padding, the sm and lg font sizes, the
 `0.2rem` ring spread and the disabled opacity stay literal, as they are in `Button.css`, and so

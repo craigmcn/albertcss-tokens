@@ -13,7 +13,7 @@ canonical, not this one, per `docs/DESIGN_PROCESS.md` — "Documentation site."
 `Variant` (7) × `Title` (`text`, `heading`, `none`), plus `Title text` and `Body text`. Colours
 bind to `Color` (Light/Dark modes): `semantic/card/bg`, the variant's `border`, `titleBg` and
 `titleText`, and `semantic/text/default` for the body, which Card.css inherits from the page. Border
-width binds to `border/width/1`, radius to `radius/md`, padding to `spacing/4`, and font sizes
+width binds to `border/width/base`, radius to `radius/md`, padding to `spacing/4`, and font sizes
 to `font/size/base` (`font/size/lg` for a heading title). `Title=text` uses Inter Semi Bold, its weight
 bound to `font/weight/semibold`. Text is 150% line height, the body's inherited 1.5 (#97; it was
 Auto before Storybook's canvas set it). The body's `1em` child spacing has no Figma counterpart

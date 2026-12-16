@@ -121,7 +121,9 @@ in review rather than expecting the binding to catch it.
 `packages/tokens/tokens/border.json` has two related but distinct entries under `border.width`:
 
 - **`base`** (1px) — the default border width, for `.border` and for components that just draw a
-  plain 1px border (buttons, cards, etc.).
+  plain 1px border (buttons, cards, etc.). Components use `var(--border-width-base)` in CSS and
+  bind `border/width/base` in Figma (#96). It's in rem, so unlike albertcss's `1px` it grows with
+  the root font size; that's accepted, the same as every other rem token.
 - **`{0,1,2,3,4}`** (0px–4px) — the explicit width scale backing the `.border-0`–`.border-4`
   utilities (`_borders.scss`).
 

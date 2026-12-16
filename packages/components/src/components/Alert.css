@@ -10,7 +10,7 @@
     var(--color-semantic-alert-default-bg),
     var(--color-dark-mode-semantic-alert-default-bg)
   );
-  border: solid 1px
+  border: var(--border-width-base) solid
     light-dark(
       var(--color-semantic-alert-default-border),
       var(--color-dark-mode-semantic-alert-default-border)

@@ -22,7 +22,7 @@ Built with `use_figma` (#124), on its own page of the AlbertCSS Library:
 `Shape` (square, rounded, round) × `Frame` (none, padded, bordered, thumbnail), so 12
 variants. The `Image` layer has the stories' landscape as an image fill, with its aspect ratio locked, so a
 designer swaps the fill and resizes the instance. Bindings (92/92 by name): padding `spacing/1`,
-background `semantic/surface/default`, border `semantic/image/border` at `border/width/1`, corners
+background `semantic/surface/default`, border `semantic/image/border` at `border/width/base`, corners
 `radius/0`, `radius/md` or `radius/xl`. The frame counts its border in its size, as `border-box`
 does, so a 320-wide thumbnail is 320 × 203.75 in both.
 
@@ -37,7 +37,7 @@ filter bound to a mode.
 | Value             | Token                                            | albertcss                 |
 | ----------------- | ------------------------------------------------ | ------------------------- |
 | Border colour     | `color.semantic.image.border` (new, below)       | `$grey-100` / `--grey100` |
-| Border width      | `border.width.1` (1px)                           | `1px`                     |
+| Border width      | `border.width.base` (1px)                        | `1px`                     |
 | Padded background | `color.semantic.surface.default` (white / black) | `--white` (white / black) |
 | Padding           | `spacing.1` (0.25rem)                            | `0.25rem`                 |
 | Thumbnail radius  | `radius.md` (2px)                                | `$border-radius`          |

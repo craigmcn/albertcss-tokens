@@ -12,7 +12,7 @@
     var(--color-semantic-card-bg),
     var(--color-dark-mode-semantic-card-bg)
   );
-  border: solid 1px
+  border: var(--border-width-base) solid
     light-dark(
       var(--color-semantic-card-default-border),
       var(--color-dark-mode-semantic-card-default-border)
@@ -26,7 +26,7 @@
     var(--color-semantic-card-default-title-bg),
     var(--color-dark-mode-semantic-card-default-title-bg)
   );
-  border-bottom: solid 1px
+  border-bottom: var(--border-width-base) solid
     light-dark(
       var(--color-semantic-card-default-border),
       var(--color-dark-mode-semantic-card-default-border)
