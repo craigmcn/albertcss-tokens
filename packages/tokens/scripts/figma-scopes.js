@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.join(here, "..", "dist", "figma");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(dist, p), "utf8"));
-if (!fs.existsSync(path.join(dist, "Primitives", "Value.tokens.json"))) {
+const files = ["Primitives/Value.tokens.json", "Color/Light.tokens.json"];
+if (!files.every((f) => fs.existsSync(path.join(dist, f)))) {
   console.error("No dist/figma: run `yarn build` first.");
   process.exit(1);
 }
@@ -32,8 +33,8 @@ const scopes = (file) =>
     ]),
   );
 const spec = {
-  Primitives: scopes("Primitives/Value.tokens.json"),
-  Color: scopes("Color/Light.tokens.json"),
+  Primitives: scopes(files[0]),
+  Color: scopes(files[1]),
 };
 
 const body = `
@@ -53,9 +54,9 @@ for (const [set, entries] of Object.entries(SCOPES)) {
     const have = [...v.scopes].sort().join(",");
     if (have === [...want].sort().join(",")) continue;
     v.scopes = want;
-    changed.push(set + "/" + name + ": " + (have || "(none)") + " -> " + (want.join(",") || "(none)"));
+    changed.push(set + "/" + name + ": " + (have || "(none)") + " -> " + ([...want].sort().join(",") || "(none)"));
   }
-  for (const v of inSet) if (!(v.name in entries)) extra.push(set + "/" + v.name);
+  for (const v of inSet) if (!Object.hasOwn(entries, v.name)) extra.push(set + "/" + v.name);
 }
 return { changed, missing, extra };
 `;
