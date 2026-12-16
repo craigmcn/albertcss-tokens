@@ -18,8 +18,8 @@ const titleKind = instance.getEnum("Title", {
   heading: "heading",
   none: "none",
 });
-// Escaped so a quote can't break the title attribute, and a brace, angle
-// bracket or entity can't break a JSX child.
+// Escaped so a quote or entity can't break the title attribute, and a brace,
+// angle bracket or entity can't break a JSX child.
 const child = (text) =>
   text
     .replace(/&/g, "&amp;")
@@ -28,7 +28,7 @@ const child = (text) =>
     .replace(/{/g, "&#123;")
     .replace(/}/g, "&#125;");
 const titleRaw = instance.getString("Title text");
-const titleAttr = titleRaw.replace(/"/g, "&quot;");
+const titleAttr = titleRaw.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const body = child(instance.getString("Body text"));
 
 // Card renders its title as given; the heading variant stands for a title
