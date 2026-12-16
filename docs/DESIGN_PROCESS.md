@@ -57,10 +57,12 @@ each new component rather than pre-building semantic tokens speculatively.
 2. Import `Light` before `Dark` (or drag `Light` first afterwards). The first mode becomes the
    collection's default, and a component with no explicit mode shows it. The Plugin API can't
    reorder modes.
-3. Then reapply the scopes the import loses (after a re-import too), with `use_figma` or a plugin: palette colours to `[]`
-   (hidden; an empty list imports as all scopes), `*border` to `STROKE_COLOR` and `focusRing` to
-   `STROKE_COLOR` + `EFFECT_COLOR`, and `input.checked` and `checkedMark` to fills + `STROKE_COLOR` (the import drops `STROKE_COLOR`). Fills, text, effects and the
-   dimension scopes import correctly.
+3. Then an agent reapplies the scopes the import loses (after a re-import too) with the
+   `use_figma` script `node packages/tokens/scripts/figma-scopes.js` prints. The import drops
+   `STROKE_COLOR` from every `focusRing` and from `input.checked` and `checkedMark` each time,
+   and an empty list (palette colours, hidden) can import as all scopes. The script sets each
+   variable to its scopes in `dist/figma` and returns `changed`, `missing` (run step 0) and
+   `extra` (a library variable with no token); a second run returns `changed: []`.
 4. Then update the text and effect styles: `node packages/tokens/scripts/figma-styles.js` prints a
    `use_figma` script built from `dist/figma/styles.json`, which an agent runs on the library. It
    creates or updates each style by name, so nodes using a style keep it, and returns `orphans`:
@@ -465,7 +467,8 @@ Rules that come with it:
   `Color` and `Color Dark` into one collection with modes (done, #52; see "Importing variables").
   Aliases across collections import by name. Re-importing a mode into the existing collection
   updates values in place and keeps component bindings (#61); it drops `focusRing`'s
-  `STROKE_COLOR` again, so step 3 of "Importing variables" runs after every import.
+  `STROKE_COLOR` again, so step 3 of "Importing variables" (`figma-scopes.js`) runs after every
+  import.
 - **Kept, contrary to the roadmap's fallback:** Code Connect. When the 1.0 library file is created,
   a plan admin makes it the active Code Connect library.
 - **A manual step remains:** a person imports variable files and publishes Code Connect. Both are
