@@ -112,6 +112,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Fixed
 
+- The Button, Alert and Card Code Connect snippets escape Figma text, so a quote, brace or angle
+  bracket in a label, message, title or body no longer gives broken JSX in Dev Mode.
 
 - Alert's close button is centred on the first line of text, so it no longer sits high and stays
   level with line one when the message wraps.
