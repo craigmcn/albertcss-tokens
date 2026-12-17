@@ -1,0 +1,47 @@
+name: Publish Code Connect
+
+# Templates are also published by hand from the PR branch, to check them in Dev
+# Mode before merging; this run makes sure what's live matches main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/components/src/**/*.figma.ts"
+      - "packages/components/figma.config.json"
+      - ".github/workflows/publish-code-connect.yml"
+  workflow_dispatch:
+
+# Queue rather than cancel, so the last merge's templates always end up live.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # A dispatch from another branch would publish that branch's templates.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      # A 403 here usually means the token expired: see "Publishing Code
+      # Connect" in docs/DESIGN_PROCESS.md for the rotation steps.
+      - name: Publish
+        working-directory: packages/components
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+        run: npx --no-install @figma/code-connect connect publish --skip-update-check --exit-on-unreadable-files

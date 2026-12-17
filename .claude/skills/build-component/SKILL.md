@@ -56,7 +56,8 @@ transparent component is only as readable as the canvas behind it.
 Steps marked **the person** are hand-offs: stop, say exactly what to do, and wait. Don't work
 around them. Variable import is UI-only. Code Connect publishing needs a personal access token,
 which the person enters themselves (`read -s FIGMA_ACCESS_TOKEN && export FIGMA_ACCESS_TOKEN`):
-never ask for it or print it.
+never ask for it or print it. After the merge, `publish-code-connect.yml` publishes again from
+`main`; nothing to hand over for that.
 
 ### 1. Contract
 
