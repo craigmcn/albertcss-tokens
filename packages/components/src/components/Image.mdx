@@ -51,8 +51,7 @@ as a logo, keeps that height (the `HeightOnly` story).
 In dark mode an Image is dimmed with albertcss's filter, so a bright photo doesn't glare on a dark
 page (the `DarkModeDim` story). Set `dim={false}` for logos, diagrams and screenshots whose colours
 must stay exact. A filter has no `light-dark()`, so the dim follows the nearest `data-theme`, else
-`prefers-color-scheme`. It looks one level up: in a light area inside a dark one inside another
-light one, set `dim={false}`. A page that forces a scheme with `color-scheme` alone, not
+`prefers-color-scheme`, at any depth of nesting. A page that forces a scheme with `color-scheme` alone, not
 `data-theme`, doesn't move the dim. albertcss's `data-mode` attribute isn't
 supported: no component here uses it, and merging with albertcss (#80) decides that. It also dims a padded frame and the border, as albertcss's does, so they
 show a little darker than the page.

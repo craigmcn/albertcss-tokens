@@ -82,15 +82,26 @@
 }
 
 /* albertcss dims every image on a dark page so photos don't glare; here only
- * .img. A filter has no light-dark(), so selectors follow data-theme, then the
- * OS; the nearest data-theme wins for one level of nesting. */
-[data-theme="dark"]
-  .img:not(.img--no-dim, [data-theme="dark"] [data-theme="light"] .img) {
-  filter: brightness(0.8) contrast(1.2);
+ * .img. A filter has no light-dark(), so the theme sets a variable instead:
+ * it inherits, so the nearest data-theme wins at any depth, else the OS. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --img-dim: brightness(0.8) contrast(1.2);
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  .img:not(.img--no-dim, [data-theme="light"] .img) {
-    filter: brightness(0.8) contrast(1.2);
-  }
+[data-theme="dark"] {
+  --img-dim: brightness(0.8) contrast(1.2);
+}
+
+[data-theme="light"] {
+  --img-dim: none;
+}
+
+.img {
+  filter: var(--img-dim, none);
+}
+
+.img--no-dim {
+  filter: none;
 }

@@ -79,9 +79,10 @@ quieter). The filter is a literal: it isn't a colour, and nothing else uses it.
   must stay exact. albertcss dims every `<img>` on the page; this dims only `.img`, as a component
   shouldn't style elements it doesn't render. The filter covers the whole element, so a padded
   frame and the border are dimmed too and show a little darker than the page, as in albertcss. A
-  filter has no `light-dark()`, so it follows the nearest `data-theme` (one level up), else
-  `prefers-color-scheme`; a page forced with `color-scheme` alone should set `dim={false}`; albertcss's `data-mode` isn't supported (no component here uses
-  it; #80 decides).
+  filter has no `light-dark()`, so it follows the nearest `data-theme`, else
+  `prefers-color-scheme`, through an inherited `--img-dim` variable. A page forced with
+  `color-scheme` alone should set `dim={false}`. albertcss's `data-mode` isn't supported (no
+  component here uses it; #80 decides).
 
 ## States
 

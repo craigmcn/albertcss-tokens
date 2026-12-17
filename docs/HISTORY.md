@@ -504,8 +504,10 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
 - **`data-theme`:** `tokens.css` sets `color-scheme: light dark` on `:root` (it was in
   `index.css`, so a consumer had to add it) and narrows it under `[data-theme]`. `light-dark()`
   resolves per element, so nested themes need nothing else.
-- **Image's dim** is a filter, which `light-dark()` can't drive, so it uses selectors: the nearest
-  `data-theme` wins for one level of nesting, else the OS. Checked for all five nestings.
+- **Image's dim** is a filter, which `light-dark()` can't drive. Each `data-theme` (and `:root`
+  under the OS dark query) sets an inherited `--img-dim`, and `.img` uses it, so the nearest theme
+  wins at any depth. A first version used `:not()` selector chains: review found `dark > light >
+dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to (0,5,0).
 - **Toolbar:** System (default, no attribute), Light, Dark. The decorator sets `data-theme` on a
   `display: contents` wrapper and on `<body>`. Setting the body in a `useEffect` raced the play
   functions (Image compares its background with the body's), so it's set before the story renders.

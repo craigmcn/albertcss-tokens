@@ -16,7 +16,8 @@ StyleDictionary.registerFormat({ name: "figma/styles", format: figmaStyles });
 
 // One variable per semantic colour, light-dark(light, dark), so components
 // don't pair them by hand; it follows color-scheme, which [data-theme] sets.
-// Palette dark-mode colours stay plain primitives, as in Figma.
+// Palette dark-mode colours stay plain primitives, as in Figma. Values only:
+// it ignores outputReferences, descriptions and the selector option.
 StyleDictionary.registerFormat({
   name: "css/themed-variables",
   format: async ({ dictionary }) => {
