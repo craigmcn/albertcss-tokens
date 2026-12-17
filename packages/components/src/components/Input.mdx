@@ -69,8 +69,7 @@ No change across breakpoints, as in albertcss.
 
 `Input.tsx` renders `<input class="input …">`. All styling lives in plain `Input.css`:
 
-1. Load both stylesheets, in this order, and set `color-scheme: light dark` on `:root` so
-   `light-dark()` follows the system:
+1. Load both stylesheets, in this order. For dark mode, `tokens.css` follows the OS colour scheme, and `data-theme="light"` or `"dark"` on an ancestor forces one (Foundations/Theming):
    ```html
    <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
    <link rel="stylesheet" href="packages/components/src/components/Input.css" />

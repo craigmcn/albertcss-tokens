@@ -84,8 +84,8 @@ button. All styling lives in plain `Alert.css` (`light-dark()` + `var(--color-..
    <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
    <link rel="stylesheet" href="packages/components/src/components/Alert.css" />
    ```
-2. Set `color-scheme: light dark;` on `:root` — same requirement as Button/Card, not bundled into
-   `Alert.css` itself.
+2. Nothing to set for dark mode: `tokens.css` follows the OS colour scheme, and
+   `data-theme="light"` or `"dark"` on an ancestor forces one.
 3. Apply classes directly:
    ```html
    <div class="alert alert--info" role="alert">

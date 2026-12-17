@@ -114,7 +114,7 @@ No change across breakpoints, as in albertcss.
 - `badge` always; it is the default variant, so `badge--default` has no rule.
 - `badge--primary`, `--secondary`, `--success`, `--danger`, `--warning`, `--info`, `--light` and
   `--dark`, and `badge--pill`. albertcss's class names are the same.
-- `color-scheme: light dark` on `:root`, so `light-dark()` follows the user's mode.
+- `tokens.css` follows the OS colour scheme; `data-theme` on an ancestor forces one.
 
 ## Out of scope for this pass
 

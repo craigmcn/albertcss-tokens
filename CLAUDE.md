@@ -46,8 +46,9 @@ there is no branch ruleset (#62).
 1. Edit `packages/tokens/tokens/*.json` in a PR. Values use 2025.10 shapes (colour objects,
    `{ value, unit }` dimensions and durations); values with no 2025.10 shape yet (shadows, easing
    keywords, `50%`) are typed `string`.
-2. `yarn build` writes `dist/css/tokens.css` and `dist/figma/` (`Primitives/Value`, `Color/Light`,
-   `Color/Dark`, and `styles.json` for text and effect styles).
+2. `yarn build` writes `dist/css/tokens.css` (one `light-dark()` variable per semantic colour, with
+   a `[data-theme]` override) and `dist/figma/` (`Primitives/Value`, `Color/Light`, `Color/Dark`,
+   and `styles.json` for text and effect styles).
 3. A person imports `dist/figma/` into the
    [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library),
    Primitives first and Light before Dark. An agent then reapplies the lost scopes with the

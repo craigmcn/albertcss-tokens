@@ -118,7 +118,7 @@ No change across breakpoints, as in albertcss.
 - The error state is `aria-invalid="true"` alone, or the `input--invalid` class; disabled and
   read-only are the native attributes.
 - albertcss's `form__control`, `--sm`, `--lg` and `--hasError` map one to one.
-- `light-dark()` needs `color-scheme: light dark` on `:root`.
+- `tokens.css` follows the OS colour scheme; `data-theme` on an ancestor forces one.
 
 ## Out of scope for this pass
 

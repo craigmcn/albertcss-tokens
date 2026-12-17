@@ -50,9 +50,10 @@ as a logo, keeps that height (the `HeightOnly` story).
 
 In dark mode an Image is dimmed with albertcss's filter, so a bright photo doesn't glare on a dark
 page (the `DarkModeDim` story). Set `dim={false}` for logos, diagrams and screenshots whose colours
-must stay exact. A filter has no `light-dark()`, so this follows `prefers-color-scheme`, not the
-page's `color-scheme`: a page forced light on a dark OS still dims its images, and one forced dark
-on a light OS doesn't. Set `dim={false}` on such a page. albertcss's `data-mode` attribute isn't
+must stay exact. A filter has no `light-dark()`, so the dim follows the nearest `data-theme`, else
+`prefers-color-scheme`. It looks one level up: in a light area inside a dark one inside another
+light one, set `dim={false}`. A page that forces a scheme with `color-scheme` alone, not
+`data-theme`, doesn't move the dim. albertcss's `data-mode` attribute isn't
 supported: no component here uses it, and merging with albertcss (#80) decides that. It also dims a padded frame and the border, as albertcss's does, so they
 show a little darker than the page.
 
@@ -84,8 +85,7 @@ breakpoints, as in albertcss.
 
 `Image.tsx` renders `<img class="img …">`. All styling lives in plain `Image.css`:
 
-1. Load both stylesheets, in this order, with `color-scheme: light dark` on `:root` so the border
-   and padded background follow the user's mode:
+1. Load both stylesheets, in this order. For dark mode, `tokens.css` follows the OS colour scheme, and `data-theme="light"` or `"dark"` on an ancestor forces one (Foundations/Theming):
    ```html
    <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
    <link rel="stylesheet" href="packages/components/src/components/Image.css" />

@@ -38,14 +38,19 @@ type Story = StoryObj<typeof Image>;
 
 const css = (el: Element) => getComputedStyle(el);
 const box = (el: Element) => el.getBoundingClientRect();
-const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
-// semantic.image.border as the page resolves it, so a retuned grey needs no
-// test change: a probe element takes the same light-dark() pair.
-const borderColour = () => {
+// The nearest data-theme (the toolbar's Theme), else the OS, as the CSS does.
+const dark = (el: Element) => {
+  const theme = el.closest("[data-theme]")?.getAttribute("data-theme");
+  return theme
+    ? theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+// semantic.image.border as the story resolves it, so a retuned grey needs no
+// test change: a probe beside the image takes the same variable.
+const borderColour = (el: Element) => {
   const probe = document.createElement("div");
-  probe.style.color =
-    "light-dark(var(--color-semantic-image-border), var(--color-dark-mode-semantic-image-border))";
-  document.body.append(probe);
+  probe.style.color = "var(--color-semantic-image-border)";
+  el.parentElement!.append(probe);
   const colour = css(probe).color;
   probe.remove();
   return colour;
@@ -93,7 +98,7 @@ export const Thumbnail: Story = {
     const s = css(img);
     await expect(s.borderTopWidth).toBe("1px");
     await expect(s.borderTopStyle).toBe("solid");
-    await expect(s.borderTopColor).toBe(borderColour());
+    await expect(s.borderTopColor).toBe(borderColour(img));
     await expect(s.paddingTop).toBe("4px");
     await expect(s.borderTopLeftRadius).toBe("2px");
     await expect(s.backgroundColor).toBe(css(document.body).backgroundColor);
@@ -113,9 +118,10 @@ export const Padded: Story = {
 export const Bordered: Story = {
   args: { bordered: true },
   play: async ({ canvasElement }) => {
-    const s = css(canvasElement.querySelector("img")!);
+    const img = canvasElement.querySelector("img")!;
+    const s = css(img);
     await expect(s.borderTopWidth).toBe("1px");
-    await expect(s.borderTopColor).toBe(borderColour());
+    await expect(s.borderTopColor).toBe(borderColour(img));
     await expect(s.paddingTop).toBe("0px");
     await expect(s.borderTopLeftRadius).toBe("0px");
   },
@@ -201,8 +207,8 @@ export const RoundCrop: Story = {
   },
 };
 
-// Set the OS (or DevTools' emulation) to dark mode to see the difference.
-// The dim follows prefers-color-scheme, as the CSS does.
+// Pick Dark in the toolbar's Theme (or set the OS to dark) to see the
+// difference. The dim follows data-theme, else prefers-color-scheme.
 export const DarkModeDim: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "1rem" }}>
@@ -214,7 +220,7 @@ export const DarkModeDim: Story = {
     const dimmed = canvas.getByRole("img", { name: "Dimmed in dark mode" });
     const exact = canvas.getByRole("img", { name: "Never dimmed" });
     await expect(css(dimmed).filter).toBe(
-      dark() ? "brightness(0.8) contrast(1.2)" : "none",
+      dark(dimmed) ? "brightness(0.8) contrast(1.2)" : "none",
     );
     await expect(css(exact).filter).toBe("none");
   },

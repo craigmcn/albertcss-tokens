@@ -100,8 +100,8 @@ properties, no React):
    <link rel="stylesheet" href="packages/tokens/dist/css/tokens.css" />
    <link rel="stylesheet" href="packages/components/src/components/Card.css" />
    ```
-2. Set `color-scheme: light dark;` on `:root` — same requirement as Button, not bundled into
-   `Card.css` itself.
+2. Nothing to set for dark mode: `tokens.css` follows the OS colour scheme, and
+   `data-theme="light"` or `"dark"` on an ancestor forces one.
 3. Apply classes directly:
    ```html
    <div class="card card--primary">
