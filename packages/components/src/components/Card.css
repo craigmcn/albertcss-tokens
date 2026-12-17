@@ -8,33 +8,18 @@
  * no-op class (see Button.mdx's "Using outside React" section).
  */
 .card {
-  background-color: light-dark(
-    var(--color-semantic-card-bg),
-    var(--color-dark-mode-semantic-card-bg)
-  );
+  background-color: var(--color-semantic-card-bg);
   border: var(--border-width-base) solid
-    light-dark(
-      var(--color-semantic-card-default-border),
-      var(--color-dark-mode-semantic-card-default-border)
-    );
+    var(--color-semantic-card-default-border);
   border-radius: var(--radius-md);
   overflow: hidden;
 }
 
 .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-default-title-bg),
-    var(--color-dark-mode-semantic-card-default-title-bg)
-  );
+  background-color: var(--color-semantic-card-default-title-bg);
   border-bottom: var(--border-width-base) solid
-    light-dark(
-      var(--color-semantic-card-default-border),
-      var(--color-dark-mode-semantic-card-default-border)
-    );
-  color: light-dark(
-    var(--color-semantic-card-default-title-text),
-    var(--color-dark-mode-semantic-card-default-title-text)
-  );
+    var(--color-semantic-card-default-border);
+  color: var(--color-semantic-card-default-title-text);
   padding: var(--spacing-4);
 }
 
@@ -65,133 +50,61 @@
 }
 
 .card--primary {
-  border-color: light-dark(
-    var(--color-semantic-card-primary-border),
-    var(--color-dark-mode-semantic-card-primary-border)
-  );
+  border-color: var(--color-semantic-card-primary-border);
 }
 
 .card--primary .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-primary-title-bg),
-    var(--color-dark-mode-semantic-card-primary-title-bg)
-  );
-  border-bottom-color: light-dark(
-    var(--color-semantic-card-primary-border),
-    var(--color-dark-mode-semantic-card-primary-border)
-  );
-  color: light-dark(
-    var(--color-semantic-card-primary-title-text),
-    var(--color-dark-mode-semantic-card-primary-title-text)
-  );
+  background-color: var(--color-semantic-card-primary-title-bg);
+  border-bottom-color: var(--color-semantic-card-primary-border);
+  color: var(--color-semantic-card-primary-title-text);
 }
 
 .card--secondary {
-  border-color: light-dark(
-    var(--color-semantic-card-secondary-border),
-    var(--color-dark-mode-semantic-card-secondary-border)
-  );
+  border-color: var(--color-semantic-card-secondary-border);
 }
 
 .card--secondary .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-secondary-title-bg),
-    var(--color-dark-mode-semantic-card-secondary-title-bg)
-  );
-  border-bottom-color: light-dark(
-    var(--color-semantic-card-secondary-border),
-    var(--color-dark-mode-semantic-card-secondary-border)
-  );
-  color: light-dark(
-    var(--color-semantic-card-secondary-title-text),
-    var(--color-dark-mode-semantic-card-secondary-title-text)
-  );
+  background-color: var(--color-semantic-card-secondary-title-bg);
+  border-bottom-color: var(--color-semantic-card-secondary-border);
+  color: var(--color-semantic-card-secondary-title-text);
 }
 
 .card--danger {
-  border-color: light-dark(
-    var(--color-semantic-card-danger-border),
-    var(--color-dark-mode-semantic-card-danger-border)
-  );
+  border-color: var(--color-semantic-card-danger-border);
 }
 
 .card--danger .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-danger-title-bg),
-    var(--color-dark-mode-semantic-card-danger-title-bg)
-  );
-  border-bottom-color: light-dark(
-    var(--color-semantic-card-danger-border),
-    var(--color-dark-mode-semantic-card-danger-border)
-  );
-  color: light-dark(
-    var(--color-semantic-card-danger-title-text),
-    var(--color-dark-mode-semantic-card-danger-title-text)
-  );
+  background-color: var(--color-semantic-card-danger-title-bg);
+  border-bottom-color: var(--color-semantic-card-danger-border);
+  color: var(--color-semantic-card-danger-title-text);
 }
 
 .card--info {
-  border-color: light-dark(
-    var(--color-semantic-card-info-border),
-    var(--color-dark-mode-semantic-card-info-border)
-  );
+  border-color: var(--color-semantic-card-info-border);
 }
 
 .card--info .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-info-title-bg),
-    var(--color-dark-mode-semantic-card-info-title-bg)
-  );
-  border-bottom-color: light-dark(
-    var(--color-semantic-card-info-border),
-    var(--color-dark-mode-semantic-card-info-border)
-  );
-  color: light-dark(
-    var(--color-semantic-card-info-title-text),
-    var(--color-dark-mode-semantic-card-info-title-text)
-  );
+  background-color: var(--color-semantic-card-info-title-bg);
+  border-bottom-color: var(--color-semantic-card-info-border);
+  color: var(--color-semantic-card-info-title-text);
 }
 
 .card--success {
-  border-color: light-dark(
-    var(--color-semantic-card-success-border),
-    var(--color-dark-mode-semantic-card-success-border)
-  );
+  border-color: var(--color-semantic-card-success-border);
 }
 
 .card--success .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-success-title-bg),
-    var(--color-dark-mode-semantic-card-success-title-bg)
-  );
-  border-bottom-color: light-dark(
-    var(--color-semantic-card-success-border),
-    var(--color-dark-mode-semantic-card-success-border)
-  );
-  color: light-dark(
-    var(--color-semantic-card-success-title-text),
-    var(--color-dark-mode-semantic-card-success-title-text)
-  );
+  background-color: var(--color-semantic-card-success-title-bg);
+  border-bottom-color: var(--color-semantic-card-success-border);
+  color: var(--color-semantic-card-success-title-text);
 }
 
 .card--warning {
-  border-color: light-dark(
-    var(--color-semantic-card-warning-border),
-    var(--color-dark-mode-semantic-card-warning-border)
-  );
+  border-color: var(--color-semantic-card-warning-border);
 }
 
 .card--warning .card__title {
-  background-color: light-dark(
-    var(--color-semantic-card-warning-title-bg),
-    var(--color-dark-mode-semantic-card-warning-title-bg)
-  );
-  border-bottom-color: light-dark(
-    var(--color-semantic-card-warning-border),
-    var(--color-dark-mode-semantic-card-warning-border)
-  );
-  color: light-dark(
-    var(--color-semantic-card-warning-title-text),
-    var(--color-dark-mode-semantic-card-warning-title-text)
-  );
+  background-color: var(--color-semantic-card-warning-title-bg);
+  border-bottom-color: var(--color-semantic-card-warning-border);
+  color: var(--color-semantic-card-warning-title-text);
 }

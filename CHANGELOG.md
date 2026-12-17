@@ -83,8 +83,17 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   aliases inside Primitives (`font/size/heading/4` → `font/size/base`).
 - Token validation before every build: a wrong value shape, a hex that doesn't match its colour
   components, or an alias to a missing token or one of another type fails the build.
+- `tokens.css` sets `color-scheme: light dark` on `:root`, so pages follow the OS colour scheme
+  with no setup, and `data-theme="light"` or `"dark"` on any element forces that theme inside it.
+- Storybook: a Theme toolbar (System, Light, Dark) and a Foundations/Theming page.
 
 ### Changed
+
+- **Breaking:** each semantic colour with a dark value is one variable,
+  `--color-semantic-*: light-dark(light, dark)`. The `--color-dark-mode-semantic-*` variables are
+  gone: use `var(--color-semantic-*)` where you paired the two. Palette dark-mode colours
+  (`--color-dark-mode-primary` and the rest) are unchanged.
+- Image's dark-mode dim follows the nearest `data-theme`, then `prefers-color-scheme`.
 
 - Token values use DTCG 2025.10 shapes: colours are `{ colorSpace, components, alpha?, hex }`
   objects and dimensions and durations are `{ value, unit }`. Built on Style Dictionary 5.

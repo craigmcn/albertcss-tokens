@@ -10,29 +10,20 @@
   border-radius: var(--radius-md);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  color: light-dark(
-    var(--color-semantic-link-text),
-    var(--color-dark-mode-semantic-link-text)
-  );
+  color: var(--color-semantic-link-text);
   /* Set, not left to the browser: colour alone is ~2.2:1 against body text,
    * so a reset that drops the underline would fail WCAG 1.4.1. */
   text-decoration-line: underline;
 }
 
 .link:visited {
-  color: light-dark(
-    var(--color-semantic-link-visited-text),
-    var(--color-dark-mode-semantic-link-visited-text)
-  );
+  color: var(--color-semantic-link-visited-text);
 }
 
 /* Before the hover rule, which has the same specificity, so a permanent link
  * still darkens on hover (albertcss's stays put). */
 .link--permanent:visited {
-  color: light-dark(
-    var(--color-semantic-link-text),
-    var(--color-dark-mode-semantic-link-text)
-  );
+  color: var(--color-semantic-link-text);
 }
 
 /* albertcss's link in a heading: only safe where the whole line is the link,
@@ -49,10 +40,7 @@
 
 .link:hover,
 .link:active {
-  color: light-dark(
-    var(--color-semantic-link-hover-text),
-    var(--color-dark-mode-semantic-link-hover-text)
-  );
+  color: var(--color-semantic-link-hover-text);
 }
 
 .link--inherit:hover,
@@ -61,11 +49,7 @@
 }
 
 .link:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-focus-ring-primary),
-      var(--color-dark-mode-semantic-focus-ring-primary)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-focus-ring-primary);
   /* Invisible normally; forced-colors mode drops box-shadow but paints this,
    * so keyboard focus stays visible in high contrast. */
   outline: 2px solid transparent;

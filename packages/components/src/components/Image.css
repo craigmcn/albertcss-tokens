@@ -20,33 +20,19 @@
 
 /* albertcss's img--default, renamed: "default" read as the unstyled image. */
 .img--thumbnail {
-  background-color: light-dark(
-    var(--color-semantic-surface-default),
-    var(--color-dark-mode-semantic-surface-default)
-  );
-  border: var(--border-width-base) solid
-    light-dark(
-      var(--color-semantic-image-border),
-      var(--color-dark-mode-semantic-image-border)
-    );
+  background-color: var(--color-semantic-surface-default);
+  border: var(--border-width-base) solid var(--color-semantic-image-border);
   border-radius: var(--radius-md);
   padding: var(--spacing-1);
 }
 
 .img--padded {
-  background-color: light-dark(
-    var(--color-semantic-surface-default),
-    var(--color-dark-mode-semantic-surface-default)
-  );
+  background-color: var(--color-semantic-surface-default);
   padding: var(--spacing-1);
 }
 
 .img--bordered {
-  border: var(--border-width-base) solid
-    light-dark(
-      var(--color-semantic-image-border),
-      var(--color-dark-mode-semantic-image-border)
-    );
+  border: var(--border-width-base) solid var(--color-semantic-image-border);
 }
 
 .img--rounded {
@@ -96,9 +82,15 @@
 }
 
 /* albertcss dims every image on a dark page so photos don't glare; here only
- * .img, and a filter has no light-dark(), so it follows the media query. */
+ * .img. A filter has no light-dark(), so selectors follow data-theme, then the
+ * OS; the nearest data-theme wins for one level of nesting. */
+[data-theme="dark"]
+  .img:not(.img--no-dim, [data-theme="dark"] [data-theme="light"] .img) {
+  filter: brightness(0.8) contrast(1.2);
+}
+
 @media (prefers-color-scheme: dark) {
-  .img:not(.img--no-dim) {
+  .img:not(.img--no-dim, [data-theme="light"] .img) {
     filter: brightness(0.8) contrast(1.2);
   }
 }

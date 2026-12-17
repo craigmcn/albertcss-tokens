@@ -50,8 +50,5 @@
 }
 
 .text--muted {
-  color: light-dark(
-    var(--color-semantic-text-muted),
-    var(--color-dark-mode-semantic-text-muted)
-  );
+  color: var(--color-semantic-text-muted);
 }

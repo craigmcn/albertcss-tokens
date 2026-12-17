@@ -1,24 +1,8 @@
-/*
- * dist/css/tokens.css emits flat --color-* (light) and --color-dark-mode-*
- * variables rather than a combined light-dark() pair per token — that
- * pairing happens per-property in each component's own CSS via light-dark(),
- * matching how albertcss's own _root.scss resolves its theme tokens.
- */
-:root {
-  color-scheme: light dark;
-}
-
 /* Transparent components (outline buttons) show the page behind them, so the
  * canvas must follow the colour scheme too, or dark mode is judged on white. */
 body {
-  background-color: light-dark(
-    var(--color-semantic-surface-default),
-    var(--color-dark-mode-semantic-surface-default)
-  );
-  color: light-dark(
-    var(--color-semantic-text-default),
-    var(--color-dark-mode-semantic-text-default)
-  );
+  background-color: var(--color-semantic-surface-default);
+  color: var(--color-semantic-text-default);
   font-family: var(--font-family-body);
   /* albertcss's reset sets this on body; without it Storybook shows text at
    * normal (~1.2), which the Figma components were then measured against. */
@@ -29,10 +13,7 @@ body {
  * the body's dark-mode text colour. These are Storybook-internal classes:
  * recheck a dark docs page after a Storybook upgrade. */
 .sbdocs .docs-story {
-  background-color: light-dark(
-    var(--color-semantic-surface-default),
-    var(--color-dark-mode-semantic-surface-default)
-  );
+  background-color: var(--color-semantic-surface-default);
 }
 
 h1,
