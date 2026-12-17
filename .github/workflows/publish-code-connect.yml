@@ -21,7 +21,10 @@ permissions:
 
 jobs:
   publish:
+    # A dispatch from another branch would publish that branch's templates.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
 
@@ -41,4 +44,4 @@ jobs:
         working-directory: packages/components
         env:
           FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
-        run: npx @figma/code-connect connect publish --skip-update-check --exit-on-unreadable-files
+        run: npx --no-install @figma/code-connect connect publish --skip-update-check --exit-on-unreadable-files

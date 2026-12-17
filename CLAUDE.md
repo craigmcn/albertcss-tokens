@@ -19,7 +19,8 @@ yarn typecheck         # tsc -b (CI), Code Connect templates included; run from 
 
 CI (`.github/workflows/test.yml`): format:check → lint → typecheck → validate and build tokens →
 build-storybook. `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge
-changes a template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so there is no branch ruleset (#62).
+changes a template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so
+there is no branch ruleset (#62).
 
 ## Structure
 

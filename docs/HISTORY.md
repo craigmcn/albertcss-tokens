@@ -486,8 +486,9 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
 
 - **Published twice, on purpose:** a person still publishes from the PR branch, to check the
   snippet in Dev Mode before merging; `publish-code-connect.yml` publishes again on merge to
-  `main` when a template changes, so what's live matches `main`. Republishing is a no-op.
+  `main` when a template changes, so every template on `main` is live. Republishing is a no-op; publish never unpublishes.
 - **Token:** the `FIGMA_ACCESS_TOKEN` Actions secret, scoped to File content: Read-only and Code
   Connect: Write. Figma tokens expire, so rotation steps are in `DESIGN_PROCESS.md` ("Publishing
   Code Connect") and a repeating reminder is set for every 80 days.
-- **Runs queue, never cancel,** so the last merge's templates always end up live.
+- **Runs queue, never cancel,** so the last merge's templates always end up live. A manual run
+  only publishes from `main`, and `npx --no-install` refuses to fetch a CLI other than the pinned one.

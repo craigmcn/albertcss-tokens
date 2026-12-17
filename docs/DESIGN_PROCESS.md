@@ -525,9 +525,13 @@ silently picked the intended token.
 
 Templates are published twice. A person publishes from the PR branch, so the snippet can be checked
 in Dev Mode before merging. Then `.github/workflows/publish-code-connect.yml` publishes again when
-the merge to `main` changes a `*.figma.ts` file or `figma.config.json`, so what's live always
-matches `main`. Republishing the same templates changes nothing. The workflow can also be run by
-hand from the Actions tab (decided 2026-12-17, #89).
+the merge to `main` changes a `*.figma.ts` file or `figma.config.json`, so every template on
+`main` is live. Republishing the same templates changes nothing. The workflow can also be run by
+hand from the Actions tab, on `main` only (decided 2026-12-17, #89).
+
+Publishing never unpublishes. When a template is deleted, or its `// url=` moves to another node,
+the old node keeps its snippet until a person removes it, from `packages/components`:
+`npx @figma/code-connect connect unpublish --node <old node URL> --label React`.
 
 The workflow uses the `FIGMA_ACCESS_TOKEN` Actions secret: a Figma personal access token with only
 the **File content: Read-only** and **Code Connect: Write** scopes. Figma tokens expire, and a 403
@@ -537,7 +541,7 @@ from the publish step usually means this one has. To rotate it:
    scopes and the longest expiry offered.
 2. From the repo, `gh secret set FIGMA_ACCESS_TOKEN` and paste the token at the prompt (it isn't
    echoed). Never paste it into a chat or a file.
-3. Run the workflow by hand from the Actions tab and check it passes.
+3. Run the workflow by hand from the Actions tab, on `main`, and check it passes.
 4. Revoke the old token in Figma.
 
 The token is only ever handled by a person: an agent never asks for it, reads it or prints it.
