@@ -12,7 +12,14 @@ const level = instance.getEnum("Level", {
   "5": "5",
   "6": "6",
 });
-const text = instance.getString("Heading text");
+// Escaped so a brace, angle bracket or entity can't break the JSX child.
+const text = instance
+  .getString("Heading text")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/{/g, "&#123;")
+  .replace(/}/g, "&#125;");
 
 export default {
   example: figma.code`<Heading${level !== "2" ? ` level={${level}}` : ""}>

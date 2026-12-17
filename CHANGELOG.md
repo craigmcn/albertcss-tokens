@@ -112,8 +112,9 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Fixed
 
-- The Button, Alert and Card Code Connect snippets escape Figma text, so a quote in a Card title,
-  or a brace or angle bracket in any of their text, no longer gives broken JSX in Dev Mode.
+- Code Connect snippets escape Figma text in every template, so a quote in an attribute, or a
+  brace or angle bracket in a child, no longer gives broken JSX in Dev Mode, and an entity such as
+  `&amp;` stays as typed.
 - Alert's close button is centred on the first line of text, so it no longer sits high and stays
   level with line one when the message wraps.
 - A small Alert's text has an explicit 1.125 line height instead of `normal`, so its close button

@@ -4,8 +4,11 @@
 import figma from "figma";
 const instance = figma.selectedInstance;
 
-// Escaped, so a quote in the Figma text can't break the attribute.
-const text = instance.getString("Value text").replace(/"/g, "&quot;");
+// Escaped, so a quote can't break the attribute or an entity change the text.
+const text = instance
+  .getString("Value text")
+  .replace(/&/g, "&amp;")
+  .replace(/"/g, "&quot;");
 const size = instance.getEnum("Size", { sm: "sm", base: "base", lg: "lg" });
 // Focus is a CSS state with no prop; error maps to invalid.
 const invalid = instance.getEnum("State", {

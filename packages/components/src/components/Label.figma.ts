@@ -7,7 +7,14 @@ const instance = figma.selectedInstance;
 // In code, size inherits when left out; Figma's base stands for that, as in
 // Text, so it writes no prop.
 const size = instance.getEnum("Size", { sm: "sm", base: "", lg: "lg" });
-const text = instance.getString("Label text");
+// Escaped so a brace, angle bracket or entity can't break the JSX child.
+const text = instance
+  .getString("Label text")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/{/g, "&#123;")
+  .replace(/}/g, "&#125;");
 
 // Figma has no control to point at, so htmlFor is a placeholder: without the
 // control's real id, the control has no accessible name.
