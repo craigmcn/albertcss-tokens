@@ -14,7 +14,14 @@ const weight = instance.getEnum("Weight", {
   semibold: "semibold",
 });
 const tone = instance.getEnum("Tone", { default: "", muted: "muted" });
-const text = instance.getString("Text");
+// Escaped so a brace, angle bracket or entity can't break the JSX child.
+const text = instance
+  .getString("Text")
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/{/g, "&#123;")
+  .replace(/}/g, "&#125;");
 
 // The lede sets its own size and weight, so Text ignores those props on it.
 const props =

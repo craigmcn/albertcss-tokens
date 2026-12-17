@@ -118,7 +118,9 @@ small). Write each one into the component set's description.
 
 Load the `figma:figma-code-connect` skill. Write a parserless `<Name>.figma.ts` next to the `.tsx`
 (`Alert.figma.ts` is the model), mapping every Figma property to a real prop and leaving out
-defaults, as the stories do. Then hand over these commands, run from `packages/components`:
+defaults, as the stories do. Escape every `getString` value: in a JSX child replace `&` first,
+then `<`, `>`, `{` and `}` (`Link.figma.ts`); in a string attribute `&` then `"`
+(`Radio.figma.ts`). Then hand over these commands, run from `packages/components`:
 
 ```sh
 npx @figma/code-connect connect parse

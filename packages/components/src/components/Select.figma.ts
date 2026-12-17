@@ -5,10 +5,13 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 
 const raw = instance.getString("Value text");
-// Escaped, so a quote can't break the attribute or a brace the JSX child.
-const attr = raw.replace(/"/g, "&quot;");
+// Escaped, so a quote can't break the attribute, a brace or angle bracket the
+// JSX child, or an entity change the text in either.
+const attr = raw.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const child = raw
+  .replace(/&/g, "&amp;")
   .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
   .replace(/{/g, "&#123;")
   .replace(/}/g, "&#125;");
 const size = instance.getEnum("Size", { sm: "sm", base: "base", lg: "lg" });
