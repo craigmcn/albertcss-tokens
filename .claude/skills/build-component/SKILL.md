@@ -49,7 +49,7 @@ transparent component is only as readable as the canvas behind it.
 | 5   | Variables in Figma       | Only if step 2 changed tokens: new variables created first (`figma-new-variables.js`), then **the person** imports `dist/figma/`; scopes reapplied |                |
 | 6   | Figma component set      | Built with `use_figma`, rewired, N/N bindings checked by name                                                                                      |                |
 | 7   | Visual check             | Review frame matches Storybook in Light and Dark; **the person** signs off on the design                                                           | `Figma ready`  |
-| 8   | Code Connect             | `<Name>.figma.ts` written; **the person** runs `connect parse` and `connect publish`                                                               |                |
+| 8   | Code Connect             | `<Name>.figma.ts` written, `yarn typecheck` passes; **the person** runs `connect parse` and `connect publish`                                      |                |
 | 9   | Docs, changelog, history | Contract and MDX link the Figma node; `CHANGELOG.md` `[Unreleased]`; `docs/HISTORY.md`                                                             |                |
 | 10  | PR and merge             | CI green, PR merged by the person                                                                                                                  | `Documented`   |
 
@@ -120,8 +120,9 @@ Load the `figma:figma-code-connect` skill. Write a parserless `<Name>.figma.ts` 
 (`Alert.figma.ts` is the model), mapping every Figma property to a real prop and leaving out
 defaults, as the stories do. Escape every `getString` value: in a JSX child replace `&` first,
 then `<`, `>`, `{` and `}` (`Link.figma.ts`); in a string attribute `&` then `"`
-(`Radio.figma.ts`). Run `yarn typecheck`: it checks the templates against Code Connect's
-types (`tsconfig.figma.json`), which `connect parse` doesn't. Then hand over these commands, run
+(`Radio.figma.ts`). Run `yarn typecheck` from the root: it checks the templates against Code
+Connect's API (`tsconfig.figma.json`), which `connect parse` doesn't. It can't check Figma property
+names or enum keys, so check those against the component set. Then hand over these commands, run
 from `packages/components`:
 
 ```sh

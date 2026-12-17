@@ -22,7 +22,7 @@
     "noFallthroughCasesInSwitch": true
   },
   "include": ["src"],
-  // Code Connect templates import the "figma" module, which only exists
-  // inside Figma's template runtime, so tsc can't check them.
+  // Checked by tsconfig.figma.json instead: templates run in Figma's sandbox
+  // and need its "figma" module types, not DOM or Vite ones.
   "exclude": ["src/**/*.figma.ts"]
 }

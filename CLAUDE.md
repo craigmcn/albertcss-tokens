@@ -66,7 +66,7 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 - **Don't edit or fork the `albertcss` repo.** Merging the two is planned as #80, not ad hoc.
 - **Figma:** bind to semantic variables, never raw values; audit bindings by name, not just "is
   bound". The Figma MCP server can't create Code Connect mappings on Professional: write the
-  template and run `connect parse`, then a person publishes. Professional allows one active Code
+  template and run `yarn typecheck`, then a person parses and publishes. Professional allows one active Code
   Connect library (the AlbertCSS Library) and one framework (React).
 - **Changelog:** user-facing changes (tokens, CSS output, components, published files) go under
   `[Unreleased]` in `CHANGELOG.md` in the same PR. Tooling, docs and process don't.
