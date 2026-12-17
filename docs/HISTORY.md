@@ -481,3 +481,13 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   `npx` uses the same CLI version locally. It found one implicit `any` (Card's `child` helper). It checks API shape only: a wrong Figma
   property name or enum key (`getEnum("Typo", …)`) still passes.
 - **Still open in #89:** publishing from CI, which needs a `FIGMA_ACCESS_TOKEN` secret.
+
+## 2026-12-17: Publishing Code Connect from CI (#89)
+
+- **Published twice, on purpose:** a person still publishes from the PR branch, to check the
+  snippet in Dev Mode before merging; `publish-code-connect.yml` publishes again on merge to
+  `main` when a template changes, so what's live matches `main`. Republishing is a no-op.
+- **Token:** the `FIGMA_ACCESS_TOKEN` Actions secret, scoped to File content: Read-only and Code
+  Connect: Write. Figma tokens expire, so rotation steps are in `DESIGN_PROCESS.md` ("Publishing
+  Code Connect") and a repeating reminder is set for every 80 days.
+- **Runs queue, never cancel,** so the last merge's templates always end up live.

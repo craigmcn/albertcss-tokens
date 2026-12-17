@@ -18,7 +18,8 @@ yarn typecheck         # tsc -b (CI), Code Connect templates included; run from 
 ```
 
 CI (`.github/workflows/test.yml`): format:check → lint → typecheck → validate and build tokens →
-build-storybook. No pre-commit hook. The repo is private, so there is no branch ruleset (#62).
+build-storybook. `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge
+changes a template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so there is no branch ruleset (#62).
 
 ## Structure
 
@@ -54,7 +55,7 @@ build-storybook. No pre-commit hook. The repo is private, so there is no branch 
 4. Components are built in the library with `use_figma` (the build-component skill), bound to
    those variables, audited by variable name and checked against Storybook in a screenshot. Code
    Connect templates are published with `npx @figma/code-connect connect publish` by a person
-   with a short-lived token.
+   from the PR branch, then again by CI on merge (`publish-code-connect.yml`).
 5. Code → Figma only. A value explored in Figma first is ported back into the token JSON by hand.
 
 ## Decision rules
