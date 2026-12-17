@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Theming" />
+
+# Theming
+
+Every component has a light and a dark theme. By default a page follows the OS setting; a
+`data-theme` attribute forces one theme for everything inside it.
+
+## How it works
+
+`tokens.css` gives each semantic colour one variable holding both values:
+
+```css
+:root {
+  color-scheme: light dark;
+  --color-semantic-surface-default: light-dark(#ffffff, #222222);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+```
+
+`light-dark()` picks a side from the element's `color-scheme`. `:root` allows both, so the browser
+follows the OS. `data-theme` narrows it to one, and descendants inherit that, so components need no
+theme classes of their own. Components use the variable, `var(--color-semantic-surface-default)`,
+never a raw light or dark value.
+
+Palette colours (`--color-primary`, `--color-dark-mode-primary`) don't change with the theme. They
+are the raw values the semantic colours point to, like Figma's Primitives collection, whose Color
+collection has a Light and a Dark mode.
+
+## Forcing a theme
+
+```html
+<html data-theme="dark">
+  …
+  <section data-theme="light">Always light, even on a dark page</section>
+</html>
+```
+
+Leave the attribute off to follow the OS. A theme switcher sets `data-theme` on `<html>` and
+removes it for "System".
+
+One thing can't follow `color-scheme`: Image's dark-mode dim is a filter, and `light-dark()` only
+works on colours. It follows the nearest `data-theme`, else the OS setting.
+
+## In Storybook
+
+The toolbar's **Theme** menu has System, Light and Dark. **System** is the default and sets
+nothing, so stories follow your OS setting. Light and Dark set `data-theme` on the story and on
+`<body>`, so content rendered outside the story (a portal) and the page background follow too.
+The Backgrounds addon only changes the canvas colour; it doesn't change the theme.

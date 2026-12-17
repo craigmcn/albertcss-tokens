@@ -8,17 +8,11 @@
 
 /* The gap around the dot is the mark colour; the border and dot are the fill. */
 .check__input[type="radio"]:checked {
-  background-color: light-dark(
-    var(--color-semantic-input-checked-mark),
-    var(--color-dark-mode-semantic-input-checked-mark)
-  );
+  background-color: var(--color-semantic-input-checked-mark);
 }
 
 .check__input[type="radio"]:checked::before {
-  background-color: light-dark(
-    var(--color-semantic-input-checked),
-    var(--color-dark-mode-semantic-input-checked)
-  );
+  background-color: var(--color-semantic-input-checked);
   border-radius: var(--radius-circle);
   content: "";
   height: 0.5em;

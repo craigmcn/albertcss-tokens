@@ -492,3 +492,26 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   Code Connect") and a repeating reminder is set for every 80 days.
 - **Runs queue, never cancel,** so the last merge's templates always end up live. A manual run
   only publishes from `main`, and `npx --no-install` refuses to fetch a CLI other than the pinned one.
+
+## 2026-12-17: Theming CSS and the Storybook Theme toolbar (#54, #83)
+
+- **One variable per semantic colour:** a custom Style Dictionary format writes
+  `--color-semantic-*: light-dark(light, dark)` and drops the 102 `--color-dark-mode-semantic-*`
+  variables, so the 127 hand-written `light-dark()` pairs in component CSS became plain `var()`s.
+  Before collapsing, a script checked every pair named a token and its own dark twin, and that no
+  component used a twinned token bare (light in both modes, which would have started switching).
+  Every value matches the old file. Palette dark-mode colours stay plain primitives, as in Figma.
+- **`data-theme`:** `tokens.css` sets `color-scheme: light dark` on `:root` (it was in
+  `index.css`, so a consumer had to add it) and narrows it under `[data-theme]`. `light-dark()`
+  resolves per element, so nested themes need nothing else.
+- **Image's dim** is a filter, which `light-dark()` can't drive. Each `data-theme` (and `:root`
+  under the OS dark query) sets an inherited `--img-dim`, and `.img` uses it, so the nearest theme
+  wins at any depth. A first version used `:not()` selector chains: review found `dark > light >
+dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to (0,5,0).
+- **Toolbar:** System (default, no attribute), Light, Dark. The decorator sets `data-theme` on a
+  `display: contents` wrapper and on `<body>`. Setting the body in a `useEffect` raced the play
+  functions (Image compares its background with the body's), so it's set before the story renders.
+- **Checks:** all 183 stories, play tests and axe, with the OS light and dark and the toolbar
+  forcing the opposite theme: 732 runs, all clean. `check-figma-export.js` reads each side of
+  `light-dark()`, splitting at the top-level comma (an `rgba()` has its own).
+- Visual regression of both themes (#83's last criterion) waits for #72.

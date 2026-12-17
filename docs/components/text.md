@@ -127,7 +127,7 @@ No change across breakpoints, as in albertcss.
 - Text: `text` always, plus `text--lede`, `text--{sm|base|lg}`, `text--{light|normal|semibold}`
   and `text--muted` as needed. There is no `text--body` or `text--default`: the base class is the
   default.
-- `text--muted` uses `light-dark()`, so set `color-scheme: light dark` on `:root`.
+- `text--muted` follows the theme: `tokens.css` uses the OS colour scheme, and `data-theme` forces one.
 - Load Outfit yourself (albertcss uses Google Fonts at 200, 500 and 600; Storybook self-hosts
   `@fontsource-variable/outfit`). Without it the stack falls back to Futura or Avenir, which lack
   the lede's 200.

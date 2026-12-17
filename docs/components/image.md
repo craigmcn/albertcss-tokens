@@ -78,10 +78,11 @@ quieter). The filter is a literal: it isn't a colour, and nothing else uses it.
   doesn't glare on a dark page. Set `dim={false}` for logos, diagrams and screenshots whose colours
   must stay exact. albertcss dims every `<img>` on the page; this dims only `.img`, as a component
   shouldn't style elements it doesn't render. The filter covers the whole element, so a padded
-  frame and the border are dimmed too and show a little darker than the page, as in albertcss. It
-  follows `prefers-color-scheme`, since a filter has no `light-dark()`, so a page forced to one
-  scheme should set `dim={false}`; albertcss's `data-mode` isn't supported (no component here uses
-  it; #80 decides).
+  frame and the border are dimmed too and show a little darker than the page, as in albertcss. A
+  filter has no `light-dark()`, so it follows the nearest `data-theme`, else
+  `prefers-color-scheme`, through an inherited `--img-dim` variable. A page forced with
+  `color-scheme` alone should set `dim={false}`. albertcss's `data-mode` isn't supported (no
+  component here uses it; #80 decides).
 
 ## States
 
@@ -119,8 +120,7 @@ no change across breakpoints, as in albertcss.
 ## Using outside React
 
 `<img class="img img--thumbnail" alt="…">` with the modifiers above, `tokens.css` and
-`Image.css`, and `color-scheme: light dark` on `:root` for the border and background's
-`light-dark()`. The MDX page has the markup.
+`Image.css`. `tokens.css` follows the OS colour scheme; `data-theme` forces one. The MDX page has the markup.
 
 ## Out of scope for this pass
 

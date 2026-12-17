@@ -3,14 +3,8 @@
  * so `.badge--default` has no rule of its own. See docs/components/badge.md.
  */
 .badge {
-  background-color: light-dark(
-    var(--color-semantic-badge-default-bg),
-    var(--color-dark-mode-semantic-badge-default-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-default-text),
-    var(--color-dark-mode-semantic-badge-default-text)
-  );
+  background-color: var(--color-semantic-badge-default-bg);
+  color: var(--color-semantic-badge-default-text);
   border-radius: var(--radius-md);
   display: inline-block;
   /* em, not albertcss's rem: a badge in a heading grows with it, as albertcss's
@@ -35,91 +29,43 @@
 }
 
 .badge--primary {
-  background-color: light-dark(
-    var(--color-semantic-badge-primary-bg),
-    var(--color-dark-mode-semantic-badge-primary-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-primary-text),
-    var(--color-dark-mode-semantic-badge-primary-text)
-  );
+  background-color: var(--color-semantic-badge-primary-bg);
+  color: var(--color-semantic-badge-primary-text);
 }
 
 .badge--secondary {
-  background-color: light-dark(
-    var(--color-semantic-badge-secondary-bg),
-    var(--color-dark-mode-semantic-badge-secondary-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-secondary-text),
-    var(--color-dark-mode-semantic-badge-secondary-text)
-  );
+  background-color: var(--color-semantic-badge-secondary-bg);
+  color: var(--color-semantic-badge-secondary-text);
 }
 
 .badge--success {
-  background-color: light-dark(
-    var(--color-semantic-badge-success-bg),
-    var(--color-dark-mode-semantic-badge-success-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-success-text),
-    var(--color-dark-mode-semantic-badge-success-text)
-  );
+  background-color: var(--color-semantic-badge-success-bg);
+  color: var(--color-semantic-badge-success-text);
 }
 
 .badge--danger {
-  background-color: light-dark(
-    var(--color-semantic-badge-danger-bg),
-    var(--color-dark-mode-semantic-badge-danger-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-danger-text),
-    var(--color-dark-mode-semantic-badge-danger-text)
-  );
+  background-color: var(--color-semantic-badge-danger-bg);
+  color: var(--color-semantic-badge-danger-text);
 }
 
 .badge--warning {
-  background-color: light-dark(
-    var(--color-semantic-badge-warning-bg),
-    var(--color-dark-mode-semantic-badge-warning-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-warning-text),
-    var(--color-dark-mode-semantic-badge-warning-text)
-  );
+  background-color: var(--color-semantic-badge-warning-bg);
+  color: var(--color-semantic-badge-warning-text);
 }
 
 .badge--info {
-  background-color: light-dark(
-    var(--color-semantic-badge-info-bg),
-    var(--color-dark-mode-semantic-badge-info-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-info-text),
-    var(--color-dark-mode-semantic-badge-info-text)
-  );
+  background-color: var(--color-semantic-badge-info-bg);
+  color: var(--color-semantic-badge-info-text);
 }
 
 .badge--light {
-  background-color: light-dark(
-    var(--color-semantic-badge-light-bg),
-    var(--color-dark-mode-semantic-badge-light-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-light-text),
-    var(--color-dark-mode-semantic-badge-light-text)
-  );
+  background-color: var(--color-semantic-badge-light-bg);
+  color: var(--color-semantic-badge-light-text);
 }
 
 .badge--dark {
-  background-color: light-dark(
-    var(--color-semantic-badge-dark-bg),
-    var(--color-dark-mode-semantic-badge-dark-bg)
-  );
-  color: light-dark(
-    var(--color-semantic-badge-dark-text),
-    var(--color-dark-mode-semantic-badge-dark-text)
-  );
+  background-color: var(--color-semantic-badge-dark-bg);
+  color: var(--color-semantic-badge-dark-text);
 }
 
 /* Forced-colours mode removes the fill, which leaves plain text; an outline

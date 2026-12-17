@@ -62,8 +62,7 @@ minimum height of one line, so it can't be dragged shorter than an Input.
 
 ## Using outside React
 
-Load `tokens.css`, `Input.css` and `Textarea.css`, in that order, with `color-scheme: light dark`
-on `:root`:
+Load `tokens.css`, `Input.css` and `Textarea.css`, in that order. For dark mode, `tokens.css` follows the OS colour scheme, and `data-theme="light"` or `"dark"` on an ancestor forces one (Foundations/Theming):
 
 ```html
 <label class="label" for="message">Message</label>

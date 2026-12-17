@@ -39,26 +39,17 @@
 
 /* The placeholder option (disabled, empty value) reads as empty, like Input's. */
 .select:has(> option[value=""][disabled]:checked) {
-  color: light-dark(
-    var(--color-semantic-text-muted),
-    var(--color-dark-mode-semantic-text-muted)
-  );
+  color: var(--color-semantic-text-muted);
 }
 
 /* Some browsers draw the open list in the select's colour: keep options full
  * strength, except a disabled one (the placeholder), which shouldn't look choosable. */
 .select option {
-  color: light-dark(
-    var(--color-semantic-text-default),
-    var(--color-dark-mode-semantic-text-default)
-  );
+  color: var(--color-semantic-text-default);
 }
 
 .select option:disabled {
-  color: light-dark(
-    var(--color-semantic-text-muted),
-    var(--color-dark-mode-semantic-text-muted)
-  );
+  color: var(--color-semantic-text-muted);
 }
 
 /* A list box shows its options, so it needs neither the caret nor one line's height. */

@@ -8,20 +8,11 @@
  */
 .button {
   align-items: center;
-  background-color: light-dark(
-    var(--color-semantic-button-default-bg),
-    var(--color-dark-mode-semantic-button-default-bg)
-  );
+  background-color: var(--color-semantic-button-default-bg);
   border: var(--border-width-base) solid
-    light-dark(
-      var(--color-semantic-button-default-border),
-      var(--color-dark-mode-semantic-button-default-border)
-    );
+    var(--color-semantic-button-default-border);
   border-radius: var(--radius-md);
-  color: light-dark(
-    var(--color-semantic-button-default-text),
-    var(--color-dark-mode-semantic-button-default-text)
-  );
+  color: var(--color-semantic-button-default-text);
   cursor: pointer;
   display: inline-flex;
   font: inherit;
@@ -37,20 +28,13 @@
 .button:hover:not(:disabled),
 .button:focus-visible {
   background-color: var(--color-semantic-button-default-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-default-hover-border),
-    var(--color-dark-mode-semantic-button-default-hover-border)
-  );
+  border-color: var(--color-semantic-button-default-hover-border);
   color: var(--color-semantic-button-default-hover-text);
   transition: all var(--motion-duration-fast) var(--motion-semantic-enter);
 }
 
 .button:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-default-focus-ring),
-      var(--color-dark-mode-semantic-button-default-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-default-focus-ring);
   /* Invisible normally; forced-colors mode drops box-shadow but paints this,
    * so keyboard focus stays visible in high contrast. */
   outline: 2px solid transparent;
@@ -71,177 +55,99 @@
 }
 
 .button--primary {
-  border-color: light-dark(
-    var(--color-semantic-button-primary-border),
-    var(--color-dark-mode-semantic-button-primary-border)
-  );
-  color: light-dark(
-    var(--color-semantic-button-primary-text),
-    var(--color-dark-mode-semantic-button-primary-text)
-  );
+  border-color: var(--color-semantic-button-primary-border);
+  color: var(--color-semantic-button-primary-text);
 }
 
 .button--primary:hover:not(:disabled),
 .button--primary:focus-visible {
   background-color: var(--color-semantic-button-primary-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-primary-hover-border),
-    var(--color-dark-mode-semantic-button-primary-hover-border)
-  );
+  border-color: var(--color-semantic-button-primary-hover-border);
   color: var(--color-semantic-button-primary-hover-text);
 }
 
 .button--primary:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-primary-focus-ring),
-      var(--color-dark-mode-semantic-button-primary-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-primary-focus-ring);
 }
 
 .button--secondary {
-  border-color: light-dark(
-    var(--color-semantic-button-secondary-border),
-    var(--color-dark-mode-semantic-button-secondary-border)
-  );
-  color: light-dark(
-    var(--color-semantic-button-secondary-text),
-    var(--color-dark-mode-semantic-button-secondary-text)
-  );
+  border-color: var(--color-semantic-button-secondary-border);
+  color: var(--color-semantic-button-secondary-text);
 }
 
 .button--secondary:hover:not(:disabled),
 .button--secondary:focus-visible {
   background-color: var(--color-semantic-button-secondary-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-secondary-hover-border),
-    var(--color-dark-mode-semantic-button-secondary-hover-border)
-  );
+  border-color: var(--color-semantic-button-secondary-hover-border);
   color: var(--color-semantic-button-secondary-hover-text);
 }
 
 .button--secondary:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-secondary-focus-ring),
-      var(--color-dark-mode-semantic-button-secondary-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-secondary-focus-ring);
 }
 
 .button--danger {
-  border-color: light-dark(
-    var(--color-semantic-button-danger-border),
-    var(--color-dark-mode-semantic-button-danger-border)
-  );
-  color: light-dark(
-    var(--color-semantic-button-danger-text),
-    var(--color-dark-mode-semantic-button-danger-text)
-  );
+  border-color: var(--color-semantic-button-danger-border);
+  color: var(--color-semantic-button-danger-text);
 }
 
 .button--danger:hover:not(:disabled),
 .button--danger:focus-visible {
   background-color: var(--color-semantic-button-danger-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-danger-hover-border),
-    var(--color-dark-mode-semantic-button-danger-hover-border)
-  );
+  border-color: var(--color-semantic-button-danger-hover-border);
   color: var(--color-semantic-button-danger-hover-text);
 }
 
 .button--danger:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-danger-focus-ring),
-      var(--color-dark-mode-semantic-button-danger-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-danger-focus-ring);
 }
 
 .button--info {
-  border-color: light-dark(
-    var(--color-semantic-button-info-border),
-    var(--color-dark-mode-semantic-button-info-border)
-  );
-  color: light-dark(
-    var(--color-semantic-button-info-text),
-    var(--color-dark-mode-semantic-button-info-text)
-  );
+  border-color: var(--color-semantic-button-info-border);
+  color: var(--color-semantic-button-info-text);
 }
 
 .button--info:hover:not(:disabled),
 .button--info:focus-visible {
   background-color: var(--color-semantic-button-info-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-info-hover-border),
-    var(--color-dark-mode-semantic-button-info-hover-border)
-  );
+  border-color: var(--color-semantic-button-info-hover-border);
   color: var(--color-semantic-button-info-hover-text);
 }
 
 .button--info:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-info-focus-ring),
-      var(--color-dark-mode-semantic-button-info-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-info-focus-ring);
 }
 
 .button--success {
-  border-color: light-dark(
-    var(--color-semantic-button-success-border),
-    var(--color-dark-mode-semantic-button-success-border)
-  );
-  color: light-dark(
-    var(--color-semantic-button-success-text),
-    var(--color-dark-mode-semantic-button-success-text)
-  );
+  border-color: var(--color-semantic-button-success-border);
+  color: var(--color-semantic-button-success-text);
 }
 
 .button--success:hover:not(:disabled),
 .button--success:focus-visible {
   background-color: var(--color-semantic-button-success-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-success-hover-border),
-    var(--color-dark-mode-semantic-button-success-hover-border)
-  );
+  border-color: var(--color-semantic-button-success-hover-border);
   color: var(--color-semantic-button-success-hover-text);
 }
 
 .button--success:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-success-focus-ring),
-      var(--color-dark-mode-semantic-button-success-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-success-focus-ring);
 }
 
 .button--warning {
-  border-color: light-dark(
-    var(--color-semantic-button-warning-border),
-    var(--color-dark-mode-semantic-button-warning-border)
-  );
-  color: light-dark(
-    var(--color-semantic-button-warning-text),
-    var(--color-dark-mode-semantic-button-warning-text)
-  );
+  border-color: var(--color-semantic-button-warning-border);
+  color: var(--color-semantic-button-warning-text);
 }
 
 .button--warning:hover:not(:disabled),
 .button--warning:focus-visible {
   background-color: var(--color-semantic-button-warning-hover-bg);
-  border-color: light-dark(
-    var(--color-semantic-button-warning-hover-border),
-    var(--color-dark-mode-semantic-button-warning-hover-border)
-  );
+  border-color: var(--color-semantic-button-warning-hover-border);
   color: var(--color-semantic-button-warning-hover-text);
 }
 
 .button--warning:focus-visible {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-button-warning-focus-ring),
-      var(--color-dark-mode-semantic-button-warning-focus-ring)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-warning-focus-ring);
 }
 
 .button--lg {

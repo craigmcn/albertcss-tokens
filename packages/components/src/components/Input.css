@@ -4,21 +4,11 @@
  */
 .input {
   background-clip: padding-box;
-  background-color: light-dark(
-    var(--color-semantic-surface-default),
-    var(--color-dark-mode-semantic-surface-default)
-  );
-  border: var(--border-width-base) solid
-    light-dark(
-      var(--color-semantic-input-border),
-      var(--color-dark-mode-semantic-input-border)
-    );
+  background-color: var(--color-semantic-surface-default);
+  border: var(--border-width-base) solid var(--color-semantic-input-border);
   border-radius: var(--radius-md);
   box-sizing: border-box;
-  color: light-dark(
-    var(--color-semantic-text-default),
-    var(--color-dark-mode-semantic-text-default)
-  );
+  color: var(--color-semantic-text-default);
   display: block;
   font-family: inherit;
   font-size: var(--font-size-base);
@@ -31,20 +21,13 @@
 }
 
 .input::placeholder {
-  color: light-dark(
-    var(--color-semantic-text-muted),
-    var(--color-dark-mode-semantic-text-muted)
-  );
+  color: var(--color-semantic-text-muted);
   opacity: 1;
 }
 
 /* :focus, not :focus-visible: a text field shows focus however it got it. */
 .input:focus {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-focus-ring-primary),
-      var(--color-dark-mode-semantic-focus-ring-primary)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-focus-ring-primary);
   /* Invisible normally; forced-colors mode drops box-shadow but paints this. */
   outline: 2px solid transparent;
 }
@@ -57,19 +40,12 @@
 /* The attribute too, so plain HTML needs no class for the error state. */
 .input--invalid,
 .input[aria-invalid="true"] {
-  border-color: light-dark(
-    var(--color-semantic-input-error-border),
-    var(--color-dark-mode-semantic-input-error-border)
-  );
+  border-color: var(--color-semantic-input-error-border);
 }
 
 .input--invalid:focus,
 .input[aria-invalid="true"]:focus {
-  box-shadow: 0 0 0 0.2rem
-    light-dark(
-      var(--color-semantic-focus-ring-danger),
-      var(--color-dark-mode-semantic-focus-ring-danger)
-    );
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-focus-ring-danger);
 }
 
 .input--sm {

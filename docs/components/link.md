@@ -112,7 +112,7 @@ No change across breakpoints, as in albertcss.
 - Hover, visited, active and focus are pseudo-classes, not classes.
 - A router's own link component takes the same classes, so it needs no wrapper (React Router's
   `<Link className="link">`).
-- `color-scheme: light dark` on `:root`, so `light-dark()` follows the user's mode.
+- `tokens.css` follows the OS colour scheme; `data-theme` on an ancestor forces one.
 
 ## Out of scope for this pass
 

@@ -62,8 +62,9 @@ section:
 
 - The plain CSS class names (base class, variant modifiers, size modifiers) and any that are
   no-ops (e.g. a "default size" modifier with no actual CSS rule).
-- Anything needed beyond the component's own stylesheet — e.g. `color-scheme: light dark;` for
-  `light-dark()` to resolve correctly, or any other global rule the component silently depends on.
+- Anything needed beyond the component's own stylesheet and `tokens.css` (which sets
+  `color-scheme` and the `data-theme` override), e.g. any global rule the component silently
+  depends on.
 - Which states are classes vs. native HTML attributes/pseudo-classes (e.g. `disabled` is an
   attribute, not a class).
 

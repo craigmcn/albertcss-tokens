@@ -79,10 +79,7 @@ no React), so it works in any HTML/JS project with no build step and no framewor
      href="packages/components/src/components/Button.css"
    />
    ```
-2. Set `color-scheme: light dark;` on `:root` (or an ancestor of every button) — without it,
-   `light-dark()` always resolves to the light value, regardless of the user's actual OS/browser
-   preference. `packages/components/src/index.css` does this for Storybook; a standalone consumer
-   needs the same rule themselves, it isn't bundled into `Button.css`.
+2. Nothing to set for dark mode: `tokens.css` follows the OS colour scheme, and `data-theme="light"` or `"dark"` on an ancestor forces one (Foundations/Theming).
 3. Apply classes directly — no JS required:
    ```html
    <button class="button button--primary button--sm">Save</button>

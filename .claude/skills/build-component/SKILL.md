@@ -36,7 +36,8 @@ a component built from nothing; the first new component (Phase 3, batch 1) does 
 rework still found a bug, missing tests and a Storybook canvas problem in steps 1–4, so check them.
 
 Check dark mode with axe (`@storybook/addon-a11y` or a Playwright sweep), not just by eye: a
-transparent component is only as readable as the canvas behind it.
+transparent component is only as readable as the canvas behind it. Check both the OS setting and
+the toolbar's Theme (`&globals=theme:dark` in a story URL), which sets `data-theme`.
 
 ## Steps
 
@@ -73,7 +74,9 @@ same (Alert reused `semantic.focusRing.*`), and don't make a token for a derived
 
 ### 3–4. Code and stories
 
-Match the existing components' shape: `packages/components/src/components/Alert.*`. Story titles use
+Match the existing components' shape: `packages/components/src/components/Alert.*`. Colours are
+`var(--color-semantic-…)`, which already holds both themes: never write `light-dark()` in a
+component. Story titles use
 the plain group names (`Components/`, `Patterns/`), never the Atomic level. Before step 6, run
 `yarn storybook` and measure the main stories, so the Figma build has numbers to hit:
 

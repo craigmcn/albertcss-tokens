@@ -72,6 +72,12 @@ Each semantic colour aliases the palette colour it resolves to in that mode, nev
 colour; the few that hold a literal (focus rings, some hover borders) keep it as a fixed value. That matches the CSS, where a token with no dark-mode entry uses its light value in both
 modes; an alias inside `Color` would follow the mode instead (Spike D).
 
+In CSS, a semantic colour with a dark value is one variable, `light-dark(light, dark)`, the
+equivalent of a `Color` mode. `tokens.css` sets `color-scheme: light dark` on `:root`, so pages
+follow the OS, and `[data-theme="light"]` or `"dark"` forces one theme for a subtree. Components
+use the variable and never pair light and dark values themselves. The palette's dark-mode colours
+stay plain primitives, as in Figma. The Storybook page is Foundations/Theming (#54, #83).
+
 Values use DTCG 2025.10 shapes (#50): colours as
 `{ "colorSpace": "srgb", "components": [r, g, b], "alpha": 0.5, "hex": "#rrggbb" }` with channels
 from 0 to 1 (`alpha` only when it isn't 1), dimensions as `{ "value": 0.5, "unit": "rem" }` (`px` or

@@ -1,6 +1,6 @@
 // Runs after the build: every Figma colour must equal what the CSS shows in
-// that mode (Dark uses the dark-mode var where one exists, else the light
-// one), every alias must name a real Primitives variable, and styles match too.
+// that mode (a light-dark() pair's own side, else the one value), every alias
+// must name a real Primitives variable, and styles match too.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,18 @@ const fromToken = (v) =>
     .map((i) => parseInt(v.hex.slice(i, i + 2), 16))
     .concat(v.alpha ?? 1)
     .join(",");
+// light-dark(a, b) → [a, b], splitting at the comma outside rgba()'s own.
+function sides(v) {
+  const inner = v.slice("light-dark(".length, -1);
+  let depth = 0;
+  for (let i = 0; i < inner.length; i++) {
+    if (inner[i] === "(") depth++;
+    else if (inner[i] === ")") depth--;
+    else if (inner[i] === "," && depth === 0)
+      return [inner.slice(0, i).trim(), inner.slice(i + 1).trim()];
+  }
+  return [v, v];
+}
 const kebab = (parts) =>
   parts.map((p) => p.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())).join("-");
 const leaves = (node, p = []) =>
@@ -60,9 +72,10 @@ for (const mode of ["Light", "Dark"]) {
   )) {
     checked++;
     const where = `${mode} ${p.join("/")}`;
-    const light = css["color-" + kebab(p)];
-    const want =
-      mode === "Dark" ? (css["color-dark-mode-" + kebab(p)] ?? light) : light;
+    const v = css["color-" + kebab(p)];
+    const want = v?.startsWith("light-dark(")
+      ? sides(v)[mode === "Dark" ? 1 : 0]
+      : v;
     if (!want) errors.push(`${where}: no matching CSS variable`);
     else if (fromCss(want) !== fromToken(t.$value))
       errors.push(`${where}: ${t.$value.hex} doesn't match CSS ${want}`);
