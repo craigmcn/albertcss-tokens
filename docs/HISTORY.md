@@ -470,3 +470,14 @@ The second new component from Phase 3, batch 1 (#63). Contract: `docs/components
   `strokesIncludedInLayout` gives `border-box` sizing, and `lockAspectRatio()` keeps the image's
   shape on resize. A `use_figma` call that throws is rolled back whole: a script that fixed scopes
   then failed on a typo had changed nothing.
+
+## 2026-12-17: Type-checking Code Connect templates (#89)
+
+- **`connect parse` checks nothing on parserless templates:** it only transpiles them, so a
+  syntax error, a misspelled API (`getEnm`) or a bad `// url=` line still exits 0, with or
+  without `--exit-on-unreadable-files`. Lint and Prettier already catch syntax errors.
+- **`yarn typecheck` now covers them** through `packages/components/tsconfig.figma.json`, with
+  Code Connect's `figma-types` and `strict`. `@figma/code-connect` is a pinned devDependency, so
+  `npx` uses the same CLI version locally. It found one implicit `any` (Card's `child` helper). It checks API shape only: a wrong Figma
+  property name or enum key (`getEnum("Typo", …)`) still passes.
+- **Still open in #89:** publishing from CI, which needs a `FIGMA_ACCESS_TOKEN` secret.

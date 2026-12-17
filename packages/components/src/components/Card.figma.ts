@@ -20,7 +20,7 @@ const titleKind = instance.getEnum("Title", {
 });
 // Escaped so a quote or entity can't break the title attribute, and a brace,
 // angle bracket or entity can't break a JSX child.
-const child = (text) =>
+const child = (text: string) =>
   text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

@@ -15,6 +15,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@figma/code-connect": "2.2.0",
     "@fontsource-variable/outfit": "^5.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
