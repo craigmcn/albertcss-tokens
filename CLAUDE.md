@@ -14,7 +14,7 @@ yarn storybook         # build tokens, then Storybook on port 6007
 yarn build-storybook   # static Storybook build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
 yarn lint              # ESLint on packages/components (CI)
-yarn typecheck         # tsc -b (CI); run from the root, not the workspace
+yarn typecheck         # tsc -b (CI), Code Connect templates included; run from the root
 ```
 
 CI (`.github/workflows/test.yml`): format:check → lint → typecheck → validate and build tokens →

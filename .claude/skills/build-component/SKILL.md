@@ -120,7 +120,9 @@ Load the `figma:figma-code-connect` skill. Write a parserless `<Name>.figma.ts` 
 (`Alert.figma.ts` is the model), mapping every Figma property to a real prop and leaving out
 defaults, as the stories do. Escape every `getString` value: in a JSX child replace `&` first,
 then `<`, `>`, `{` and `}` (`Link.figma.ts`); in a string attribute `&` then `"`
-(`Radio.figma.ts`). Then hand over these commands, run from `packages/components`:
+(`Radio.figma.ts`). Run `yarn typecheck`: it checks the templates against Code Connect's
+types (`tsconfig.figma.json`), which `connect parse` doesn't. Then hand over these commands, run
+from `packages/components`:
 
 ```sh
 npx @figma/code-connect connect parse

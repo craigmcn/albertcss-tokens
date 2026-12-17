@@ -436,13 +436,13 @@ pilot (#41) tested the replacements in a sandbox copy of the library file.
 
 ### Decision
 
-| What                       | How it gets into Figma                                                                                            | Who runs it                                                    |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Variables (all tiers)      | Style Dictionary writes one DTCG 2025.10 file per Figma mode; Figma's native import loads them                    | A person (import is UI-only)                                   |
-| Components                 | `use_figma`, binding every property to variables by name, then a `get_screenshot` check against Storybook         | An agent, through the build-component skill (#56)              |
-| Code Connect templates     | Parserless `Component.figma.ts` next to the `.tsx`, checked with `connect parse`, uploaded with `connect publish` | Agent writes and parses; a person or CI publishes with a token |
-| Page and layout references | `generate_figma_design` captures, deleted once they've served their purpose                                       | An agent, on request                                           |
-| Text and effect styles     | `use_figma` from token JSON (native import has no composite types)                                                | An agent                                                       |
+| What                       | How it gets into Figma                                                                                                | Who runs it                                                   |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Variables (all tiers)      | Style Dictionary writes one DTCG 2025.10 file per Figma mode; Figma's native import loads them                        | A person (import is UI-only)                                  |
+| Components                 | `use_figma`, binding every property to variables by name, then a `get_screenshot` check against Storybook             | An agent, through the build-component skill (#56)             |
+| Code Connect templates     | Parserless `Component.figma.ts` next to the `.tsx`, type-checked by `yarn typecheck`, uploaded with `connect publish` | Agent writes and type-checks; a person publishes with a token |
+| Page and layout references | `generate_figma_design` captures, deleted once they've served their purpose                                           | An agent, on request                                          |
+| Text and effect styles     | `use_figma` from token JSON (native import has no composite types)                                                    | An agent                                                      |
 
 Rules that come with it:
 
