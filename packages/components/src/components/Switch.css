@@ -168,11 +168,17 @@
     outline-offset: 2px;
   }
 
-  .switch:disabled {
+  /* After the checked and error rules, so disabled wins in every state. */
+  .switch:disabled,
+  .switch[aria-invalid="true"]:disabled {
     border-color: GrayText;
   }
 
   .switch:disabled::before {
     background-color: GrayText;
+  }
+
+  .switch:disabled::after {
+    background-color: Canvas;
   }
 }

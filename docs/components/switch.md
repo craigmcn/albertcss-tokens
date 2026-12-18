@@ -76,7 +76,7 @@ it after the label (settings-list style) is out of scope for now.
 | Hover    | None                                                          | As Checkbox                               |
 | Focus    | 0.2rem `focusRing.primary` ring around the track              | `:focus-visible`                          |
 | Active   | None                                                          |                                           |
-| Disabled | Opacity 0.5 on the switch and label, `not-allowed` cursor     | Checkbox's rule                           |
+| Disabled | Opacity 0.5 on the switch and label, `not-allowed` cursor     | As Checkbox's rule                        |
 | Error    | `input.errorBorder` border on the track, `focusRing.danger`   | `aria-invalid="true"`                     |
 | Loading  | None                                                          | An async setting shows its own progress   |
 
@@ -94,7 +94,9 @@ No change across breakpoints.
 - **Contrast**: the off track and thumb meet 3:1 against the surface and each other (table above).
 - **Forced colours**: the custom colours are replaced. Unlike Checkbox, the native control can't
   stand in (it would be a checkbox), so the switch keeps its shape in system colours: a
-  `CanvasText` track border, a `CanvasText` thumb when off and a `Highlight` thumb when on.
+  `CanvasText` border and thumb when off, `Highlight` when on, a solid focus outline, and
+  `GrayText` when disabled. The error border isn't shown there (nor is Checkbox's): the message
+  carries the error.
 
 ## Using outside React
 

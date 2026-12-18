@@ -534,3 +534,6 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   right after a click, so the test waits (`waitFor`) for where they end.
 - **Figma:** built every variant with one `make()` (no clones to rewire), 732/732 checks by name and
   size. The marks are vectors built from the CSS `clip-path` polygons.
+- **Review:** the switch draws with both `::before` and `::after` on a checkbox, `:dir()` and
+  `translate`, so it was checked in Playwright's Firefox and WebKit too: identical to Chromium,
+  right-to-left included. In forced colours, disabled now wins over the checked and error rules.

@@ -30,6 +30,8 @@ export const Default: Story = {
     await expect(sw).not.toBeChecked();
     await expect(thumbShift(sw)).toBe(0);
     const off = getComputedStyle(sw).backgroundColor;
+    // The mark is what shows the state without colour: ✕ off, ✓ on.
+    const cross = getComputedStyle(sw, "::after").clipPath;
     await userEvent.click(canvas.getByText("Dark mode"));
     await expect(sw).toBeChecked();
     // Both transition, so wait for where they end.
@@ -37,6 +39,7 @@ export const Default: Story = {
       expect(getComputedStyle(sw).backgroundColor).not.toBe(off);
       expect(thumbShift(sw)).toBe(16);
     });
+    await expect(getComputedStyle(sw, "::after").clipPath).not.toBe(cross);
   },
 };
 
