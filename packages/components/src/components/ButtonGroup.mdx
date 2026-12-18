@@ -1,0 +1,109 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ButtonGroupStories from "./ButtonGroup.stories";
+
+<Meta of={ButtonGroupStories} />
+
+# Button group
+
+Buttons joined into one row, their borders overlapping into one line. Ported from albertcss's
+`.button-group`, with both of its modes:
+
+- **Buttons**: separate actions side by side, such as Bold, Italic and Underline as commands.
+- **Segmented**: radios or checkboxes drawn as buttons, such as Left, Centre and Right
+  alignment. The chosen segment shows its variant's filled look.
+
+<Canvas of={ButtonGroupStories.SegmentedAllVariants} />
+
+## Props
+
+<Controls of={ButtonGroupStories.Default} />
+
+## Components
+
+| Component           | Props                                                                                        | Renders                                 |
+| ------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------- |
+| `ButtonGroup`       | `aria-label` or `aria-labelledby` (one is required), `type`: `group` (default), `radiogroup` | `div.button-group` with that role       |
+| `Button`            | As on its own                                                                                | A button, in buttons mode               |
+| `ButtonGroupOption` | `type`: `radio` (default), `checkbox`; `variant`; `size`; `children`                         | A hidden input, then its `label.button` |
+
+`ButtonGroupOption`'s `className` goes on the label, the visible button; every other prop
+(`name`, `value`, `checked`, `defaultChecked`, `onChange`, `disabled`, `id`, `ref`) goes to the
+`<input>`. Its id comes from `useId` unless you pass one. Use `type="radiogroup"` on the group
+for radio options; checkbox options and buttons use the default `group`. Give every button or
+option in a group the same `variant` and `size`.
+
+Every button after the first moves back by `border.width.base`, so neighbouring borders overlap
+into one line. Inner corners are square; the outer ones keep the button's `radius.md`
+(`radius.lg` for `lg`). The corners follow the reading direction, so in right-to-left text the
+first button is on the right with the rounded right corners (the `RightToLeft` story).
+
+## States
+
+| State    | Visual                                                                                                                          |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Hover    | The button's hover look, raised above its neighbours so its whole border shows                                                  |
+| Focus    | The button's ring, raised. For a segment it's on the label while its input has focus; there's no fill, which would look checked |
+| Checked  | The variant's hover fill, text and border (`semantic.button.<variant>.hover*`), raised                                          |
+| Disabled | 50% opacity. A disabled segment takes no pointer events, so it shows no hover fill                                              |
+
+There's no error state: a required choice gets its message from Form field. `Default` tests the
+1px overlap and the square inner corners; `Segmented` that the chosen segment is filled and
+clicking a label chooses it; `SegmentedKeyboard` that the radios are one tab stop, the ring shows
+on the label and the arrow keys move the choice; `SegmentedCheckboxes` that each checkbox toggles
+on its own and Space toggles it; `SegmentedDisabled` that a disabled segment can't be chosen.
+
+## Accessibility
+
+- **Name**: the group needs `aria-label` or `aria-labelledby`; TypeScript requires one.
+- **Roles**: `group` for buttons and checkboxes, `radiogroup` for radios. Each segment is a native
+  radio or checkbox, named by its label.
+- **Keyboard**: in buttons mode each button is a tab stop. Radio segments are one tab stop, and
+  the arrow keys move the choice, from the native radios. Checkbox segments are a tab stop each
+  and Space toggles them.
+- **Hidden inputs**: clipped to nothing (`clip-path: inset(50%)`), not `display: none`, so they
+  stay focusable and announced. The label takes the pointer.
+- **Not colour alone**: a checked segment changes from an outline to a solid fill.
+- **Contrast**: the same as Button's hover look, which every variant already passes. axe passes
+  on every story in Light and Dark.
+- **Forced colours**: the fill is replaced, so a checked segment uses `Highlight` with
+  `HighlightText`, and focus is a solid outline.
+
+## Using outside React
+
+Load `tokens.css`, `Button.css` and `ButtonGroup.css`. For dark mode, `tokens.css` follows the OS colour scheme, and `data-theme="light"` or `"dark"` on an ancestor forces one (Foundations/Theming):
+
+```html
+<div class="button-group" role="group" aria-label="Text style">
+  <button class="button button--default" type="button">Bold</button>
+  <button class="button button--default" type="button">Italic</button>
+</div>
+
+<div class="button-group" role="radiogroup" aria-label="Alignment">
+  <input
+    class="button-group__input"
+    type="radio"
+    id="a-left"
+    name="align"
+    checked
+  />
+  <label class="button button--primary" for="a-left">Left</label>
+  <input class="button-group__input" type="radio" id="a-right" name="align" />
+  <label class="button button--primary" for="a-right">Right</label>
+</div>
+```
+
+- Classes: `button-group` on the container, `button-group__input` on each hidden input, and the
+  usual `button button--<variant>` (plus `button--sm` or `button--lg`) on each button or label.
+- Each input must come just before its label, and the label's `for` must match its `id`.
+- States are native: `checked` and `disabled` on the input; the label shows them.
+- albertcss's `.button-group` and `.button-group__input` map one to one.
+
+## Out of scope for this pass
+
+- A vertical group, and a toolbar (`role="toolbar"` with a roving tab stop)
+- Icon-only segments: they work with an Icon and an `aria-label`, but no story covers them yet
+- Split buttons and dropdowns (batch 3)
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #135.

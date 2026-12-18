@@ -78,16 +78,16 @@ button's radius. Mixed sizes or variants in one group aren't supported.
 
 ## States
 
-| State    | Visual change                                                        | Notes                                                      |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Default  | Each button's own look                                               |                                                            |
-| Hover    | Button's hover, raised above its neighbours so its border shows      | `z-index: 1`                                               |
-| Focus    | Button's ring; for a segment, on the label when the input is focused | `:focus-visible`, so a click doesn't ring it               |
-| Checked  | The variant's hover fill, text and border, raised                    | Segmented only                                             |
-| Active   | None                                                                 |                                                            |
-| Disabled | Button's 0.5 opacity; for a segment, `:disabled + .button`           |                                                            |
-| Error    | None                                                                 | A required segmented choice gets its error from Form field |
-| Loading  | None                                                                 |                                                            |
+| State    | Visual change                                                        | Notes                                                                                              |
+| -------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Default  | Each button's own look                                               |                                                                                                    |
+| Hover    | Button's hover, raised above its neighbours so its border shows      | `z-index: 1`                                                                                       |
+| Focus    | Button's ring; for a segment, on the label when the input is focused | `:focus-visible`. A segment gets the ring without Button's focus fill, which would look checked    |
+| Checked  | The variant's hover fill, text and border, raised                    | Segmented only                                                                                     |
+| Active   | None                                                                 |                                                                                                    |
+| Disabled | Button's 0.5 opacity; for a segment, `:disabled + .button`           | A disabled segment takes no pointer events, so it gets no hover fill (and no `not-allowed` cursor) |
+| Error    | None                                                                 | A required segmented choice gets its error from Form field                                         |
+| Loading  | None                                                                 |                                                                                                    |
 
 ## Responsive behavior
 
@@ -105,7 +105,8 @@ Select or a menu instead.
   they stay focusable and announced; the label takes the pointer.
 - **Checked isn't colour only**: the fill changes from outline to solid.
 - **Forced colours**: the solid fill is replaced, so a checked segment gets a `Highlight` border
-  and `HighlightText` on `Highlight`, and focus keeps Button's transparent outline.
+  and `HighlightText` on `Highlight`, opted out of forced colours so the text's backplate doesn't
+  hide it, and focus is a solid `CanvasText` outline.
 
 ## Using outside React
 
