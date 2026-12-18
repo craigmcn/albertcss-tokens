@@ -176,7 +176,8 @@
       },
       "text": {
         "default": { "$type": "color", "$value": "{color.black}" },
-        "muted": { "$type": "color", "$value": "{color.grey.700}" }
+        "muted": { "$type": "color", "$value": "{color.grey.700}" },
+        "danger": { "$type": "color", "$value": "{color.red}" }
       },
       "border": {
         "default": { "$type": "color", "$value": "{color.grey.400}" }
@@ -623,7 +624,8 @@
         },
         "text": {
           "default": { "$type": "color", "$value": "{color.white}" },
-          "muted": { "$type": "color", "$value": "{color.grey.200}" }
+          "muted": { "$type": "color", "$value": "{color.grey.200}" },
+          "danger": { "$type": "color", "$value": "{color.dark-mode.red}" }
         },
         "border": {
           "default": { "$type": "color", "$value": "{color.grey.500}" }
