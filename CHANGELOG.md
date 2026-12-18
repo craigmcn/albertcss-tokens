@@ -79,6 +79,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 - Typography tokens: `font.weight.*` (200–600), `font.size.heading.1`–`6` (the browser's heading
   sizes, in rem), and `font.lineHeight.heading` (1.25), `.paragraph` (1.4) and `.control` (1.2).
 - `color.semantic.text.muted` (`grey.700`, `grey.200` in dark mode).
+- `color.semantic.text.danger` (`red`, `dark-mode.red` in dark mode), for error messages and the
+  required marker: 7.0:1 against the page in both themes.
 - `dist/figma/`: font weights as `FONT_WEIGHT` number variables, `Heading/1`–`6` text styles, and
   aliases inside Primitives (`font/size/heading/4` → `font/size/base`).
 - Token validation before every build: a wrong value shape, a hex that doesn't match its colour
@@ -89,6 +91,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Changed
 
+- `dist/figma/`: `semantic/input/border` is offered for fills as well as strokes, for Switch's off
+  track and mark.
 - **Breaking:** each semantic colour with a dark value is one variable,
   `--color-semantic-*: light-dark(light, dark)`. The `--color-dark-mode-semantic-*` variables are
   gone: use `var(--color-semantic-*)` where you paired the two. Palette dark-mode colours
