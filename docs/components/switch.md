@@ -36,18 +36,14 @@ The off track and its mark reuse `input.border`: an unchosen control's outline, 
 on colours are Checkbox's, swapped: a checked fill with the mark colour on top.
 
 Literals, in em so the switch scales with its text, as Checkbox's box does: the 2.25em × 1.25em
-track, the 1em thumb inset 0.125em, the 0.625em marks, the 0.2rem ring and 0.5 opacity when
+track, the 1em thumb inset 0.125em, the 0.625em tick and 0.5em cross, the 0.2rem ring and 0.5 opacity when
 disabled. The track is taller than Checkbox's 1em box, so the first-line offset uses 1.25em.
 
 ## Variants
 
 ```html
 <label class="check">
-  <input
-    class="check__input check__input--switch"
-    type="checkbox"
-    role="switch"
-  />
+  <input class="switch" type="checkbox" role="switch" />
   <span class="check__label">Dark mode</span>
 </label>
 ```
@@ -95,7 +91,8 @@ No change across breakpoints.
 
 ## Using outside React
 
-- The markup above. Load `tokens.css`, `Checkbox.css`, then `Switch.css`.
+- The markup above. Load `tokens.css`, `Checkbox.css`, then `Switch.css`. The input
+  is `switch`, not `check__input`, which would draw a tick and, in forced colours, the native box.
 - Sizes and states as Checkbox: `check--sm`, `check--lg`, `checked`, `disabled`,
   `aria-invalid="true"`. `role="switch"` is required for the announcement, not for the look.
 
