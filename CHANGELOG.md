@@ -91,6 +91,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Changed
 
+- `dist/figma/`: `semantic/input/border` is offered for fills as well as strokes, for Switch's off
+  track and mark.
 - **Breaking:** each semantic colour with a dark value is one variable,
   `--color-semantic-*: light-dark(light, dark)`. The `--color-dark-mode-semantic-*` variables are
   gone: use `var(--color-semantic-*)` where you paired the two. Palette dark-mode colours
