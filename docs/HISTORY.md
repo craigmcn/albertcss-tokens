@@ -515,3 +515,22 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   forcing the opposite theme: 732 runs, all clean. `check-figma-export.js` reads each side of
   `light-dark()`, splitting at the top-level comma (an `rgba()` has its own).
 - Visual regression of both themes (#83's last criterion) waits for #72.
+
+## 2026-12-17: Batch 2 contracts and Switch (#64, #111)
+
+- **Batch 2 started with all four contracts at once** (Switch, Button group #135, Form field #136,
+  List #137) and one token pass, so the batch needed a single variable import. The only new token
+  is `semantic.text.danger`; Switch also needed `semantic.input.border` scoped for fills, which
+  `figma-export.js` now gives it. Each component then gets its own PR.
+- **Switch is its own input class, not `check__input`:** Checkbox's tick rule and its forced-colours
+  rule (`appearance: auto`, and a `content: none !important` on `::before`) would have drawn a tick
+  on the switch and turned it back into a native checkbox. It still uses Checkbox's `check` label.
+- **Forced colours:** a native checkbox can't stand in for a switch, so the switch opts out with
+  `forced-color-adjust: none` and draws itself in system colours. That also keeps the token
+  colours that rules with higher specificity set (the error border, the focus ring's box-shadow),
+  so each of those needed its own system-colour override; the first screenshot showed both leaking.
+  It also stops the transparent outline turning visible, so focus gets a real outline there.
+- **Play tests and transitions:** the track colour and thumb translate are read mid-transition
+  right after a click, so the test waits (`waitFor`) for where they end.
+- **Figma:** built every variant with one `make()` (no clones to rewire), 732/732 checks by name and
+  size. The marks are vectors built from the CSS `clip-path` polygons.

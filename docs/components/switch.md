@@ -11,9 +11,16 @@ is `Switch.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-To be built with `use_figma`: a `Switch` page and component set with `Size` (sm, base, lg) ×
-`State` (default, focus, error, error focus, disabled) × `Checked` (false, true), so 30 variants,
-and a `Label text` property. Link here once built.
+Built with `use_figma` (#111), on its own page of the AlbertCSS Library:
+[Switch component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=190-255).
+`Size` (sm, base, lg) × `State` (default, focus, error, error focus, disabled) × `Checked` (false,
+true), so 30 variants, and a `Label text` property. A one-line-tall `Control` frame centres a
+`Track` (fill and stroke `input.border`, or `input.checked` when on; `input.errorBorder` stroke with
+an error; `radius/pill`; `border/width/base`; the focus ring in `focusRing.primary` or `danger`),
+which holds the `Thumb` (`surface.default`, or `input.checkedMark` when on) and its `Mark` vector
+(the cross in `input.border`, the tick in `input.checked`). The label is a `Body/*` text style
+with its size bound, in `text.default`. 732/732 checks by name and size; heights 21, 24 and 30px;
+Light and Dark match Storybook.
 
 ## Tokens
 

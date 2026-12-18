@@ -82,4 +82,5 @@ Open work is on the [GitHub Project board](https://github.com/users/craigmcn/pro
 rather than this file. Phase 0, the Alert pilot, the build-component skill, text and effect styles
 (#53), the Button rework (#60), Storybook 11, the Card rework (#61), Heading and Text (#97, the
 first component built new), Label (#99), Input (#103), Textarea (#105), Select (#107), Checkbox and Radio (#109, #110), Badge (#114), Link (#117), Icon (#122) and Image (#124) are done, which completes
-Phase 3, batch 1; next is batch 2 (#64: button group, form field, lists, Switch #111) with that skill.
+Phase 3, batch 1. Batch 2 (#64) is under way with that skill: Switch (#111) is done, and Button
+group (#135), Form field (#136) and List (#137) are next, their contracts already agreed.
