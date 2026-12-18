@@ -70,6 +70,10 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   dimmed with albertcss's filter (`dim={false}` keeps colours exact); only `.img` is dimmed, not
   every `<img>`. `alt` is required, and the image is `border-box`, so a frame stays inside
   `max-width: 100%`.
+- `Switch` component (`<input type="checkbox" role="switch">` in Checkbox's label, class `switch`):
+  a track and sliding thumb with a ✕ or ✓ on it, `sm`/`base`/`lg` sizes, `invalid` (a 2px red border, and a red off
+  track) and `disabled`,
+  drawn in system colours in forced-colours mode. New, not a port: albertcss has no switch.
 - `color.semantic.image.border` (`grey.100`, `grey.800` in dark mode), albertcss's image border.
 - `color.semantic.input.checked` (`primary`, `dark-mode.primary` in dark mode) and
   `color.semantic.input.checkedMark` (white, `black` in dark mode), the checked fill and the mark on it.
@@ -91,8 +95,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Changed
 
-- `dist/figma/`: `semantic/input/border` is offered for fills as well as strokes, for Switch's off
-  track and mark.
+- `dist/figma/`: `semantic/input/border` and `semantic/input/errorBorder` are offered for fills as
+  well as strokes, for Switch's off track and mark.
 - **Breaking:** each semantic colour with a dark value is one variable,
   `--color-semantic-*: light-dark(light, dark)`. The `--color-dark-mode-semantic-*` variables are
   gone: use `var(--color-semantic-*)` where you paired the two. Palette dark-mode colours

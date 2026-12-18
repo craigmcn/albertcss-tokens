@@ -515,3 +515,30 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   forcing the opposite theme: 732 runs, all clean. `check-figma-export.js` reads each side of
   `light-dark()`, splitting at the top-level comma (an `rgba()` has its own).
 - Visual regression of both themes (#83's last criterion) waits for #72.
+
+## 2026-12-17: Batch 2 contracts and Switch (#64, #111)
+
+- **Batch 2 started with all four contracts at once** (Switch, Button group #135, Form field #136,
+  List #137) and one token pass, so the batch needed a single variable import. The only new token
+  is `semantic.text.danger`; Switch also needed `semantic.input.border` scoped for fills, which
+  `figma-export.js` now gives it. Each component then gets its own PR.
+- **Switch is its own input class, not `check__input`:** Checkbox's tick rule and its forced-colours
+  rule (`appearance: auto`, and a `content: none !important` on `::before`) would have drawn a tick
+  on the switch and turned it back into a native checkbox. It still uses Checkbox's `check` label.
+- **Forced colours:** a native checkbox can't stand in for a switch, so the switch opts out with
+  `forced-color-adjust: none` and draws itself in system colours. That also keeps the token
+  colours that rules with higher specificity set (the error border, the focus ring's box-shadow),
+  so each of those needed its own system-colour override; the first screenshot showed both leaking.
+  It also stops the transparent outline turning visible, so focus gets a real outline there.
+- **Play tests and transitions:** the track colour and thumb translate are read mid-transition
+  right after a click, so the test waits (`waitFor`) for where they end.
+- **Figma:** built every variant with one `make()` (no clones to rewire), 732/732 checks by name and
+  size. The marks are vectors built from the CSS `clip-path` polygons.
+- **Review:** the switch draws with both `::before` and `::after` on a checkbox, `:dir()` and
+  `translate`, so it was checked in Playwright's Firefox and WebKit too: identical to Chromium,
+  right-to-left included. In forced colours, disabled now wins over the checked and error rules.
+- **Error state, after review:** a 1px red border on the grey off track was about 1.5:1 against
+  it. An error now thickens the border to `border.width.2` and fills the off track and ✕ in
+  `input.errorBorder` (7.0:1 on the page and the thumb). The thumb's inset and travel come from
+  the border width, so at sm (0.125em is 1.75px) the thumb stays inside the 2px border. The width
+  isn't a colour, so it also shows in forced colours.

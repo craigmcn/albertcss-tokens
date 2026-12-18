@@ -1,0 +1,99 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as SwitchStories from "./Switch.stories";
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+An on/off control for a setting that takes effect at once. It's a checkbox with `role="switch"`,
+drawn as a track and a sliding thumb, in Checkbox's label layout. Use Checkbox for a choice that's
+submitted with a form. albertcss has no switch; this one is new.
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=190-255)**: the Switch component set in the AlbertCSS Library, bound to the
+same tokens as the code below.
+
+<Canvas of={SwitchStories.AllStates} />
+
+## Props
+
+<Controls of={SwitchStories.Default} />
+
+## Variants and options
+
+| Prop      | Values             | Default | Tokens                                                                        |
+| --------- | ------------------ | ------- | ----------------------------------------------------------------------------- |
+| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*` on the label; the track is 2.25em × 1.25em                      |
+| `invalid` | boolean            | `false` | `semantic.input.errorBorder` at `border.width.2`, `semantic.focusRing.danger` |
+
+`children` is the label text. `className` goes on the label; every other prop (`checked`,
+`defaultChecked`, `onChange`, `name`, `value`, `required`, `disabled`, `ref`) goes to the
+`<input>`. There's no `indeterminate`: a switch is on or off.
+
+Off, the track is `semantic.input.border` with a `semantic.surface.default` thumb at the start
+and a ✕ in the track colour. On, the track is `semantic.input.checked` with a
+`semantic.input.checkedMark` thumb at the end and a ✓ in the track colour. The track has
+`radius.pill` ends and a `border.width.base` border; the 1em thumb sits 0.125em inside it and
+slides 1em over `motion.duration.fast`. In right-to-left text the track moves to the right of
+the label and the thumb slides to the left.
+
+## States
+
+| State    | Visual                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Off      | `input.border` track, `surface.default` thumb at the start, ✕                                |
+| On       | `input.checked` track, `input.checkedMark` thumb at the end, ✓                               |
+| Focus    | 0.2rem `semantic.focusRing.primary` ring, keyboard focus only                                |
+| Invalid  | A 2px `semantic.input.errorBorder` border; off, the track and ✕ in the same red; danger ring |
+| Disabled | 50% opacity on the switch and text, `not-allowed` cursor                                     |
+
+No hover or active state, as the other form controls. With reduced motion the thumb jumps rather
+than slides. `Default` tests the role, that clicking the text switches it on and that the thumb
+moves 16px; `KeyboardAndFocus` that Tab shows the ring, Space toggles and Enter doesn't;
+`Invalid` that the border is 2px and the off track red; `InvalidChecked` that `invalid` wins over a forwarded `aria-invalid={false}`; `RightToLeft` that
+the thumb slides the other way; `AllSizes` that the track is 31.5, 36 and 45px wide.
+
+## Groups
+
+Switches for related settings can share Checkbox's `check-group` fieldset with a
+`<Label as="legend">` (the `Group` story). Each switch is its own setting, so the group needs no
+shared value.
+
+## Accessibility
+
+- **Name**: the label text. With no `children`, pass `aria-label`.
+- **Role**: `role="switch"` on a checkbox, so screen readers announce "switch, on" or "off".
+  Space toggles; Enter doesn't, as with a checkbox.
+- **Not colour alone**: the thumb's position and its ✕ or ✓ both show the state.
+- **Contrast**: off, the track and the ✕ are 4.8:1 (Light) and 7.3:1 (Dark) against the page and
+  the thumb; on, 7.1:1 and 7.0:1. axe passes on every story in Light and Dark.
+- **Forced colours**: a native checkbox can't stand in for a switch, so the switch keeps its
+  shape in system colours: a `CanvasText` border and thumb when off, `Highlight` when on, a solid
+  focus outline, and `GrayText` when disabled. The error's red isn't shown there, but its 2px
+  border is.
+- **Error**: `invalid` sets `aria-invalid="true"`. Point `aria-describedby` at the message.
+
+## Using outside React
+
+Load `tokens.css`, `Checkbox.css` (for the label layout) and `Switch.css`. For dark mode, `tokens.css` follows the OS colour scheme, and `data-theme="light"` or `"dark"` on an ancestor forces one (Foundations/Theming):
+
+```html
+<label class="check">
+  <input class="switch" type="checkbox" role="switch" checked />
+  <span class="check__label">Dark mode</span>
+</label>
+```
+
+- Classes: `check` on the label (plus `check--sm` or `check--lg`), `switch` on the input. Not
+  `check__input`, which would draw a checkbox's tick.
+- States are native: `checked`, `disabled`, `aria-invalid="true"`. `role="switch"` gives the
+  announcement; the look doesn't depend on it.
+
+## Out of scope for this pass
+
+- A label before the track, and a full-width row with the switch at the end
+- On/off text inside the track
+- A loading state
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #111.

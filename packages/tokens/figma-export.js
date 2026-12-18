@@ -35,8 +35,8 @@ function colorScopes(path) {
   if (/bg$/i.test(role) || role === "surface")
     return ["FRAME_FILL", "SHAPE_FILL"];
   if (/text$/i.test(role)) return ["TEXT_FILL"];
-  // Switch fills its off track and ✕ mark in the unchosen control's border colour.
-  if (role === "border" && path.at(-2) === "input")
+  // Switch fills its off track and ✕ mark in these: grey, or red with an error.
+  if (/border$/i.test(role) && path.at(-2) === "input")
     return ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"];
   if (/border$/i.test(role)) return ["STROKE_COLOR"];
   if (role === "focusRing") return ["STROKE_COLOR", "EFFECT_COLOR"];

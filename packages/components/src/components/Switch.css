@@ -1,0 +1,200 @@
+/*
+ * A checkbox drawn as a track and a sliding thumb; see docs/components/switch.md.
+ * It sits in Checkbox's .check label but isn't a .check__input: that class
+ * draws a tick and, in forced colours, restores the native box.
+ */
+.switch {
+  /* 1 in left-to-right text, -1 in right-to-left, so the thumb slides to the end. */
+  --switch-dir: 1;
+  --switch-border: var(--border-width-base);
+  /* The thumb sits 0.125em inside the outer edge, or against a thicker border. */
+  --switch-inset: max(0.125em, var(--switch-border));
+
+  align-items: center;
+  appearance: none;
+  background-color: var(--color-semantic-input-border);
+  border: var(--switch-border) solid var(--color-semantic-input-border);
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
+  cursor: inherit;
+  display: grid;
+  flex: none;
+  font: inherit;
+  grid-template: 1fr / 1em;
+  height: 1.25em;
+  /* Centred on the first line, as Checkbox's 1em box is. */
+  margin: calc((var(--font-line-height-base) - 1.25) * 0.5em) 0 0;
+  padding: 0 calc(var(--switch-inset) - var(--switch-border));
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-semantic-exit),
+    border-color var(--motion-duration-fast) var(--motion-semantic-exit);
+  width: 2.25em;
+}
+
+.switch:dir(rtl) {
+  --switch-dir: -1;
+}
+
+/* The thumb and its mark share one grid cell and slide together. */
+.switch::before,
+.switch::after {
+  content: "";
+  grid-area: 1 / 1;
+  transition: translate var(--motion-duration-fast) var(--motion-semantic-exit);
+}
+
+.switch::before {
+  background-color: var(--color-semantic-surface-default);
+  border-radius: var(--radius-circle);
+  height: 1em;
+  width: 1em;
+}
+
+/* The mark is a clipped square in a token colour, as Checkbox's tick is. */
+.switch::after {
+  background-color: var(--color-semantic-input-border);
+  clip-path: polygon(
+    20% 0,
+    50% 30%,
+    80% 0,
+    100% 20%,
+    70% 50%,
+    100% 80%,
+    80% 100%,
+    50% 70%,
+    20% 100%,
+    0 80%,
+    30% 50%,
+    0 20%
+  );
+  height: 0.5em;
+  place-self: center;
+  width: 0.5em;
+}
+
+.switch:checked {
+  background-color: var(--color-semantic-input-checked);
+  border-color: var(--color-semantic-input-checked);
+  transition-timing-function: var(--motion-semantic-enter);
+}
+
+/* The track less both insets and the 1em thumb: 1em, a little less at sm with an error. */
+.switch:checked::before,
+.switch:checked::after {
+  transition-timing-function: var(--motion-semantic-enter);
+  translate: calc((1.25em - 2 * var(--switch-inset)) * var(--switch-dir)) 0;
+}
+
+.switch:checked::before {
+  background-color: var(--color-semantic-input-checked-mark);
+}
+
+.switch:checked::after {
+  background-color: var(--color-semantic-input-checked);
+  /* Checkbox's tick. */
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  height: 0.625em;
+  width: 0.625em;
+}
+
+.switch:focus-visible {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-focus-ring-primary);
+  outline: 2px solid transparent;
+}
+
+/* A 1px red line on the grey track was hard to see, so an error thickens the
+ * border and fills the off track red; after :checked, so on keeps its fill. */
+.switch[aria-invalid="true"] {
+  --switch-border: var(--border-width-2);
+
+  background-color: var(--color-semantic-input-error-border);
+  border-color: var(--color-semantic-input-error-border);
+}
+
+.switch[aria-invalid="true"]:not(:checked)::after {
+  background-color: var(--color-semantic-input-error-border);
+}
+
+.switch[aria-invalid="true"]:checked {
+  background-color: var(--color-semantic-input-checked);
+}
+
+.switch[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-focus-ring-danger);
+}
+
+.check:has(> .switch:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch::before,
+  .switch::after {
+    transition: none;
+  }
+}
+
+/* A native checkbox can't stand in for a switch, so keep the shape and draw
+ * it in system colours. forced-color-adjust: none also stops the transparent
+ * outline turning visible, so focus gets a real one. */
+@media (forced-colors: active) {
+  .switch,
+  .switch::before,
+  .switch::after {
+    forced-color-adjust: none;
+  }
+
+  /* Each error selector too: they outrank these and would leak token colours. */
+  .switch,
+  .switch[aria-invalid="true"] {
+    background-color: Canvas;
+    border-color: CanvasText;
+  }
+
+  .switch::before {
+    background-color: CanvasText;
+  }
+
+  .switch::after,
+  .switch[aria-invalid="true"]:not(:checked)::after {
+    background-color: Canvas;
+  }
+
+  .switch:checked,
+  .switch[aria-invalid="true"]:checked {
+    background-color: Canvas;
+    border-color: Highlight;
+  }
+
+  .switch:checked::before {
+    background-color: Highlight;
+  }
+
+  .switch:checked::after {
+    background-color: HighlightText;
+  }
+
+  .switch:focus-visible,
+  .switch[aria-invalid="true"]:focus-visible {
+    box-shadow: none;
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+
+  /* After the checked and error rules, so disabled wins in every state. */
+  .switch:disabled,
+  .switch[aria-invalid="true"]:disabled {
+    border-color: GrayText;
+  }
+
+  .switch:disabled::before {
+    background-color: GrayText;
+  }
+
+  .switch:disabled::after,
+  .switch[aria-invalid="true"]:disabled::after {
+    background-color: Canvas;
+  }
+}
