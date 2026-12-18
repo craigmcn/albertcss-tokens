@@ -74,6 +74,10 @@ export const Invalid: Story = {
     const sw = canvas.getByRole("switch") as HTMLInputElement;
     await expect(sw).toHaveAttribute("aria-invalid", "true");
     await expect(sw.validity.valueMissing).toBe(true);
+    // Thicker than the 1px border, and the off track is filled in the error colour.
+    const style = getComputedStyle(sw);
+    await expect(style.borderTopWidth).toBe("2px");
+    await expect(style.backgroundColor).toBe(style.borderTopColor);
   },
 };
 

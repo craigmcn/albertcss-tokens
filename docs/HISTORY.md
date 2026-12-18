@@ -537,3 +537,8 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
 - **Review:** the switch draws with both `::before` and `::after` on a checkbox, `:dir()` and
   `translate`, so it was checked in Playwright's Firefox and WebKit too: identical to Chromium,
   right-to-left included. In forced colours, disabled now wins over the checked and error rules.
+- **Error state, after review:** a 1px red border on the grey off track was about 1.5:1 against
+  it. An error now thickens the border to `border.width.2` and fills the off track and ✕ in
+  `input.errorBorder` (7.0:1 on the page and the thumb). The thumb's inset and travel come from
+  the border width, so at sm (0.125em is 1.75px) the thumb stays inside the 2px border. The width
+  isn't a colour, so it also shows in forced colours.

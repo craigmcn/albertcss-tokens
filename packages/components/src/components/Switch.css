@@ -6,11 +6,14 @@
 .switch {
   /* 1 in left-to-right text, -1 in right-to-left, so the thumb slides to the end. */
   --switch-dir: 1;
+  --switch-border: var(--border-width-base);
+  /* The thumb sits 0.125em inside the outer edge, or against a thicker border. */
+  --switch-inset: max(0.125em, var(--switch-border));
 
   align-items: center;
   appearance: none;
   background-color: var(--color-semantic-input-border);
-  border: var(--border-width-base) solid var(--color-semantic-input-border);
+  border: var(--switch-border) solid var(--color-semantic-input-border);
   border-radius: var(--radius-pill);
   box-sizing: border-box;
   cursor: inherit;
@@ -21,8 +24,7 @@
   height: 1.25em;
   /* Centred on the first line, as Checkbox's 1em box is. */
   margin: calc((var(--font-line-height-base) - 1.25) * 0.5em) 0 0;
-  /* The thumb sits 0.125em inside the track's outer edge. */
-  padding: 0 calc(0.125em - var(--border-width-base));
+  padding: 0 calc(var(--switch-inset) - var(--switch-border));
   transition:
     background-color var(--motion-duration-fast) var(--motion-semantic-exit),
     border-color var(--motion-duration-fast) var(--motion-semantic-exit);
@@ -76,11 +78,11 @@
   transition-timing-function: var(--motion-semantic-enter);
 }
 
-/* The track is 2em inside the inset and the thumb 1em, so it travels 1em. */
+/* The track less both insets and the 1em thumb: 1em, a little less at sm with an error. */
 .switch:checked::before,
 .switch:checked::after {
   transition-timing-function: var(--motion-semantic-enter);
-  translate: calc(1em * var(--switch-dir)) 0;
+  translate: calc((1.25em - 2 * var(--switch-inset)) * var(--switch-dir)) 0;
 }
 
 .switch:checked::before {
@@ -100,9 +102,21 @@
   outline: 2px solid transparent;
 }
 
-/* After :checked, so an error shows on the on track too. */
+/* A 1px red line on the grey track was hard to see, so an error thickens the
+ * border and fills the off track red; after :checked, so on keeps its fill. */
 .switch[aria-invalid="true"] {
+  --switch-border: var(--border-width-2);
+
+  background-color: var(--color-semantic-input-error-border);
   border-color: var(--color-semantic-input-error-border);
+}
+
+.switch[aria-invalid="true"]:not(:checked)::after {
+  background-color: var(--color-semantic-input-error-border);
+}
+
+.switch[aria-invalid="true"]:checked {
+  background-color: var(--color-semantic-input-checked);
 }
 
 .switch[aria-invalid="true"]:focus-visible {
@@ -143,7 +157,8 @@
     background-color: CanvasText;
   }
 
-  .switch::after {
+  .switch::after,
+  .switch[aria-invalid="true"]:not(:checked)::after {
     background-color: Canvas;
   }
 
@@ -178,7 +193,8 @@
     background-color: GrayText;
   }
 
-  .switch:disabled::after {
+  .switch:disabled::after,
+  .switch[aria-invalid="true"]:disabled::after {
     background-color: Canvas;
   }
 }

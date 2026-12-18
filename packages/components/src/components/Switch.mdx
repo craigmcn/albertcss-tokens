@@ -20,10 +20,10 @@ same tokens as the code below.
 
 ## Variants and options
 
-| Prop      | Values             | Default | Tokens                                                    |
-| --------- | ------------------ | ------- | --------------------------------------------------------- |
-| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*` on the label; the track is 2.25em × 1.25em  |
-| `invalid` | boolean            | `false` | `semantic.input.errorBorder`, `semantic.focusRing.danger` |
+| Prop      | Values             | Default | Tokens                                                                        |
+| --------- | ------------------ | ------- | ----------------------------------------------------------------------------- |
+| `size`    | `sm`, `base`, `lg` | `base`  | `font.size.*` on the label; the track is 2.25em × 1.25em                      |
+| `invalid` | boolean            | `false` | `semantic.input.errorBorder` at `border.width.2`, `semantic.focusRing.danger` |
 
 `children` is the label text. `className` goes on the label; every other prop (`checked`,
 `defaultChecked`, `onChange`, `name`, `value`, `required`, `disabled`, `ref`) goes to the
@@ -38,18 +38,18 @@ the label and the thumb slides to the left.
 
 ## States
 
-| State    | Visual                                                         |
-| -------- | -------------------------------------------------------------- |
-| Off      | `input.border` track, `surface.default` thumb at the start, ✕  |
-| On       | `input.checked` track, `input.checkedMark` thumb at the end, ✓ |
-| Focus    | 0.2rem `semantic.focusRing.primary` ring, keyboard focus only  |
-| Invalid  | `semantic.input.errorBorder` border on or off; danger ring     |
-| Disabled | 50% opacity on the switch and text, `not-allowed` cursor       |
+| State    | Visual                                                                                       |
+| -------- | -------------------------------------------------------------------------------------------- |
+| Off      | `input.border` track, `surface.default` thumb at the start, ✕                                |
+| On       | `input.checked` track, `input.checkedMark` thumb at the end, ✓                               |
+| Focus    | 0.2rem `semantic.focusRing.primary` ring, keyboard focus only                                |
+| Invalid  | A 2px `semantic.input.errorBorder` border; off, the track and ✕ in the same red; danger ring |
+| Disabled | 50% opacity on the switch and text, `not-allowed` cursor                                     |
 
 No hover or active state, as the other form controls. With reduced motion the thumb jumps rather
 than slides. `Default` tests the role, that clicking the text switches it on and that the thumb
 moves 16px; `KeyboardAndFocus` that Tab shows the ring, Space toggles and Enter doesn't;
-`InvalidChecked` that `invalid` wins over a forwarded `aria-invalid={false}`; `RightToLeft` that
+`Invalid` that the border is 2px and the off track red; `InvalidChecked` that `invalid` wins over a forwarded `aria-invalid={false}`; `RightToLeft` that
 the thumb slides the other way; `AllSizes` that the track is 31.5, 36 and 45px wide.
 
 ## Groups
@@ -68,8 +68,8 @@ shared value.
   the thumb; on, 7.1:1 and 7.0:1. axe passes on every story in Light and Dark.
 - **Forced colours**: a native checkbox can't stand in for a switch, so the switch keeps its
   shape in system colours: a `CanvasText` border and thumb when off, `Highlight` when on, a solid
-  focus outline, and `GrayText` when disabled. The error border isn't shown there, as with
-  Checkbox: the error message carries it.
+  focus outline, and `GrayText` when disabled. The error's red isn't shown there, but its 2px
+  border is.
 - **Error**: `invalid` sets `aria-invalid="true"`. Point `aria-describedby` at the message.
 
 ## Using outside React
