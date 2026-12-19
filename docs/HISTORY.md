@@ -542,3 +542,19 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   `input.errorBorder` (7.0:1 on the page and the thumb). The thumb's inset and travel come from
   the border width, so at sm (0.125em is 1.75px) the thumb stays inside the 2px border. The width
   isn't a colour, so it also shows in forced colours.
+
+## 2026-12-18: Button group (#135)
+
+- **Ported both of albertcss's modes:** joined buttons, and segmented radios or checkboxes drawn
+  as buttons. Checked segments use each variant's hover tokens, so no new tokens.
+  `:nth-child(1 of .button)` finds the first and last button past the hidden inputs.
+- **A focused segment gets the ring only:** Button's focus also fills, which on a segment looks
+  checked. A disabled segment takes no pointer events, since Button's hover rule (`:hover:not(:disabled)`)
+  can't see the input's disabled state.
+- **Forced colours:** a checked label in `Highlight` lost its text to Chromium's Canvas
+  backplate, so checked labels opt out (`forced-color-adjust: none`) and get a real outline.
+- **Figma** nests exposed Button instances (State=hover for checked) with a −1px gap, and adds a
+  `Variant` axis the contract didn't plan, so the group switches as one. Code Connect reads each
+  part with `findInstance`: Buttons render through Button's template, segments become
+  `ButtonGroupOption`s from their `Label` and `State`.
+- **Play test lesson:** clicking a label focuses its input, so a later Tab starts from there.

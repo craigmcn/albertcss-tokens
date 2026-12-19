@@ -14,9 +14,19 @@ is `ButtonGroup.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-To be built with `use_figma`: a `Button group` page with a component set of `Mode` (buttons,
-segmented) × `Size` (sm, base, lg), holding three nested Button instances whose variant and
-state stay swappable, and a `Checked` option per segment. Link here once built.
+Built with `use_figma` (#135), on its own page of the AlbertCSS Library:
+[Button group component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=204-431).
+`Mode` (buttons, segmented) × `Size` (sm, base, lg) × `Variant` (the seven Button variants), so 42
+variants. The `Variant` axis wasn't planned: it switches the whole group at once, since a group
+shouldn't mix variants. Each part is an exposed Button instance, so its label and State stay
+editable; a checked segment is Button's hover State, and the segmented variants show the first
+one checked, drawn on top. The gap is −1px (`border.width.base`, which a gap can't bind as a
+negative value) and the inner corners are 0; the outer ones keep Button's `radius/md` (`lg` for
+lg). 1050/1050 checks (each part's Button variant and state, label, corners by name, overlap);
+heights within 0.3px of Storybook. Button's focus State shows the hover fill as well as the
+ring, which a focused segment doesn't, so segments stay on default or hover. Code Connect reads
+each part: Buttons render through Button's own template, and segments become
+`ButtonGroupOption`s, always radios, since Figma can't tell a radio segment from a checkbox one.
 
 ## Tokens
 
