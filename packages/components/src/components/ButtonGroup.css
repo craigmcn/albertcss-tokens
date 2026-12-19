@@ -9,16 +9,20 @@
   vertical-align: middle;
 }
 
-/* Raised while hovered, focused or checked, so its whole border shows over the overlap. */
+/* Raised while hovered, focused or checked, so its whole border shows over the
+ * overlap. Focus goes highest, so a checked or hovered neighbour can't cover its ring. */
 .button-group > .button {
   position: relative;
 }
 
 .button-group > .button:hover,
-.button-group > .button:focus-visible,
-.button-group__input:focus-visible + .button,
 .button-group__input:checked + .button {
   z-index: 1;
+}
+
+.button-group > .button:focus-visible,
+.button-group__input:focus-visible + .button {
+  z-index: 2;
 }
 
 /* "of .button" skips the hidden inputs, which sit between the labels. */

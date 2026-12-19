@@ -63,9 +63,16 @@ const meta: Meta<typeof ButtonGroup> = {
 export default meta;
 type Story = StoryObj<typeof ButtonGroup>;
 
-// One row, borders overlapping into one line, square inner corners.
+// One row, borders overlapping into one line, square inner corners. It renders
+// from args, so the docs page's Controls change it.
 export const Default: Story = {
-  render: () => buttons(),
+  render: (args) => (
+    <ButtonGroup {...args}>
+      {["Bold", "Italic", "Underline"].map((label) => (
+        <Button key={label}>{label}</Button>
+      ))}
+    </ButtonGroup>
+  ),
   play: async ({ canvas }) => {
     await expect(
       canvas.getByRole("group", { name: "Text style" }),
