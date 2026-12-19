@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import { Button, type ButtonSize, type ButtonVariant } from "./Button";
 import { ButtonGroup, ButtonGroupOption } from "./ButtonGroup";
 
@@ -168,11 +168,23 @@ export const SegmentedCheckboxes: Story = {
   ),
   play: async ({ canvas }) => {
     const [bold, italic] = canvas.getAllByRole("checkbox");
+    const label = canvas.getByText("Italic");
+    const rest = getComputedStyle(label).backgroundColor;
     await expect(bold).toBeChecked();
     await expect(italic).not.toBeChecked();
-    await userEvent.click(canvas.getByText("Italic"));
+    await userEvent.click(label);
     await expect(italic).toBeChecked();
     await expect(bold).toBeChecked();
+    await waitFor(() =>
+      expect(getComputedStyle(label).backgroundColor).not.toBe(rest),
+    );
+    // Unchecked under the pointer, it drops the fill at once: hover is border-only.
+    await userEvent.click(label);
+    await expect(italic).not.toBeChecked();
+    await waitFor(() =>
+      expect(getComputedStyle(label).backgroundColor).toBe(rest),
+    );
+    await userEvent.click(label);
     // The click focused Italic's input, so Shift+Tab goes back to Bold.
     await expect(italic).toHaveFocus();
     await userEvent.tab({ shift: true });

@@ -72,7 +72,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   `max-width: 100%`.
 - `ButtonGroup` and `ButtonGroupOption` components (`.button-group`, ported from albertcss's
   `_button-group.scss`): buttons joined with shared borders, and a segmented mode of radios or
-  checkboxes drawn as buttons, the chosen one in its variant's filled look. The group needs an
+  checkboxes drawn as buttons, the chosen one in its variant's filled look (an unchecked segment hovers by border only, so the
+  fill always means chosen). The group needs an
   `aria-label` or `aria-labelledby`.
 - `Switch` component (`<input type="checkbox" role="switch">` in Checkbox's label, class `switch`):
   a track and sliding thumb with a ✕ or ✓ on it, `sm`/`base`/`lg` sizes, `invalid` (a 2px red border, and a red off
