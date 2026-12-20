@@ -1,0 +1,235 @@
+/*
+ * Ported from albertcss's _button-group.scss; see docs/components/button-group.md.
+ * Buttons share borders in one row, and a segmented group draws radios or
+ * checkboxes as buttons: each hidden input is followed by its label.button.
+ */
+.button-group {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+
+/* Raised while hovered, focused or checked, so its whole border shows over the
+ * overlap. Focus goes highest, so a checked or hovered neighbour can't cover its ring. */
+.button-group > .button {
+  position: relative;
+}
+
+.button-group > .button:hover,
+.button-group__input:checked + .button {
+  z-index: 1;
+}
+
+.button-group > .button:focus-visible,
+.button-group__input:focus-visible + .button {
+  z-index: 2;
+}
+
+/* "of .button" skips the hidden inputs, which sit between the labels. */
+.button-group > .button:not(:nth-child(1 of .button)) {
+  border-end-start-radius: 0;
+  border-start-start-radius: 0;
+  margin-inline-start: calc(-1 * var(--border-width-base));
+}
+
+.button-group > .button:not(:nth-last-child(1 of .button)) {
+  border-end-end-radius: 0;
+  border-start-end-radius: 0;
+}
+
+/* Hidden but still focusable and announced; the label takes the pointer. */
+.button-group__input {
+  clip-path: inset(50%);
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Checked: the variant's filled (hover) look, as in albertcss. */
+.button-group__input:checked + .button {
+  background-color: var(--color-semantic-button-default-hover-bg);
+  border-color: var(--color-semantic-button-default-hover-border);
+  color: var(--color-semantic-button-default-hover-text);
+}
+
+.button-group__input:checked + .button--primary {
+  background-color: var(--color-semantic-button-primary-hover-bg);
+  border-color: var(--color-semantic-button-primary-hover-border);
+  color: var(--color-semantic-button-primary-hover-text);
+}
+
+.button-group__input:checked + .button--secondary {
+  background-color: var(--color-semantic-button-secondary-hover-bg);
+  border-color: var(--color-semantic-button-secondary-hover-border);
+  color: var(--color-semantic-button-secondary-hover-text);
+}
+
+.button-group__input:checked + .button--danger {
+  background-color: var(--color-semantic-button-danger-hover-bg);
+  border-color: var(--color-semantic-button-danger-hover-border);
+  color: var(--color-semantic-button-danger-hover-text);
+}
+
+.button-group__input:checked + .button--info {
+  background-color: var(--color-semantic-button-info-hover-bg);
+  border-color: var(--color-semantic-button-info-hover-border);
+  color: var(--color-semantic-button-info-hover-text);
+}
+
+.button-group__input:checked + .button--success {
+  background-color: var(--color-semantic-button-success-hover-bg);
+  border-color: var(--color-semantic-button-success-hover-border);
+  color: var(--color-semantic-button-success-hover-text);
+}
+
+.button-group__input:checked + .button--warning {
+  background-color: var(--color-semantic-button-warning-hover-bg);
+  border-color: var(--color-semantic-button-warning-hover-border);
+  color: var(--color-semantic-button-warning-hover-text);
+}
+
+/* Unchecked, a segment hovers by a doubled border instead: Button's hover fill
+ * is the checked look, so a toggle under the pointer would show no change. An
+ * outline inside the border, not a shadow, so it can't clash with the focus ring. */
+.button-group__input:not(:checked) + .button {
+  /* Set at rest but unstyled, so hover only switches the style: Button's
+   * transition would otherwise animate width and offset in from outside. */
+  outline: var(--border-width-base) none
+    var(--color-semantic-button-default-border);
+  outline-offset: calc(-2 * var(--border-width-base));
+}
+
+.button-group__input:not(:checked) + .button--primary {
+  outline-color: var(--color-semantic-button-primary-border);
+}
+
+.button-group__input:not(:checked) + .button--secondary {
+  outline-color: var(--color-semantic-button-secondary-border);
+}
+
+.button-group__input:not(:checked) + .button--danger {
+  outline-color: var(--color-semantic-button-danger-border);
+}
+
+.button-group__input:not(:checked) + .button--info {
+  outline-color: var(--color-semantic-button-info-border);
+}
+
+.button-group__input:not(:checked) + .button--success {
+  outline-color: var(--color-semantic-button-success-border);
+}
+
+.button-group__input:not(:checked) + .button--warning {
+  outline-color: var(--color-semantic-button-warning-border);
+}
+
+.button-group__input:not(:checked) + .button:hover {
+  background-color: var(--color-semantic-button-default-bg);
+  border-color: var(--color-semantic-button-default-border);
+  color: var(--color-semantic-button-default-text);
+  /* Width and colour again, for a focused segment's transparent outline. */
+  outline: var(--border-width-base) solid
+    var(--color-semantic-button-default-border);
+}
+
+.button-group__input:not(:checked) + .button--primary:hover {
+  background-color: transparent;
+  border-color: var(--color-semantic-button-primary-border);
+  color: var(--color-semantic-button-primary-text);
+  outline-color: var(--color-semantic-button-primary-border);
+}
+
+.button-group__input:not(:checked) + .button--secondary:hover {
+  background-color: transparent;
+  border-color: var(--color-semantic-button-secondary-border);
+  color: var(--color-semantic-button-secondary-text);
+  outline-color: var(--color-semantic-button-secondary-border);
+}
+
+.button-group__input:not(:checked) + .button--danger:hover {
+  background-color: transparent;
+  border-color: var(--color-semantic-button-danger-border);
+  color: var(--color-semantic-button-danger-text);
+  outline-color: var(--color-semantic-button-danger-border);
+}
+
+.button-group__input:not(:checked) + .button--info:hover {
+  background-color: transparent;
+  border-color: var(--color-semantic-button-info-border);
+  color: var(--color-semantic-button-info-text);
+  outline-color: var(--color-semantic-button-info-border);
+}
+
+.button-group__input:not(:checked) + .button--success:hover {
+  background-color: transparent;
+  border-color: var(--color-semantic-button-success-border);
+  color: var(--color-semantic-button-success-text);
+  outline-color: var(--color-semantic-button-success-border);
+}
+
+.button-group__input:not(:checked) + .button--warning:hover {
+  background-color: transparent;
+  border-color: var(--color-semantic-button-warning-border);
+  color: var(--color-semantic-button-warning-text);
+  outline-color: var(--color-semantic-button-warning-border);
+}
+
+/* Focus: the ring only. Button's focus also fills, which would look checked. */
+.button-group__input:focus-visible + .button {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-default-focus-ring);
+  /* Invisible normally; forced-colors mode drops box-shadow but paints this. */
+  outline: 2px solid transparent;
+}
+
+.button-group__input:focus-visible + .button--primary {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-primary-focus-ring);
+}
+
+.button-group__input:focus-visible + .button--secondary {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-secondary-focus-ring);
+}
+
+.button-group__input:focus-visible + .button--danger {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-danger-focus-ring);
+}
+
+.button-group__input:focus-visible + .button--info {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-info-focus-ring);
+}
+
+.button-group__input:focus-visible + .button--success {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-success-focus-ring);
+}
+
+.button-group__input:focus-visible + .button--warning {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-button-warning-focus-ring);
+}
+
+/* No pointer events, so a disabled segment can't take Button's hover fill. */
+.button-group__input:disabled + .button {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* The fill is replaced in forced colours, so checked uses the selection colours.
+ * [class] matches the variant rules' specificity; being later, it wins. Opting
+ * out stops the text's Canvas backplate hiding HighlightText. */
+@media (forced-colors: active) {
+  .button-group__input:checked + .button[class] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  /* Opted out, the transparent outline would stay transparent: draw a real one. */
+  .button-group__input:focus-visible + .button[class] {
+    box-shadow: none;
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}

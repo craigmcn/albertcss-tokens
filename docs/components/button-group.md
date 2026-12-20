@@ -14,9 +14,19 @@ is `ButtonGroup.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-To be built with `use_figma`: a `Button group` page with a component set of `Mode` (buttons,
-segmented) × `Size` (sm, base, lg), holding three nested Button instances whose variant and
-state stay swappable, and a `Checked` option per segment. Link here once built.
+Built with `use_figma` (#135), on its own page of the AlbertCSS Library:
+[Button group component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=204-431).
+`Mode` (buttons, segmented) × `Size` (sm, base, lg) × `Variant` (the seven Button variants), so 42
+variants. The `Variant` axis wasn't planned: it switches the whole group at once, since a group
+shouldn't mix variants. Each part is an exposed Button instance, so its label and State stay
+editable; a checked segment is Button's hover State, and the segmented variants show the first
+one checked, drawn on top. The gap is −1px (`border.width.base`, which a gap can't bind as a
+negative value) and the inner corners are 0; the outer ones keep Button's `radius/md` (`lg` for
+lg). 1050/1050 checks (each part's Button variant and state, label, corners by name, overlap);
+heights within 0.3px of Storybook. Button's focus State shows the hover fill as well as the
+ring, which a focused segment doesn't, so segments stay on default or hover. An unchecked segment's doubled-border hover isn't drawn. Code Connect reads
+each part: Buttons render through Button's own template, and segments become
+`ButtonGroupOption`s, always radios, since Figma can't tell a radio segment from a checkbox one.
 
 ## Tokens
 
@@ -65,7 +75,7 @@ React:
 
 | Component           | Props                                                                                                                           | Renders                                                   |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `ButtonGroup`       | `aria-label` (required), `type`: `group` \| `radiogroup`, children                                                              | `div.button-group` with the role                          |
+| `ButtonGroup`       | `aria-label` or `aria-labelledby` (one required), `type`: `group` \| `radiogroup`, children                                     | `div.button-group` with the role                          |
 | `Button`            | As today                                                                                                                        | A button in buttons mode                                  |
 | `ButtonGroupOption` | `type`: `radio` \| `checkbox`, `variant`, `size`, `name`, `value`, `checked`/`defaultChecked`, `onChange`, `disabled`, children | The hidden input and its `label.button`, ids from `useId` |
 
@@ -78,16 +88,16 @@ button's radius. Mixed sizes or variants in one group aren't supported.
 
 ## States
 
-| State    | Visual change                                                        | Notes                                                      |
-| -------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Default  | Each button's own look                                               |                                                            |
-| Hover    | Button's hover, raised above its neighbours so its border shows      | `z-index: 1`                                               |
-| Focus    | Button's ring; for a segment, on the label when the input is focused | `:focus-visible`, so a click doesn't ring it               |
-| Checked  | The variant's hover fill, text and border, raised                    | Segmented only                                             |
-| Active   | None                                                                 |                                                            |
-| Disabled | Button's 0.5 opacity; for a segment, `:disabled + .button`           |                                                            |
-| Error    | None                                                                 | A required segmented choice gets its error from Form field |
-| Loading  | None                                                                 |                                                            |
+| State    | Visual change                                                                      | Notes                                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Default  | Each button's own look                                                             |                                                                                                                             |
+| Hover    | Button's hover; an unchecked segment keeps its look and its border doubles, raised | `z-index: 1`. A 1px outline inside the border, in the border colour. The fill means checked, so hovering can't look checked |
+| Focus    | Button's ring; for a segment, on the label when the input is focused               | `:focus-visible`, `z-index: 2` so no neighbour covers the ring. No focus fill, which would look checked                     |
+| Checked  | The variant's hover fill, text and border, raised                                  | Segmented only                                                                                                              |
+| Active   | None                                                                               |                                                                                                                             |
+| Disabled | Button's 0.5 opacity; for a segment, `:disabled + .button`                         | A disabled segment takes no pointer events, so it gets no hover fill (and no `not-allowed` cursor)                          |
+| Error    | None                                                                               | A required segmented choice gets its error from Form field                                                                  |
+| Loading  | None                                                                               |                                                                                                                             |
 
 ## Responsive behavior
 
@@ -105,7 +115,8 @@ Select or a menu instead.
   they stay focusable and announced; the label takes the pointer.
 - **Checked isn't colour only**: the fill changes from outline to solid.
 - **Forced colours**: the solid fill is replaced, so a checked segment gets a `Highlight` border
-  and `HighlightText` on `Highlight`, and focus keeps Button's transparent outline.
+  and `HighlightText` on `Highlight`, opted out of forced colours so the text's backplate doesn't
+  hide it, and focus is a solid `CanvasText` outline.
 
 ## Using outside React
 
