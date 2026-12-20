@@ -95,13 +95,45 @@
 /* Unchecked, a segment hovers by a doubled border instead: Button's hover fill
  * is the checked look, so a toggle under the pointer would show no change. An
  * outline inside the border, not a shadow, so it can't clash with the focus ring. */
+.button-group__input:not(:checked) + .button {
+  /* Set at rest but unstyled, so hover only switches the style: Button's
+   * transition would otherwise animate width and offset in from outside. */
+  outline: var(--border-width-base) none
+    var(--color-semantic-button-default-border);
+  outline-offset: calc(-2 * var(--border-width-base));
+}
+
+.button-group__input:not(:checked) + .button--primary {
+  outline-color: var(--color-semantic-button-primary-border);
+}
+
+.button-group__input:not(:checked) + .button--secondary {
+  outline-color: var(--color-semantic-button-secondary-border);
+}
+
+.button-group__input:not(:checked) + .button--danger {
+  outline-color: var(--color-semantic-button-danger-border);
+}
+
+.button-group__input:not(:checked) + .button--info {
+  outline-color: var(--color-semantic-button-info-border);
+}
+
+.button-group__input:not(:checked) + .button--success {
+  outline-color: var(--color-semantic-button-success-border);
+}
+
+.button-group__input:not(:checked) + .button--warning {
+  outline-color: var(--color-semantic-button-warning-border);
+}
+
 .button-group__input:not(:checked) + .button:hover {
   background-color: var(--color-semantic-button-default-bg);
   border-color: var(--color-semantic-button-default-border);
   color: var(--color-semantic-button-default-text);
+  /* Width and colour again, for a focused segment's transparent outline. */
   outline: var(--border-width-base) solid
     var(--color-semantic-button-default-border);
-  outline-offset: calc(-2 * var(--border-width-base));
 }
 
 .button-group__input:not(:checked) + .button--primary:hover {
