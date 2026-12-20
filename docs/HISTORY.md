@@ -551,8 +551,11 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
 - **A focused segment gets the ring only:** Button's focus also fills, which on a segment looks
   checked. A disabled segment takes no pointer events, since Button's hover rule (`:hover:not(:disabled)`)
   can't see the input's disabled state.
-- **Unchecked segments hover by border only** (from review): Button's hover fill is the checked
-  look, so a checkbox segment unchecked under the pointer looked unchanged. Not in albertcss.
+- **Unchecked segments hover with a doubled border** (from review): Button's hover fill is the
+  checked look, so a checkbox segment unchecked under the pointer looked unchanged. Button's
+  `hover-border` alone was too faint, and dimmer in Dark, so a 1px outline inside the border
+  (`outline-offset: -2 × border.width.base`) doubles it; an outline can't clash with the focus
+  ring's box-shadow. Not in albertcss.
 - **Forced colours:** a checked label in `Highlight` lost its text to Chromium's Canvas
   backplate, so checked labels opt out (`forced-color-adjust: none`) and get a real outline.
 - **Figma** nests exposed Button instances (State=hover for checked) with a −1px gap, and adds a

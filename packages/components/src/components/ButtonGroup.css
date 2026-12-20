@@ -92,48 +92,58 @@
   color: var(--color-semantic-button-warning-hover-text);
 }
 
-/* Unchecked, a segment hovers by border only: Button's hover fill is the
- * checked look, so a toggle under the pointer would show no change. */
+/* Unchecked, a segment hovers by a doubled border instead: Button's hover fill
+ * is the checked look, so a toggle under the pointer would show no change. An
+ * outline inside the border, not a shadow, so it can't clash with the focus ring. */
 .button-group__input:not(:checked) + .button:hover {
   background-color: var(--color-semantic-button-default-bg);
-  border-color: var(--color-semantic-button-default-hover-border);
+  border-color: var(--color-semantic-button-default-border);
   color: var(--color-semantic-button-default-text);
+  outline: var(--border-width-base) solid
+    var(--color-semantic-button-default-border);
+  outline-offset: calc(-2 * var(--border-width-base));
 }
 
 .button-group__input:not(:checked) + .button--primary:hover {
   background-color: transparent;
-  border-color: var(--color-semantic-button-primary-hover-border);
+  border-color: var(--color-semantic-button-primary-border);
   color: var(--color-semantic-button-primary-text);
+  outline-color: var(--color-semantic-button-primary-border);
 }
 
 .button-group__input:not(:checked) + .button--secondary:hover {
   background-color: transparent;
-  border-color: var(--color-semantic-button-secondary-hover-border);
+  border-color: var(--color-semantic-button-secondary-border);
   color: var(--color-semantic-button-secondary-text);
+  outline-color: var(--color-semantic-button-secondary-border);
 }
 
 .button-group__input:not(:checked) + .button--danger:hover {
   background-color: transparent;
-  border-color: var(--color-semantic-button-danger-hover-border);
+  border-color: var(--color-semantic-button-danger-border);
   color: var(--color-semantic-button-danger-text);
+  outline-color: var(--color-semantic-button-danger-border);
 }
 
 .button-group__input:not(:checked) + .button--info:hover {
   background-color: transparent;
-  border-color: var(--color-semantic-button-info-hover-border);
+  border-color: var(--color-semantic-button-info-border);
   color: var(--color-semantic-button-info-text);
+  outline-color: var(--color-semantic-button-info-border);
 }
 
 .button-group__input:not(:checked) + .button--success:hover {
   background-color: transparent;
-  border-color: var(--color-semantic-button-success-hover-border);
+  border-color: var(--color-semantic-button-success-border);
   color: var(--color-semantic-button-success-text);
+  outline-color: var(--color-semantic-button-success-border);
 }
 
 .button-group__input:not(:checked) + .button--warning:hover {
   background-color: transparent;
-  border-color: var(--color-semantic-button-warning-hover-border);
+  border-color: var(--color-semantic-button-warning-border);
   color: var(--color-semantic-button-warning-text);
+  outline-color: var(--color-semantic-button-warning-border);
 }
 
 /* Focus: the ring only. Button's focus also fills, which would look checked. */

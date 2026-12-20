@@ -178,7 +178,7 @@ export const SegmentedCheckboxes: Story = {
     await waitFor(() =>
       expect(getComputedStyle(label).backgroundColor).not.toBe(rest),
     );
-    // Unchecked under the pointer, it drops the fill at once: hover is border-only.
+    // Unchecked under the pointer, it drops the fill at once: its hover is a doubled border.
     await userEvent.click(label);
     await expect(italic).not.toBeChecked();
     await waitFor(() =>

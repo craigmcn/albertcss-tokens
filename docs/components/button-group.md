@@ -24,7 +24,7 @@ one checked, drawn on top. The gap is −1px (`border.width.base`, which a gap c
 negative value) and the inner corners are 0; the outer ones keep Button's `radius/md` (`lg` for
 lg). 1050/1050 checks (each part's Button variant and state, label, corners by name, overlap);
 heights within 0.3px of Storybook. Button's focus State shows the hover fill as well as the
-ring, which a focused segment doesn't, so segments stay on default or hover. An unchecked segment's border-only hover isn't drawn. Code Connect reads
+ring, which a focused segment doesn't, so segments stay on default or hover. An unchecked segment's doubled-border hover isn't drawn. Code Connect reads
 each part: Buttons render through Button's own template, and segments become
 `ButtonGroupOption`s, always radios, since Figma can't tell a radio segment from a checkbox one.
 
@@ -88,16 +88,16 @@ button's radius. Mixed sizes or variants in one group aren't supported.
 
 ## States
 
-| State    | Visual change                                                                         | Notes                                                                                                   |
-| -------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Default  | Each button's own look                                                                |                                                                                                         |
-| Hover    | Button's hover; an unchecked segment changes only its border (`hover-border`), raised | `z-index: 1`. The fill means checked, so hovering an unchecked segment can't look checked               |
-| Focus    | Button's ring; for a segment, on the label when the input is focused                  | `:focus-visible`, `z-index: 2` so no neighbour covers the ring. No focus fill, which would look checked |
-| Checked  | The variant's hover fill, text and border, raised                                     | Segmented only                                                                                          |
-| Active   | None                                                                                  |                                                                                                         |
-| Disabled | Button's 0.5 opacity; for a segment, `:disabled + .button`                            | A disabled segment takes no pointer events, so it gets no hover fill (and no `not-allowed` cursor)      |
-| Error    | None                                                                                  | A required segmented choice gets its error from Form field                                              |
-| Loading  | None                                                                                  |                                                                                                         |
+| State    | Visual change                                                                      | Notes                                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Default  | Each button's own look                                                             |                                                                                                                             |
+| Hover    | Button's hover; an unchecked segment keeps its look and its border doubles, raised | `z-index: 1`. A 1px outline inside the border, in the border colour. The fill means checked, so hovering can't look checked |
+| Focus    | Button's ring; for a segment, on the label when the input is focused               | `:focus-visible`, `z-index: 2` so no neighbour covers the ring. No focus fill, which would look checked                     |
+| Checked  | The variant's hover fill, text and border, raised                                  | Segmented only                                                                                                              |
+| Active   | None                                                                               |                                                                                                                             |
+| Disabled | Button's 0.5 opacity; for a segment, `:disabled + .button`                         | A disabled segment takes no pointer events, so it gets no hover fill (and no `not-allowed` cursor)                          |
+| Error    | None                                                                               | A required segmented choice gets its error from Form field                                                                  |
+| Loading  | None                                                                               |                                                                                                                             |
 
 ## Responsive behavior
 

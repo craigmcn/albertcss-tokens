@@ -42,12 +42,12 @@ first button is on the right with the rounded right corners (the `RightToLeft` s
 
 ## States
 
-| State    | Visual                                                                                                                                                               |
-| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hover    | Buttons: the button's hover look. An unchecked segment: only the border darkens, since the fill means checked. Raised above its neighbours so its whole border shows |
-| Focus    | The button's ring, raised. For a segment it's on the label while its input has focus; there's no fill, which would look checked                                      |
-| Checked  | The variant's hover fill, text and border (`semantic.button.<variant>.hover*`), raised                                                                               |
-| Disabled | 50% opacity. A disabled segment takes no pointer events, so it shows no hover fill                                                                                   |
+| State    | Visual                                                                                                                                                                                               |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hover    | Buttons: the button's hover look. An unchecked segment: its border doubles in width (an outline just inside it), since the fill means checked. Raised above its neighbours so its whole border shows |
+| Focus    | The button's ring, raised. For a segment it's on the label while its input has focus; there's no fill, which would look checked                                                                      |
+| Checked  | The variant's hover fill, text and border (`semantic.button.<variant>.hover*`), raised                                                                                                               |
+| Disabled | 50% opacity. A disabled segment takes no pointer events, so it shows no hover fill                                                                                                                   |
 
 There's no error state: a required choice gets its message from Form field. `Default` tests the
 1px overlap and the square inner corners; `Segmented` that the chosen segment is filled and
@@ -66,7 +66,7 @@ on its own, Space toggles it and a segment unchecked under the pointer loses its
 - **Hidden inputs**: clipped to nothing (`clip-path: inset(50%)`), not `display: none`, so they
   stay focusable and announced. The label takes the pointer.
 - **Not colour alone**: a checked segment changes from an outline to a solid fill, and hovering an
-  unchecked one changes only its border, so the fill always means checked.
+  unchecked one only thickens its border, so the fill always means checked.
 - **Contrast**: the same as Button's hover look, which every variant already passes. axe passes
   on every story in Light and Dark.
 - **Forced colours**: the fill is replaced, so a checked segment uses `Highlight` with
