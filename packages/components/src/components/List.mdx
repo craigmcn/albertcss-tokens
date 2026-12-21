@@ -21,12 +21,12 @@ in the AlbertCSS Library, bound to the same tokens as the code below.
 
 <Controls of={ListStories.Default} />
 
-| Prop       | Values                                                          | Default                             | Class                                   |
-| ---------- | --------------------------------------------------------------- | ----------------------------------- | --------------------------------------- |
-| `as`       | `ul`, `ol`                                                      | `ul`                                | The element                             |
-| `marker`   | `disc`, `circle`, `square`, `decimal`, `alpha`, `roman`, `none` | `disc` for `ul`, `decimal` for `ol` | `list--<marker>` (none for the default) |
-| `variant`  | `default`, `inline`, `divided`                                  | `default`                           | `list--inline`, `list--divided`         |
-| `children` | `<li>` elements                                                 |                                     |                                         |
+| Prop       | Values                                                          | Default                             | Class                             |
+| ---------- | --------------------------------------------------------------- | ----------------------------------- | --------------------------------- |
+| `as`       | `ul`, `ol`                                                      | `ul`                                | The element                       |
+| `marker`   | `disc`, `circle`, `square`, `decimal`, `alpha`, `roman`, `none` | `disc` for `ul`, `decimal` for `ol` | `list--<marker>`, only when given |
+| `variant`  | `default`, `inline`, `divided`                                  | `default`                           | `list--inline`, `list--divided`   |
+| `children` | `<li>` elements                                                 |                                     |                                   |
 
 - `inline` and `divided` have no markers, so `marker` is ignored with them
   (`InlineIgnoresMarker`).
@@ -85,8 +85,9 @@ Load `tokens.css`, then `List.css`:
 </dl>
 ```
 
-- Classes: `list` plus one marker or variant modifier; `dlist`. `list--disc` and `list--decimal`
-  exist for overriding an inherited marker, but are the defaults.
+- Classes: `list` plus one marker or variant modifier; `dlist`. A marker class is
+  added whenever `marker` is given, even the element's own, so `disc` can override a nested
+  list's inherited circle.
 - albertcss's `list--*` modifiers map one to one, plus the `list` base class.
 
 ## Out of scope for this pass

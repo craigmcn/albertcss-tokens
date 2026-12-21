@@ -126,17 +126,25 @@ export const Divided: Story = {
     const [first, second] = canvas.getAllByRole("listitem");
     await expect(getComputedStyle(first).borderTopStyle).toBe("none");
     await expect(getComputedStyle(second).borderTopStyle).toBe("solid");
+    // A probe resolves the token to the same colour format as the border.
+    const probe = document.createElement("span");
+    probe.style.color = "var(--color-semantic-border-default)";
+    first.append(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    await expect(getComputedStyle(second).borderTopColor).toBe(expected);
   },
 };
 
-// A nested list indents 2em and has 0.5em below it.
+// A nested list indents 2em and has 0.5em below it. The browser gives a nested
+// ul circles, so an explicit marker="disc" has to be a class to win.
 export const Nested: Story = {
   render: () => (
     <List>
       <li>Dough</li>
       <li>
         Toppings
-        <List marker="circle">
+        <List marker="disc" data-testid="inner">
           <li>Tomato</li>
           <li>Cheese</li>
         </List>
@@ -144,6 +152,12 @@ export const Nested: Story = {
       <li>Oven</li>
     </List>
   ),
+  play: async ({ canvas }) => {
+    const inner = canvas.getByTestId("inner");
+    await expect(marker(inner)).toBe("disc");
+    await expect(getComputedStyle(inner).paddingInlineStart).toBe("32px");
+    await expect(getComputedStyle(inner).marginBottom).toBe("8px");
+  },
 };
 
 // start and reversed pass through to an ol.

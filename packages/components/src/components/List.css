@@ -79,12 +79,12 @@
   margin: 0 0 1em;
 }
 
-.dlist > dt {
+:where(.dlist > dt) {
   font-weight: var(--font-weight-semibold);
   line-height: 1.5;
 }
 
-.dlist > dd {
+:where(.dlist > dd) {
   line-height: 1.5;
   margin: 0 0 0.25em;
 }

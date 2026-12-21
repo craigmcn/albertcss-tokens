@@ -64,12 +64,12 @@ is also a separate line of text, so 3:1 isn't required.
 
 `<List>`:
 
-| Prop       | Values                                                          | Default                             | Class                                   |
-| ---------- | --------------------------------------------------------------- | ----------------------------------- | --------------------------------------- |
-| `as`       | `ul`, `ol`                                                      | `ul`                                | The element                             |
-| `marker`   | `disc`, `circle`, `square`, `decimal`, `alpha`, `roman`, `none` | `disc` for `ul`, `decimal` for `ol` | `list--<marker>` (none for the default) |
-| `variant`  | `default`, `inline`, `divided`                                  | `default`                           | `list--inline`, `list--divided`         |
-| `children` | `<li>` elements                                                 |                                     |                                         |
+| Prop       | Values                                                          | Default                             | Class                             |
+| ---------- | --------------------------------------------------------------- | ----------------------------------- | --------------------------------- |
+| `as`       | `ul`, `ol`                                                      | `ul`                                | The element                       |
+| `marker`   | `disc`, `circle`, `square`, `decimal`, `alpha`, `roman`, `none` | `disc` for `ul`, `decimal` for `ol` | `list--<marker>`, only when given |
+| `variant`  | `default`, `inline`, `divided`                                  | `default`                           | `list--inline`, `list--divided`   |
+| `children` | `<li>` elements                                                 |                                     |                                   |
 
 `inline` and `divided` have no markers. `alpha` and `roman` are lower case, as albertcss's.
 `start` and `reversed` pass through to an `ol`.
@@ -94,8 +94,9 @@ No change across breakpoints. An inline list wraps onto more lines.
 ## Using outside React
 
 - The markup above. Load `tokens.css`, then `List.css`.
-- Classes: `list` plus one marker or variant modifier; `dlist`. `list--disc` and `list--decimal`
-  exist for overriding an inherited marker but are the defaults.
+- Classes: `list` plus one marker or variant modifier; `dlist`. A marker class is
+  added whenever `marker` is given, even the element's own, so `disc` can override a nested
+  list's inherited circle.
 - albertcss's `list--*` modifiers map one to one, plus the `list` base class.
 
 ## Out of scope for this pass

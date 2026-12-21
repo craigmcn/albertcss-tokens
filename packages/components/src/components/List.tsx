@@ -1,55 +1,51 @@
-import type { ComponentProps } from "react";
+import { createElement, type ComponentProps } from "react";
 import "./List.css";
 
 export type ListMarker =
   "disc" | "circle" | "square" | "decimal" | "alpha" | "roman" | "none";
 export type ListVariant = "default" | "inline" | "divided";
 
-export interface ListProps extends ComponentProps<"ol"> {
-  as?: "ul" | "ol";
-  /** Left out, `disc` for a `ul` and `decimal` for an `ol`. Ignored by inline and divided. */
+interface ListOptions {
+  /** Left out, the element's own: `disc` for a `ul`, `decimal` for an `ol`. Ignored by inline and divided. */
   marker?: ListMarker;
   variant?: ListVariant;
 }
+
+// A union, so a ul's ref types as a ul's and start or reversed only fit an ol.
+// No type attribute: the marker sets the numbering, and the two would conflict.
+export type ListProps = ListOptions &
+  (
+    | ({ as?: "ul"; start?: never; reversed?: never } & Omit<
+        ComponentProps<"ul">,
+        "type"
+      >)
+    | ({ as: "ol" } & Omit<ComponentProps<"ol">, "type">)
+  );
 
 export function List({
   as: Tag = "ul",
   marker,
   variant = "default",
-  start,
-  reversed,
   className,
   role,
   ...rest
 }: ListProps) {
-  const fallback = Tag === "ol" ? "decimal" : "disc";
   const plain = variant !== "default";
+  // A marker given is always a class, even the element's own: a nested ul
+  // gets circle from the browser, so marker="disc" must be able to win.
   const classes = [
     "list",
     plain && `list--${variant}`,
-    !plain && marker && marker !== fallback && `list--${marker}`,
+    !plain && marker && `list--${marker}`,
     className,
   ]
     .filter(Boolean)
     .join(" ");
   // Safari drops list semantics with list-style: none, so the role restores them.
-  const unmarked = plain || marker === "none";
+  const listRole = role ?? (plain || marker === "none" ? "list" : undefined);
 
-  return Tag === "ol" ? (
-    <ol
-      className={classes}
-      start={start}
-      reversed={reversed}
-      role={role ?? (unmarked ? "list" : undefined)}
-      {...rest}
-    />
-  ) : (
-    <ul
-      className={classes}
-      role={role ?? (unmarked ? "list" : undefined)}
-      {...(rest as ComponentProps<"ul">)}
-    />
-  );
+  // TypeScript can't tie Tag to its half of the union; createElement accepts it.
+  return createElement(Tag, { className: classes, role: listRole, ...rest });
 }
 
 export type DescriptionListProps = ComponentProps<"dl">;
