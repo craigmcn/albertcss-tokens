@@ -1,0 +1,96 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as ListStories from "./List.stories";
+
+<Meta of={ListStories} />
+
+# List
+
+Bulleted, numbered, unmarked, inline and divided lists, and a description list. Ported from
+albertcss's `_lists.scss` (`list--none`, `--alpha`, `--roman`, `--circle`, `--disc`, `--square`)
+and the list rules in its `_base.scss` (indent, spacing, nested lists, `dt` and `dd`); the inline
+and divided lists are new. albertcss styles bare `ul`, `ol` and `dl`; here the styles are on
+classes, and element defaults wait for `packages/css` (#68).
+
+<Canvas of={ListStories.Markers} />
+
+## Props
+
+<Controls of={ListStories.Default} />
+
+| Prop       | Values                                                          | Default                             | Class                                   |
+| ---------- | --------------------------------------------------------------- | ----------------------------------- | --------------------------------------- |
+| `as`       | `ul`, `ol`                                                      | `ul`                                | The element                             |
+| `marker`   | `disc`, `circle`, `square`, `decimal`, `alpha`, `roman`, `none` | `disc` for `ul`, `decimal` for `ol` | `list--<marker>` (none for the default) |
+| `variant`  | `default`, `inline`, `divided`                                  | `default`                           | `list--inline`, `list--divided`         |
+| `children` | `<li>` elements                                                 |                                     |                                         |
+
+- `inline` and `divided` have no markers, so `marker` is ignored with them
+  (`InlineIgnoresMarker`).
+- `alpha` and `roman` are lower case, as albertcss's.
+- `start` and `reversed` pass through to an `ol` (`StartAndReversed`).
+- `DescriptionList` renders `dl.dlist`; its children are `<dt>` terms and `<dd>` descriptions.
+
+## Spacing
+
+The values are albertcss's, in em, so they follow the text size:
+
+| What                   | Value                                                                   |
+| ---------------------- | ----------------------------------------------------------------------- |
+| Indent                 | 1.1em (2em nested), on the inline start, so RTL flips it                |
+| Below a list           | 1em (0.5em nested)                                                      |
+| Each item              | 1.3em line height, 0.3em below                                          |
+| Inline gap             | `spacing.4` between items, `spacing.1` between rows                     |
+| Divided                | `spacing.2` above and below each item                                   |
+| Divider                | `border.width.base` in `semantic.border.default`, between items only    |
+| Terms and descriptions | 1.5 line height; `dt` in `font.weight.semibold`; 0.25em below each `dd` |
+
+The base rules are in `:where()`, as Text's are, so a container that spaces its children wins
+without a specificity fight. The marker and variant classes keep their weight.
+
+## States
+
+None: lists aren't interactive. Items holding links or buttons take those components' states.
+
+## Accessibility
+
+- **Role**: native `ul`, `ol` and `dl`. Safari drops list semantics with `list-style: none`, so
+  `List` adds `role="list"` for `none`, `inline` and `divided` (`NoMarker`, `Inline`). In plain
+  HTML, add it yourself.
+- **Markers**: decorative, from CSS, so they aren't read as text. An `ol`'s numbers are announced.
+- **Contrast**: text and markers inherit the page's text colour. The divider is 2.8:1 in Light:
+  decorative, since each item is also its own line of text, so 3:1 isn't required. axe passes on
+  every story in Light and Dark.
+
+## Using outside React
+
+Load `tokens.css`, then `List.css`:
+
+```html
+<ul class="list list--square">
+  <li>Flour</li>
+</ul>
+<ol class="list list--alpha">
+  <li>Flour</li>
+</ol>
+<ul class="list list--inline" role="list">
+  <li>Home</li>
+</ul>
+<dl class="dlist">
+  <dt>Token</dt>
+  <dd>A named design value.</dd>
+</dl>
+```
+
+- Classes: `list` plus one marker or variant modifier; `dlist`. `list--disc` and `list--decimal`
+  exist for overriding an inherited marker, but are the defaults.
+- albertcss's `list--*` modifiers map one to one, plus the `list` base class.
+
+## Out of scope for this pass
+
+- Interactive lists (selectable rows, menus): batches 3 and 4.
+- Icon markers and a horizontal description list.
+- Element defaults for bare `ul`, `ol` and `dl`: `packages/css` (#68).
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #137.

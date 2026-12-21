@@ -1,0 +1,90 @@
+/*
+ * Ported from albertcss's _lists.scss and _base.scss list rules; see
+ * docs/components/list.md. Its em values follow the text size.
+ */
+
+/* In :where(), like Text, so a container that spaces its children wins.
+ * Logical padding, not albertcss's margin-left, so markers flip in RTL. */
+:where(.list) {
+  margin: 0 0 1em;
+  padding: 0;
+  padding-inline-start: 1.1em;
+}
+
+:where(.list .list) {
+  margin-bottom: 0.5em;
+  padding-inline-start: 2em;
+}
+
+:where(.list > li) {
+  line-height: 1.3em;
+  margin-bottom: 0.3em;
+}
+
+.list--disc {
+  list-style-type: disc;
+}
+
+.list--circle {
+  list-style-type: circle;
+}
+
+.list--square {
+  list-style-type: square;
+}
+
+.list--decimal {
+  list-style-type: decimal;
+}
+
+.list--alpha {
+  list-style-type: lower-alpha;
+}
+
+.list--roman {
+  list-style-type: lower-roman;
+}
+
+.list--none,
+.list--inline,
+.list--divided {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+/* Gaps, not item margins, so a wrapped row doesn't start indented. */
+.list--inline {
+  column-gap: var(--spacing-4);
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--spacing-1);
+}
+
+.list--inline > li {
+  margin-bottom: 0;
+}
+
+/* A line between items only: the list's own edges stay open. */
+.list--divided > li {
+  margin-bottom: 0;
+  padding-block: var(--spacing-2);
+}
+
+.list--divided > li + li {
+  border-top: var(--border-width-base) solid
+    var(--color-semantic-border-default);
+}
+
+:where(.dlist) {
+  margin: 0 0 1em;
+}
+
+.dlist > dt {
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+}
+
+.dlist > dd {
+  line-height: 1.5;
+  margin: 0 0 0.25em;
+}

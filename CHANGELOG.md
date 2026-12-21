@@ -70,6 +70,11 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   dimmed with albertcss's filter (`dim={false}` keeps colours exact); only `.img` is dimmed, not
   every `<img>`. `alt` is required, and the image is `border-box`, so a frame stays inside
   `max-width: 100%`.
+- `List` and `DescriptionList` components (`.list`, `.dlist`, ported from albertcss's
+  `_lists.scss` and its `_base.scss` list rules): `ul` or `ol` with `disc`, `circle`, `square`,
+  `decimal`, `alpha`, `roman` or `none` markers, and new `inline` (a wrapping row) and `divided`
+  (a line between items) variants. The indent is logical, so markers move to the right in RTL text.
+  Unmarked lists get `role="list"`, which Safari otherwise drops.
 - `FormField` component (`.field`, ported from albertcss's `.form__group` and
   `.form__control-error`): a label, one control, an error message and help text, wired with
   `for`, `aria-describedby` (error first), `invalid` and `required`, plus a `*` marker. `group`
