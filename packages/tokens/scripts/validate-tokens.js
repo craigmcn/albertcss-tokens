@@ -162,6 +162,15 @@ for (const [name, token] of tokens) {
     errors.push(`${name}: ${problem}, got ${JSON.stringify($value)}`);
 }
 
+// tokens.css and Figma's Color modes pair each dark semantic token with its
+// light twin; the CSS skips dark tokens, so an orphan would vanish silently.
+const DARK = "color.dark-mode.semantic.";
+for (const name of tokens.keys()) {
+  if (!name.startsWith(DARK)) continue;
+  const light = `color.semantic.${name.slice(DARK.length)}`;
+  if (!tokens.has(light)) errors.push(`${name}: no light twin ${light}`);
+}
+
 if (errors.length) {
   console.error(
     `✖ ${errors.length} token problem(s):\n  ${errors.join("\n  ")}`,
