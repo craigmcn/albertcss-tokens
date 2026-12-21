@@ -78,23 +78,25 @@ A group (checkboxes, radios, switches) is a fieldset, with the label as its lege
 
 `<FormField>`:
 
-| Prop       | Values             | Default | What it does                                                           |
-| ---------- | ------------------ | ------- | ---------------------------------------------------------------------- |
-| `label`    | node               | none    | Required. The `<Label>`, or the `<legend>` in a group                  |
-| `children` | element(s)         | none    | One control, or the options of a group                                 |
-| `group`    | boolean            | `false` | Render a `fieldset.check-group` with a legend                          |
-| `inline`   | boolean            | `false` | In a group, the options in a wrapping row (`check-group--inline`)      |
-| `help`     | node               | none    | Help text, below the control                                           |
-| `error`    | node               | none    | Error message; when set, the control (or every option) gets `invalid`  |
-| `required` | boolean            | `false` | Sets `required` on the control (radios only, in a group) and shows `*` |
-| `size`     | `sm`, `base`, `lg` | `base`  | Passed to the Label and the control(s)                                 |
-| `id`       | string             | `useId` | The control's id; the help and error ids derive from it                |
+| Prop       | Values             | Default | What it does                                                                         |
+| ---------- | ------------------ | ------- | ------------------------------------------------------------------------------------ |
+| `label`    | node               | none    | Required. The `<Label>`, or the `<legend>` in a group                                |
+| `children` | element(s)         | none    | One control, or the options of a group                                               |
+| `group`    | boolean            | `false` | Render a `fieldset.check-group` with a legend                                        |
+| `inline`   | boolean            | `false` | In a group, the options in a wrapping row (`check-group--inline`)                    |
+| `help`     | node               | none    | Help text, below the control                                                         |
+| `error`    | node               | none    | Error message; when set, the control (or every option) gets `invalid`                |
+| `required` | boolean            | `false` | Sets `required` on the control (radios only, in a group) and shows `*`               |
+| `size`     | `sm`, `base`, `lg` | none    | Passed to the Label and the control(s); left out, the control's own size (or `base`) |
+| `id`       | string             | `useId` | The control's id; the help and error ids derive from it                              |
 
 FormField adds `id`, `aria-describedby` (error first, then help, after any the control already has),
-`invalid`, `required` and `size` to its child with `cloneElement`, so any of the atoms, or a plain
-element taking the same props, works as the control. In a group, `invalid` goes on every option
-and `aria-describedby` on the fieldset. Options without a `name` share one from `useId`, since
-unnamed radios would each be a group of one (found in Button group's review). `required` goes on
+`invalid`, `required` and `size` to its child with `cloneElement`, so any of the atoms, or a component
+taking the same props (`size`, `invalid`), works as the control; a child's own `id` and `size`
+are kept. A lone checkbox or switch goes in a group of one. In a group, `invalid` goes on every option
+and `aria-describedby` on the fieldset. Radios without a `name` share one from `useId`, since
+unnamed radios would each be a group of one (found in Button group's review); checkboxes stay
+unnamed, since a generated name isn't stable. Options inside a fragment count. `required` goes on
 radios only: a required checkbox must itself be checked, so "at least one" is the form's job.
 
 Order: label, control, error, help. The error is closest to the control and read first.

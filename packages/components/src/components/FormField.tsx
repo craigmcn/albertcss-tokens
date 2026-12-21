@@ -1,5 +1,6 @@
 import {
   Children,
+  Fragment,
   cloneElement,
   isValidElement,
   useId,
@@ -29,7 +30,7 @@ type FieldKind =
       /** A fieldset with a legend, for checkboxes, radios or switches. */
       group?: false;
       inline?: never;
-      /** One control: Input, Textarea, Select, or an element taking the same props. */
+      /** One control: Input, Textarea, Select, or a component taking the same props. */
       children: ReactElement<FieldControlProps>;
     }
   | {
@@ -53,6 +54,7 @@ export type FormFieldProps = Omit<
     error?: ReactNode;
     /** Shows the * marker and sets `required` (on radios only, in a group). */
     required?: boolean;
+    /** Left out, the control's own size (or `base`), so the label matches it. */
     size?: InputSize;
     /** The control's id (the fieldset's, in a group); help and error ids derive from it. */
     id?: string;
@@ -64,12 +66,21 @@ const isSet = (node: ReactNode) =>
 const join = (...ids: (string | false | undefined)[]) =>
   ids.filter(Boolean).join(" ") || undefined;
 
+// Options in a fragment (`{cond && <>…</>}`) are still options: Children.map
+// would otherwise clone the fragment itself and miss them.
+const flatten = (nodes: ReactNode): ReactNode[] =>
+  Children.toArray(nodes).flatMap((node) =>
+    isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment
+      ? flatten(node.props.children)
+      : [node],
+  );
+
 export function FormField({
   label,
   help,
   error,
   required = false,
-  size = "base",
+  size,
   id,
   group = false,
   inline = false,
@@ -120,9 +131,10 @@ export function FormField({
   );
 
   if (single) {
+    const controlSize = size ?? single.props.size ?? "base";
     const control = cloneElement(single, {
       id: fieldId,
-      size,
+      size: controlSize,
       "aria-describedby": join(
         single.props["aria-describedby"],
         describedBy,
@@ -133,7 +145,7 @@ export function FormField({
     });
     return (
       <div className={join("field", className)} {...rest}>
-        <Label htmlFor={fieldId} size={size}>
+        <Label htmlFor={fieldId} size={controlSize}>
           {labelText}
         </Label>
         {control}
@@ -142,14 +154,16 @@ export function FormField({
     );
   }
 
-  // Unnamed radios would each be a group of one, so options share a name.
-  const options = Children.map(children, (child) => {
+  const options = flatten(children).map((child, i) => {
     if (!isValidElement<FieldControlProps>(child)) return child;
     const radio = child.type === Radio || child.props.type === "radio";
     return cloneElement(child, {
-      size,
-      name: child.props.name ?? ownId,
+      key: i,
+      ...(size && { size }),
       ...(invalid && { invalid: true }),
+      // Unnamed radios would each be a group of one, so they share a name;
+      // suffixed, so form.elements[name] can't also find the fieldset.
+      ...(radio && { name: child.props.name ?? `${ownId}-option` }),
       // A required checkbox must itself be checked, so only radios get it.
       ...(required && radio && { required: true }),
     });
@@ -167,7 +181,7 @@ export function FormField({
       aria-describedby={join(describedBy, ours)}
       {...rest}
     >
-      <Label as="legend" size={size}>
+      <Label as="legend" size={size ?? "base"}>
         {labelText}
       </Label>
       {options}

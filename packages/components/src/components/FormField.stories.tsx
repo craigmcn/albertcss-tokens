@@ -73,6 +73,15 @@ export const Disabled: Story = {
 export const Small: Story = { args: { size: "sm" } };
 export const Large: Story = { args: { size: "lg" } };
 
+// Left out, the size comes from the control, and the label matches it.
+export const SizeFromControl: Story = {
+  args: { children: <Input type="email" size="lg" /> },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("textbox")).toHaveClass("input--lg");
+    await expect(canvas.getByText("Email")).toHaveClass("label--lg");
+  },
+};
+
 // A description the control already has comes first.
 export const KeepsOwnDescription: Story = {
   args: {
@@ -163,9 +172,10 @@ export const CheckboxGroup: Story = {
     await expect(
       canvas.getByRole("group", { name: "Toppings" }),
     ).toHaveAccessibleDescription("Choose any.");
-    // Options without a name share the group's, so they submit together.
-    const [first, second] = canvas.getAllByRole("checkbox");
-    await expect(first.getAttribute("name")).toBe(second.getAttribute("name"));
+    // Only radios get a shared name: a generated one would make an unnamed
+    // checkbox submit under a key no server can rely on.
+    for (const box of canvas.getAllByRole("checkbox"))
+      await expect(box).not.toHaveAttribute("name");
   },
 };
 
@@ -195,6 +205,28 @@ export const RadioGroup: Story = {
 };
 
 // Every option is invalid, and the message describes the fieldset.
+// Options inside a fragment are still options: named, sized and invalid.
+export const OptionsInFragment: Story = {
+  args: {
+    group: true,
+    label: "Size",
+    help: undefined,
+    error: "Choose a size",
+    children: (
+      <>
+        <Radio value="small">Small</Radio>
+        <Radio value="large">Large</Radio>
+      </>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const [small, large] = canvas.getAllByRole("radio");
+    await expect(small).toHaveAttribute("name");
+    await expect(small.getAttribute("name")).toBe(large.getAttribute("name"));
+    await expect(large).toBeInvalid();
+  },
+};
+
 export const RadioGroupWithError: Story = {
   args: {
     group: true,

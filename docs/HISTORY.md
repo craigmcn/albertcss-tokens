@@ -569,9 +569,12 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
 - **One molecule, two kinds:** a single field (Input, Textarea, Select) and a group (a fieldset
   with a legend). FormField sets the control's `id`, `size`, `aria-describedby` (error first),
   `invalid` and `required` with `cloneElement`, so the atoms needed no changes.
-- **Group options share a name** when they have none: unnamed radios were each a group of one
-  (Button group's review). `required` goes on radios only, since a required checkbox must itself
-  be checked.
+- **Unnamed radios share a name:** they were each a group of one (Button group's review).
+  Checkboxes stay unnamed, since a `useId` name isn't stable enough to submit under. `required`
+  goes on radios only, since a required checkbox must itself be checked.
+- **Review fixes:** a size left off FormField now comes from the control, as `id` and
+  `aria-describedby` already did, instead of `base` overriding it; options inside a fragment are
+  flattened, so they're named and marked invalid like the rest.
 - **Disabled dims the label, not the help:** axe failed the dimmed help on contrast, and help may
   say why a field is disabled. The rule first matched a Select's placeholder option, which is
   `:disabled` too, so it now names `input`, `select` and `textarea`.

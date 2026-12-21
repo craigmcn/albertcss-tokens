@@ -74,7 +74,7 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   `.form__control-error`): a label, one control, an error message and help text, wired with
   `for`, `aria-describedby` (error first), `invalid` and `required`, plus a `*` marker. `group`
   renders a `fieldset.check-group` with a legend for checkboxes, radios or switches (`inline` for
-  a row); unnamed options share a name. The label dims with a disabled control. Adds a
+  a row); unnamed radios share a name. The size, left out, follows the control. The label dims with a disabled control. Adds a
   `visually-hidden` class for the "Error:" prefix.
 - `ButtonGroup` and `ButtonGroupOption` components (`.button-group`, ported from albertcss's
   `_button-group.scss`): buttons joined with shared borders, and a segmented mode of radios or
