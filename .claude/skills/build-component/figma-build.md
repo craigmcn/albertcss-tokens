@@ -166,6 +166,10 @@ A text property added on the set replaces every variant's own text with the prop
 once it's referenced (Form field's group variants showed the field's help text): pick a default
 that reads right in every variant, or set the text on the instances in the review frame.
 
+Auto-layout frames clip their content by default. A part meant to overflow, as a list marker
+hangs past the indent, needs `clipsContent = false` on every frame around it, its own and each
+parent's (List's "iii." was cut to "ii." until the item frames stopped clipping too).
+
 Don't give a text property the same name as a variant axis (Card's `Title` axis and `Title`
 text): both show in `componentPropertyDefinitions` and the Code Connect template can't tell them
 apart. Name text properties `<Thing> text`. A property that changes a colour (Input's placeholder) can't be a boolean, which only
