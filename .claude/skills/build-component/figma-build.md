@@ -162,6 +162,10 @@ variant with the same `make(variant, size, state)` function instead of cloning: 
 afterwards. Add the text property on the set after `combineAsVariants`, then point each variant's
 text at it.
 
+A text property added on the set replaces every variant's own text with the property's default
+once it's referenced (Form field's group variants showed the field's help text): pick a default
+that reads right in every variant, or set the text on the instances in the review frame.
+
 Don't give a text property the same name as a variant axis (Card's `Title` axis and `Title`
 text): both show in `componentPropertyDefinitions` and the Code Connect template can't tell them
 apart. Name text properties `<Thing> text`. A property that changes a colour (Input's placeholder) can't be a boolean, which only

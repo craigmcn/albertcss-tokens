@@ -11,10 +11,19 @@ is `FormField.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-To be built with `use_figma`: a `Form field` page with a component set of `Kind` (field, group) ×
-`Size` (sm, base, lg) × `State` (default, error, disabled), with `Label text`, `Help text`,
-`Error text`, `Show help` and `Required` properties and a nested Input (field) or two Checkboxes
-(group). Link here once built.
+Built with `use_figma` (#136), on its own page of the AlbertCSS Library:
+[Form field component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=225-345).
+`Kind` (field, group) × `Size` (sm, base, lg) × `State` (default, error, disabled), so 18
+variants. Each nests exposed Label, Input (field) or two Checkbox (group) instances, so the label
+text, value and options are edited on them; there's no `Label text` property of the set's own,
+as planned. `Help text`, `Error text`, `Show help` and `Required` are the set's. State sets the
+nested control's state too (error, disabled), and disabled dims the label row at 0.5, field only.
+Help and error are `Body/sm` in `text.muted` and `text.danger`, each `spacing/1` below; options
+are `spacing/2` apart; the `*` is `text.danger` in the label's Body size. 414/414 checks by name;
+heights equal Storybook's (fields 87, 99, 115; two-option groups 100, 113, 131, and 25 more with
+an error). The `spacing.4` bottom margin isn't drawn. Code Connect writes the control itself
+rather than running Input's template, which would repeat the id, size and invalid FormField sets;
+a swapped-in Radio or Switch option keeps its own name.
 
 ## Tokens
 
