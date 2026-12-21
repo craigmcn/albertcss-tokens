@@ -563,3 +563,23 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   part with `findInstance`: Buttons render through Button's template, segments become
   `ButtonGroupOption`s from their `Label` and `State`.
 - **Play test lesson:** clicking a label focuses its input, so a later Tab starts from there.
+
+## 2026-12-20: Form field (#136)
+
+- **One molecule, two kinds:** a single field (Input, Textarea, Select) and a group (a fieldset
+  with a legend). FormField sets the control's `id`, `size`, `aria-describedby` (error first),
+  `invalid` and `required` with `cloneElement`, so the atoms needed no changes.
+- **Unnamed radios share a name:** they were each a group of one (Button group's review).
+  Checkboxes stay unnamed, since a `useId` name isn't stable enough to submit under. `required`
+  goes on radios only, since a required checkbox must itself be checked.
+- **Review fixes:** a size left off FormField now comes from the control, as `id` and
+  `aria-describedby` already did, instead of `base` overriding it; options inside a fragment are
+  flattened, so they're named and marked invalid like the rest.
+- **Disabled dims the label, not the help:** axe failed the dimmed help on contrast, and help may
+  say why a field is disabled. The rule first matched a Select's placeholder option, which is
+  `:disabled` too, so it now names `input`, `select` and `textarea`.
+- **Figma** nests exposed Label, Input and Checkbox instances and puts State on them too, so no
+  bindings are duplicated. Heights matched Storybook on the first build: wrapping each message in
+  a frame with `spacing/1` top padding stood in for CSS margins, and hides cleanly.
+- **Code Connect** writes the control itself instead of running Input's template, which adds the
+  `id`, `size` and `invalid` FormField already sets. `codeConnectId()` names a swapped-in option.

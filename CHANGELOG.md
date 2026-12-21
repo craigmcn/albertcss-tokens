@@ -70,6 +70,12 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   dimmed with albertcss's filter (`dim={false}` keeps colours exact); only `.img` is dimmed, not
   every `<img>`. `alt` is required, and the image is `border-box`, so a frame stays inside
   `max-width: 100%`.
+- `FormField` component (`.field`, ported from albertcss's `.form__group` and
+  `.form__control-error`): a label, one control, an error message and help text, wired with
+  `for`, `aria-describedby` (error first), `invalid` and `required`, plus a `*` marker. `group`
+  renders a `fieldset.check-group` with a legend for checkboxes, radios or switches (`inline` for
+  a row); unnamed radios share a name. The size, left out, follows the control. The label dims with a disabled control. Adds a
+  `visually-hidden` class for the "Error:" prefix.
 - `ButtonGroup` and `ButtonGroupOption` components (`.button-group`, ported from albertcss's
   `_button-group.scss`): buttons joined with shared borders, and a segmented mode of radios or
   checkboxes drawn as buttons, the chosen one in its variant's filled look (an unchecked segment hovers with a doubled border instead, so the

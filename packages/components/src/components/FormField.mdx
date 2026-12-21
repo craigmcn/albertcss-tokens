@@ -1,0 +1,125 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as FormFieldStories from "./FormField.stories";
+
+<Meta of={FormFieldStories} />
+
+# Form field
+
+Puts a label, one control, an error message and help text together and wires them up: the
+label's `for`, the control's `aria-describedby`, its error state and `required`. Ported from
+albertcss's `.form__group` (1rem below each field) and `.form__control-error` (red text); the
+help text and the required marker are new.
+
+**[View in Figma](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=225-345)**: the Form field component set in the AlbertCSS Library, built from
+Label, Input and Checkbox instances bound to the same tokens as the code below.
+
+<Canvas of={FormFieldStories.WithError} />
+
+## Props
+
+<Controls of={FormFieldStories.Default} />
+
+| Prop       | Values             | Default | What it does                                                                         |
+| ---------- | ------------------ | ------- | ------------------------------------------------------------------------------------ |
+| `label`    | node               | none    | Required. The `<Label>`, or the `<legend>` in a group                                |
+| `children` | element(s)         | none    | One control, or the options of a group                                               |
+| `group`    | boolean            | `false` | A `fieldset.check-group` with a legend, for checkboxes, radios, switches             |
+| `inline`   | boolean            | `false` | In a group, the options in a wrapping row                                            |
+| `help`     | node               | none    | Help text, below the control                                                         |
+| `error`    | node               | none    | Error message; when set, the control (or every option) gets `invalid`                |
+| `required` | boolean            | `false` | Shows the `*` marker and sets `required` on the control                              |
+| `size`     | `sm`, `base`, `lg` | none    | Passed to the Label and the control(s); left out, the control's own size (or `base`) |
+| `id`       | string             | `useId` | The control's id (the fieldset's in a group); help and error ids derive from it      |
+
+Other props go on the `div.field`, or on the fieldset in a group, except `aria-describedby`: on a
+single field it goes on the control, after the control's own. FormField sets `id`, `size`,
+`aria-describedby`, `invalid` and `required` on its child with `cloneElement`, so Input,
+Textarea, Select, or a component taking the same props (`size`, `invalid`) works as the control;
+a plain `<input>` doesn't, since `size` and `invalid` aren't its attributes. A child's own `id`
+and `size` are kept (`SizeFromControl`), and its own `aria-describedby` comes first
+(`KeepsOwnDescription`). For a lone checkbox or switch ("I agree to the terms") use a group of
+one: as a single field's control it would have two labels.
+
+In a group:
+
+- `invalid` and `size` go on every option, and `aria-describedby` on the fieldset.
+- Radios without a `name` share one from `useId`. Unnamed radios would otherwise each be a group
+  of their own, so the arrow keys wouldn't move the choice (`RadioGroup`). Checkboxes and switches
+  stay unnamed: a generated name isn't stable enough for a server to read.
+- Options inside a fragment count as options (`OptionsInFragment`).
+- `required` goes on radios only. A required checkbox must itself be checked, so a required
+  checkbox group shows the marker and leaves "at least one" to the form
+  (`RequiredCheckboxGroup`).
+
+The order is label, control, error, help: the error is closest to the control and read first.
+
+## States
+
+| State    | Visual                                                                                        |
+| -------- | --------------------------------------------------------------------------------------------- |
+| Default  | Label, control, help in `text.muted` at `font.size.sm`                                        |
+| Error    | The message in `text.danger` at `font.size.sm`, and the control's own error state             |
+| Required | `*` after the label in `text.danger`                                                          |
+| Disabled | The label at 0.5 opacity, matching the control; the help stays readable, since it may say why |
+
+Hover, focus and active are the control's own. In a group, each option dims itself, and the
+legend stays, since it still names the options that aren't disabled.
+
+## Accessibility
+
+- **Name**: the label (`for`/`id`), or the legend for a group.
+- **Description**: `aria-describedby` points at the error, then the help, so both are read on
+  focus. `WithError` tests the order.
+- **Errors**: not colour only. The message is text, prefixed "Error:" for screen readers
+  (`visually-hidden`), and the control gets `aria-invalid`. It isn't a live region: a form that
+  validates on submit should move focus to the first invalid field.
+- **Required**: the `*` is `aria-hidden`; screen readers announce the native `required`. Forms
+  should say once what `*` means.
+- **Contrast**: `text.danger` is 7.0:1 and `text.muted` 6.5:1 (9.1:1 Dark) on `surface.default`.
+  axe passes on every story in Light and Dark.
+
+## Using outside React
+
+Load `tokens.css`, `Label.css`, the control's CSS, then `FormField.css` (and `Checkbox.css` for a
+group):
+
+```html
+<div class="field">
+  <label class="label label--base" for="email">
+    Email <span class="field__required" aria-hidden="true">*</span>
+  </label>
+  <input
+    class="input input--invalid"
+    id="email"
+    required
+    aria-invalid="true"
+    aria-describedby="email-error email-help"
+  />
+  <p class="field__error" id="email-error">
+    <span class="visually-hidden">Error: </span>Enter an email address
+  </p>
+  <p class="field__help" id="email-help">We'll only use it for receipts.</p>
+</div>
+
+<fieldset class="field check-group" aria-describedby="size-error">
+  <legend class="label label--base">Size</legend>
+  <!-- Radio or Checkbox labels, each input with aria-invalid="true" -->
+  <p class="field__error" id="size-error">
+    <span class="visually-hidden">Error: </span>Choose a size
+  </p>
+</fieldset>
+```
+
+- Classes: `field`, `field__help`, `field__error`, `field__required` and `visually-hidden`, all
+  in `FormField.css`. A group adds `check-group` (and `check-group--inline`) from `Checkbox.css`.
+- albertcss's `form__group` and `form__control-error` map to `field` and `field__error`.
+
+## Out of scope for this pass
+
+- An inline form layout (albertcss's `form--inline`) and multi-column forms: layouts, batch 5.
+- An error summary, live validation and a character counter.
+- An "(optional)" marker.
+
+## Status
+
+Track on the [GitHub Project board](https://github.com/users/craigmcn/projects/19), issue #136.
