@@ -583,3 +583,19 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   a frame with `spacing/1` top padding stood in for CSS margins, and hides cleanly.
 - **Code Connect** writes the control itself instead of running Input's template, which adds the
   `id`, `size` and `invalid` FormField already sets. `codeConnectId()` names a swapped-in option.
+
+## 2026-12-21: List (#137), completing batch 2
+
+- **Classes, not element styles:** albertcss styles bare `ul`, `ol` and `dl`; `List` and
+  `DescriptionList` put the same values on `.list` and `.dlist`, with the bare elements left for
+  `packages/css` (#68). The base rules are in `:where()`, as Text's are.
+- **Logical indent:** albertcss indents with `margin-left` (its reset zeroes padding); this uses
+  `padding-inline-start`, so markers move to the right in RTL text (`RightToLeft`).
+- **`role="list"`** on `none`, `inline` and `divided`, since Safari drops list semantics with
+  `list-style: none`. Inline and divided ignore `marker`.
+- **Figma:** a sparse 9-variant `Kind` × `Marker` set, since a marker only fits its kind, and a
+  separate Description list. Markers are text; the wide roman "iii." was clipped until every
+  frame around it stopped clipping (added to figma-build.md). Figma draws the 1.3em (20.8px) line
+  as a 21px box, so lists run up to 0.6px tall.
+- **Code Connect:** two templates, `List.figma.ts` and `DescriptionList.figma.ts`, since a file
+  holds one. The element's own marker is left out, as the stories do.

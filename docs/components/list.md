@@ -13,10 +13,19 @@ is `List.mdx` in `packages/components/src/components/`.
 
 ## Figma
 
-To be built with `use_figma`: a `List` page with a `List` component set of `Kind` (bulleted,
-numbered, none, inline, divided) with three items and a `Marker` property, and a
-`Description list` component. Markers are text characters (Figma has no list markers on frames).
-Link here once built.
+Built with `use_figma` (#137), on its own page of the AlbertCSS Library:
+[List component set](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=230-174)
+and [Description list](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library?node-id=230-175).
+The set is `Kind` × `Marker`, 9 variants rather than a full grid, since a marker only applies to
+its kind: bulleted (disc, circle, square), numbered (decimal, alpha, roman), and none, inline and
+divided (Marker none). `Item 1–3 text` set the items; the Description list has two
+`Term`/`Description` text pairs. Markers are text characters (• ◦ ▪, 1. a. i.), right-aligned in
+the 1.1em indent; a wide one (iii.) hangs past it, as in the browser, so no frame clips. Text binds
+`semantic/text/default`, `font/size/base` and `font/weight/*`; inline gaps `spacing/4` and
+`spacing/1`; divided padding `spacing/2` and a top stroke of `border/width/base` in
+`semantic/border/default`. The em values stay literal (20.8 line height, 4.8 below items, 17.6
+indent, 24 and 4 for the description list). 262/262 checks by name. The indent equals Storybook's
+18px and heights are within 0.6px: Figma draws a 20.8px line as a 21px box.
 
 ## Tokens
 
