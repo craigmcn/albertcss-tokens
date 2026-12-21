@@ -1,0 +1,50 @@
+/*
+ * Ported from albertcss's .form__group and .form__control-error (_forms.scss),
+ * renamed .field and .field__error; see docs/components/form-field.md. Help
+ * text and the required marker are new.
+ */
+.field {
+  margin: 0 0 var(--spacing-4);
+}
+
+.field__help,
+.field__error {
+  font-size: var(--font-size-sm);
+  margin: var(--spacing-1) 0 0;
+}
+
+.field__help {
+  color: var(--color-semantic-text-muted);
+}
+
+.field__error,
+.field__required {
+  color: var(--color-semantic-text-danger);
+}
+
+/* In a group the options' gap already spaces them: take it back to spacing.1,
+ * and give each message a whole row in an inline group. */
+.check-group > :is(.field__help, .field__error) {
+  margin-top: calc(var(--spacing-1) - var(--spacing-2));
+}
+
+.check-group--inline > :is(.field__help, .field__error) {
+  flex-basis: 100%;
+}
+
+/* The label dims with its control. Not the help, which may say why it's
+ * disabled; not a legend, which still names the options that aren't. Controls
+ * only: a select's placeholder option is :disabled too. */
+.field:not(fieldset):has(:is(input, select, textarea):disabled) > .label {
+  opacity: 0.5;
+}
+
+/* Read out ("Error: …") but not shown: the red text already says it visually. */
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
