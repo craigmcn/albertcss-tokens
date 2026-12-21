@@ -13,6 +13,11 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    # The image the visual baselines were rendered in (yarn test:visual):
+    # its tag must match @playwright/test's version.
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v5
 
@@ -40,3 +45,14 @@ jobs:
 
       - name: Build Storybook
         run: yarn build-storybook
+
+      - name: Visual regression
+        run: yarn playwright test --config visual/playwright.config.ts
+
+      - name: Upload visual diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: visual/playwright-report/
+          retention-days: 7

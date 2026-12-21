@@ -403,6 +403,25 @@ the eventual **order** is decided now, so it's not an open question again later:
    review actually earns its cost against a team, not a solo contributor already checking Storybook
    by hand.
 
+## Visual regression: every story, Light and Dark, in CI
+
+Decided 2026-12-21 (issue #72), step 2 of the order above. `visual/stories.spec.ts` (Playwright
+Test) reads the built Storybook's `index.json` and screenshots every story in Light and Dark,
+after its play function and the a11y addon's axe run have finished. Any changed pixel fails
+(`maxDiffPixels: 0`), which is what the patch-release guarantee needs.
+
+- **One renderer.** Baselines are Linux renders from the Playwright Docker image whose tag
+  matches `@playwright/test`. CI runs its whole job in that image, and `yarn test:visual`
+  runs it locally, so the two match pixel for pixel. The config refuses to run outside Linux.
+- **Updating.** A change that's meant to look different: `yarn test:visual:update`, check the
+  changed PNGs in `visual/__screenshots__/` in the PR diff, and commit them. New stories get a
+  baseline on the next update run. Docker Desktop has to be running.
+- **What's in the picture:** the `body`, so the padded layout keeps focus rings and outlines that
+  sit outside a component. Content outside the body's box, such as a fixed overlay, would need its
+  own handling once overlays exist (#65).
+- **Failures** upload Playwright's HTML report, with expected, actual and diff images, as the
+  `visual-report` artifact.
+
 ## CI: workflow added, branch ruleset blocked on the private-repo Pro gate
 
 Decided 2026-09-11 (issue #18). `.github/workflows/test.yml` runs on push to `main` and on all PRs:

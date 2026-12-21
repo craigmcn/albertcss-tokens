@@ -599,3 +599,21 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
   as a 21px box, so lists run up to 0.6px tall.
 - **Code Connect:** two templates, `List.figma.ts` and `DescriptionList.figma.ts`, since a file
   holds one. The element's own marker is left out, as the stories do.
+
+## 2026-12-21: Visual regression in CI (#72)
+
+Playwright Test screenshots all 241 stories in Light and Dark (482 baselines, 3.8 MB) after each
+story's play function and axe run, failing on any changed pixel. Baselines render in the
+Playwright Docker image, locally through `yarn test:visual` and in CI, which now runs its whole
+job in that image.
+
+- **It found a real bug on its first run.** The built Storybook ignored the Theme toolbar: Vite's
+  Lightning CSS minifier lowered `light-dark()` to its `--lightningcss-light`/`-dark` fallback,
+  which resolves on `:root`, so `data-theme` on `body` changed nothing. The dev server doesn't
+  minify, which is why every earlier check passed. Fixed by setting `build.target` to the first
+  browsers with native `light-dark()`; `cssTarget` didn't work, because Storybook passes only
+  `target` through from `vite.config.ts`. Theming.mdx now warns consumers about the same trap.
+- **Screenshot the body, not `#storybook-root`:** the root ends at the component's edge, which
+  cut off focus rings.
+- **Wait for `finished`, not `played`:** the a11y addon runs axe in `afterEach`, which took over
+  5 seconds on some stories with every core busy, so the poll waits up to 20.

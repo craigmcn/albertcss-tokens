@@ -13,14 +13,17 @@
     "extract-component": "node scripts/extract-component.mjs",
     "storybook": "yarn build && yarn workspace @albertcss/components storybook",
     "build-storybook": "yarn build && yarn workspace @albertcss/components build-storybook",
-    "lint": "eslint packages/components/src packages/components/.storybook packages/tokens/*.js packages/tokens/scripts",
-    "lint:fix": "eslint packages/components/src packages/components/.storybook packages/tokens/*.js packages/tokens/scripts --fix",
+    "lint": "eslint packages/components/src packages/components/.storybook packages/tokens/*.js packages/tokens/scripts visual",
+    "lint:fix": "eslint packages/components/src packages/components/.storybook packages/tokens/*.js packages/tokens/scripts visual --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "test:visual": "yarn build-storybook && node visual/docker.mjs",
+    "test:visual:update": "yarn build-storybook && node visual/docker.mjs --update-snapshots"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.62.1",
     "@types/node": "^26.4.1",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",

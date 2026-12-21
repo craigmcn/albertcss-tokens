@@ -36,4 +36,11 @@ export default tseslint.config(
     files: ["packages/tokens/**/*.js"],
     languageOptions: { globals: { console: "readonly", process: "readonly" } },
   },
+  {
+    // The visual tests' Node helpers (static server, Docker runner).
+    files: ["visual/*.mjs"],
+    languageOptions: {
+      globals: { console: "readonly", process: "readonly", URL: "readonly" },
+    },
+  },
 );

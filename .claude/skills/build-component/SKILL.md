@@ -85,6 +85,10 @@ node .claude/skills/build-component/measure-story.mjs components-alert--small .a
 node .claude/skills/build-component/measure-story.mjs components-alert--small .alert 6007 --dark
 ```
 
+Then `yarn test:visual:update` (Docker running) to write the new stories' baselines, and commit
+the PNGs in `visual/__screenshots__/`. Rerun it whenever a story's look changes on purpose; CI
+fails on any changed pixel.
+
 ### 5. Variables
 
 The import updates existing variables but fails on new ones, so first run the `use_figma` script

@@ -15,10 +15,12 @@ yarn build-storybook   # static Storybook build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
 yarn lint              # ESLint on packages/components (CI)
 yarn typecheck         # tsc -b (CI), Code Connect templates included; run from the root
+yarn test:visual       # screenshot every story, Light and Dark, in the Playwright Docker image
+yarn test:visual:update  # the same, rewriting baselines for an intended change; commit the PNGs
 ```
 
-CI (`.github/workflows/test.yml`): format:check → lint → typecheck → validate and build tokens →
-build-storybook. `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge
+CI (`.github/workflows/test.yml`, in the Playwright image): format:check → lint → typecheck →
+validate and build tokens → build-storybook → visual regression (`visual/`, zero changed pixels). `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge
 changes a template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so
 there is no branch ruleset (#62).
 
