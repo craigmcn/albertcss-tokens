@@ -619,3 +619,9 @@ to put it back, and #72 stays open for that.
   cut off focus rings.
 - **Wait for `finished`, not `played`:** the a11y addon runs axe in `afterEach`, which took over
   5 seconds on some stories with every core busy, so the poll waits up to 20.
+- **A broken story must fail, not become a baseline** (review). A failing play function only
+  logs: the interactions panel turns off `throwPlayFunctionExceptions`, so the story still
+  finishes with no error screen. The test now fails on any console or page error. That found
+  Checkbox's Indeterminate play test failing in the built Storybook, and its first baseline had
+  frozen the broken state: `indeterminate` was set in `useEffect`, after paint, and is now a
+  layout effect. A test also fails on baselines left behind by a renamed or deleted story.

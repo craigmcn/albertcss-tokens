@@ -13,7 +13,7 @@ yarn build             # validate tokens, Style Dictionary → packages/tokens/d
 yarn storybook         # build tokens, then Storybook on port 6007
 yarn build-storybook   # static Storybook build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
-yarn lint              # ESLint on packages/components (CI)
+yarn lint              # ESLint on packages/components, tokens scripts and visual/ (CI)
 yarn typecheck         # tsc -b (CI), Code Connect templates included; run from the root
 yarn test:visual       # screenshot every story, Light and Dark, in the Playwright Docker image
 yarn test:visual:update  # the same, rewriting baselines for an intended change; commit the PNGs
@@ -21,8 +21,9 @@ yarn test:visual:update  # the same, rewriting baselines for an intended change;
 
 CI (`.github/workflows/test.yml`): format:check → lint → typecheck → validate and build tokens →
 build-storybook. Visual regression (`yarn test:visual`) is local-only until the repo is public
-(#62), since it would add ~5 Actions minutes a run: run it before merging a change to a story's look. `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge
-changes a template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so
+(#62), since it would add ~5 Actions minutes a run: run it before merging a change to a story's
+look. `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge changes a
+template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so
 there is no branch ruleset (#62).
 
 ## Structure

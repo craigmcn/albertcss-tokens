@@ -144,6 +144,9 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Fixed
 
+- `Checkbox` `indeterminate` shows its dash on the first paint. It was set in an effect that ran
+  after paint, so the box drew unchecked for a frame, and the Indeterminate story's play test
+  failed in the built Storybook.
 - Code Connect snippets escape Figma text in every template, so a quote in an attribute, or a
   brace or angle bracket in a child, no longer gives broken JSX in Dev Mode, and an entity such as
   `&amp;` stays as typed.

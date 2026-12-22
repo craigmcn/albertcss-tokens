@@ -16,7 +16,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   workers: "100%",
-  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  // Both relative to this file, so they land in visual/ wherever it runs from.
+  outputDir: "test-results",
+  reporter: [
+    ["list"],
+    ["html", { open: "never", outputFolder: "playwright-report" }],
+  ],
   use: {
     ...devices["Desktop Chrome"],
     baseURL: `http://localhost:${port}`,

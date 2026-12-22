@@ -1,11 +1,14 @@
-// Runs the visual tests in the Playwright image (CI will too, #62), so baselines
+// Runs the visual tests in the Playwright image (CI will too, once #62 lands), so baselines
 // match CI's pixel for pixel. Extra arguments go to `playwright test`.
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const { version } = require("@playwright/test/package.json");
 const image = `mcr.microsoft.com/playwright:v${version}-noble`;
+// The repo root, not the working directory, so it runs from anywhere.
+const repo = fileURLToPath(new URL("..", import.meta.url));
 
 const { status } = spawnSync(
   "docker",
@@ -14,7 +17,7 @@ const { status } = spawnSync(
     "--rm",
     "--ipc=host",
     "-v",
-    `${process.cwd()}:/work`,
+    `${repo}:/work`,
     "-w",
     "/work",
     image,
