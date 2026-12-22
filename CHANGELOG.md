@@ -9,6 +9,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Added
 
+- `FormField` `disabled`: disables the control, or in a group the fieldset and so every option.
+  A disabled group's legend dims with its options. `DisabledProp` and `DisabledGroup` stories.
 - Design tokens in DTCG format, ported from albertcss `_variables.scss`: colour palette with
   dark-mode pairs, spacing, radius, border width, typography, breakpoints, containers, grid, motion
   and elevation, built to CSS custom properties in `@albertcss/tokens` (`dist/css/tokens.css`).

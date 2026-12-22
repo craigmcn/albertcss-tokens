@@ -33,9 +33,11 @@
 }
 
 /* The label dims with its control. Not the help, which may say why it's
- * disabled; not a legend, which still names the options that aren't. Controls
- * only: a select's placeholder option is :disabled too. */
-.field:not(fieldset):has(:is(input, select, textarea):disabled) > .label {
+ * disabled; a legend only when the whole group is, since otherwise it still
+ * names options that aren't. Controls only: a select's placeholder option is
+ * :disabled too. */
+.field:not(fieldset):has(:is(input, select, textarea):disabled) > .label,
+fieldset.field:disabled > .label {
   opacity: 0.5;
 }
 

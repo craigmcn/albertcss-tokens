@@ -17,8 +17,8 @@ const attr = (text: string) =>
 
 const group = instance.getEnum("Kind", { field: false, group: true });
 const size = instance.getEnum("Size", { sm: "sm", base: "base", lg: "lg" });
-// Error and invalid come from FormField's error prop, so only disabled
-// reaches the control.
+// Error, invalid and disabled are all FormField props, which pass them on
+// to the control or every option.
 const state = instance.getEnum("State", {
   default: "default",
   error: "error",
@@ -36,6 +36,7 @@ const props = [
   ` label="${attr(label)}"`,
   size !== "base" && ` size="${size}"`,
   required && " required",
+  state === "disabled" && " disabled",
   state === "error" && ` error="${attr(instance.getString("Error text"))}"`,
   showHelp && ` help="${attr(instance.getString("Help text"))}"`,
 ]
@@ -53,7 +54,7 @@ if (!group) {
       true: true,
       false: false,
     });
-    control = `<Input${placeholder ? ` placeholder="${text}"` : ` defaultValue="${text}"`}${state === "disabled" ? " disabled" : ""} />`;
+    control = `<Input${placeholder ? ` placeholder="${text}"` : ` defaultValue="${text}"`} />`;
   }
 }
 
@@ -75,8 +76,7 @@ const options = [1, 2]
       true: " defaultChecked",
       indeterminate: " indeterminate",
     });
-    const disabled = state === "disabled" ? " disabled" : "";
-    return `<${tag}${checked ?? ""}${disabled}>${child(part.getString("Label text"))}</${tag}>`;
+    return `<${tag}${checked ?? ""}>${child(part.getString("Label text"))}</${tag}>`;
   })
   .filter(Boolean);
 
