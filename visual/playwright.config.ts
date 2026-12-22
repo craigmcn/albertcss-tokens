@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // Baselines are Linux renders: macOS draws fonts differently, so a local run
-// outside the Playwright image would fail every story. CI runs in that image.
+// outside the Playwright image would fail every story. yarn test:visual uses it.
 if (process.platform !== "linux")
   throw new Error(
     "Visual tests run in Docker: use `yarn test:visual` or `yarn test:visual:update`.",

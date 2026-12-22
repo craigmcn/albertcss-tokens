@@ -600,12 +600,14 @@ dark` lost the dim, and the chains raised the rule's specificity from (0,2,0) to
 - **Code Connect:** two templates, `List.figma.ts` and `DescriptionList.figma.ts`, since a file
   holds one. The element's own marker is left out, as the stories do.
 
-## 2026-12-21: Visual regression in CI (#72)
+## 2026-12-21: Visual regression, local until the repo is public (#72)
 
 Playwright Test screenshots all 241 stories in Light and Dark (482 baselines, 3.8 MB) after each
 story's play function and axe run, failing on any changed pixel. Baselines render in the
-Playwright Docker image, locally through `yarn test:visual` and in CI, which now runs its whole
-job in that image.
+Playwright Docker image through `yarn test:visual`. It ran in CI once (PR #144, the whole job in
+that image: 482/482 matched), but took the job from 1.5 to 6.5 minutes, and a private repo pays
+for every minute. So it's local-only until #62 makes the repo public; DESIGN_PROCESS.md says how
+to put it back, and #72 stays open for that.
 
 - **It found a real bug on its first run.** The built Storybook ignored the Theme toolbar: Vite's
   Lightning CSS minifier lowered `light-dark()` to its `--lightningcss-light`/`-dark` fallback,
