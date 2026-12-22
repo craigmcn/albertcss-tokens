@@ -7,3 +7,5 @@ figma-import/
 .vscode/
 .yarn/
 *.tsbuildinfo
+test-results/
+playwright-report/

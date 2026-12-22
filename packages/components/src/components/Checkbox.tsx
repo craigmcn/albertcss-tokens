@@ -1,6 +1,6 @@
 import {
   useCallback,
-  useEffect,
+  useLayoutEffect,
   useRef,
   type ComponentProps,
   type ReactNode,
@@ -46,8 +46,9 @@ export function Checkbox({
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   // Every render, not only when the prop changes: a click clears the DOM
-  // property, and a controlled parent may keep the prop true.
-  useEffect(() => {
+  // property, and a controlled parent may keep the prop true. A layout
+  // effect, so the first paint already shows the dash.
+  useLayoutEffect(() => {
     if (inputRef.current) inputRef.current.indeterminate = indeterminate;
   });
 
