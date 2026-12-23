@@ -1,0 +1,33 @@
+@import "@albertcss/tokens/dist/css/tokens.css";
+@import "../../../components/.storybook/fonts.css";
+
+/* Starlight sets data-theme on <html>, which tokens.css also reads, so one
+ * light-dark() value covers both of its themes. */
+:root,
+:root[data-theme="light"] {
+  --sl-font: var(--font-family-body);
+  --sl-color-accent: var(--color-primary);
+  --sl-color-accent-high: var(--color-semantic-link-text);
+  --sl-color-text-accent: var(--color-semantic-link-text);
+  --sl-color-text: var(--color-semantic-text-default);
+  --sl-color-white: var(--color-semantic-text-default);
+  --sl-color-bg: var(--color-semantic-surface-default);
+  /* Starlight's greys lean blue, which clashes with the neutral surface. */
+  --docs-shade: color-mix(
+    in srgb,
+    var(--color-semantic-surface-default) 95%,
+    var(--color-semantic-text-default)
+  );
+  --sl-color-bg-nav: var(--docs-shade);
+  --sl-color-bg-sidebar: var(--docs-shade);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title {
+  font-family: var(--font-family-heading);
+}

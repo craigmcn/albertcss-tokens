@@ -1,0 +1,33 @@
+import starlight from "@astrojs/starlight";
+import { defineConfig } from "astro/config";
+
+const repo = "https://github.com/craigmcn/albertcss-tokens";
+
+export default defineConfig({
+  site: "https://albertcss-docs.craigmcn.com",
+  vite: {
+    build: {
+      // Below these, Lightning CSS lowers light-dark() to a fallback that
+      // resolves on :root, so a theme set further down the page does nothing.
+      target: ["chrome123", "edge123", "firefox120", "safari17.5"],
+    },
+  },
+  integrations: [
+    starlight({
+      title: "Albert CSS",
+      description:
+        "Design tokens and accessible components for the web, usable with React or plain HTML.",
+      locales: { root: { label: "English", lang: "en-CA" } },
+      social: [{ icon: "github", label: "GitHub", href: repo }],
+      editLink: { baseUrl: `${repo}/edit/main/packages/docs/` },
+      customCss: ["./src/styles/theme.css"],
+      sidebar: [
+        {
+          label: "Get started",
+          items: [{ label: "Overview", link: "/" }],
+        },
+        { label: "Storybook", link: "/storybook/" },
+      ],
+    }),
+  ],
+});

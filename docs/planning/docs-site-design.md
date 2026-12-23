@@ -92,9 +92,16 @@ A component page has: when to use it and when not to, examples (React and HTML),
 - **Markdown for agents:** a `.md` version of every page, `llms.txt`, and a real 404 page. Generated
   tables and examples must appear in the Markdown as text.
 
-**Biggest risk:** Starlight's content styles leaking into the examples, or ours into Starlight (both
-use a `.card` class). The first task is a throwaway page with all five components, compared with
-Storybook in both themes. If they can't share a page cleanly, examples become Storybook iframes.
+**Style clash test (2026-12-23):** examples can share the page with Starlight, so Storybook iframes
+aren't needed. All five launch components were rendered in a docs page and compared with Storybook,
+style by style, in both themes. Their CSS changed nothing in Starlight's header, sidebar, title or
+footer. Inside a `not-content` wrapper, three things differ and the wrapper must handle them:
+
+- **Line height:** 1.75 instead of the system's 1.5. Set it from `--font-line-height-base`.
+- **`box-sizing`:** `border-box`, from Starlight's reset. Most sites use this too, so it stays.
+- **Paragraph margins:** zero, from the same reset. Examples space their parts with a gap.
+
+React examples render to HTML at build time without `@astrojs/react`.
 
 ## Checks
 

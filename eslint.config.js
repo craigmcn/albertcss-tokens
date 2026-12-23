@@ -9,6 +9,7 @@ export default tseslint.config(
     ignores: [
       "packages/*/dist",
       "packages/components/storybook-static",
+      "packages/docs/.astro",
       "figma-plugin",
     ],
   },
@@ -37,8 +38,8 @@ export default tseslint.config(
     languageOptions: { globals: { console: "readonly", process: "readonly" } },
   },
   {
-    // The visual tests' Node helpers (static server, Docker runner).
-    files: ["visual/*.mjs"],
+    // Node helpers for the visual tests and the docs site.
+    files: ["visual/*.mjs", "scripts/*.mjs", "packages/docs/**/*.mjs"],
     languageOptions: {
       globals: { console: "readonly", process: "readonly", URL: "readonly" },
     },

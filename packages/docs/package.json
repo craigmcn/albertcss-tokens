@@ -1,0 +1,20 @@
+{
+  "name": "@albertcss/docs",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Documentation site for people building with Albert CSS.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 3230",
+    "build": "astro build",
+    "preview": "astro preview --port 3231"
+  },
+  "dependencies": {
+    "@albertcss/components": "workspace:*",
+    "@albertcss/tokens": "workspace:*",
+    "@astrojs/starlight": "0.43.4",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "astro": "7.5.3"
+  }
+}
