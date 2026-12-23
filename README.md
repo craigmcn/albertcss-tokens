@@ -62,3 +62,7 @@ yarn typecheck
 yarn lint
 yarn format           # / yarn format:check
 ```
+
+## Licence
+
+[MIT](LICENSE)
