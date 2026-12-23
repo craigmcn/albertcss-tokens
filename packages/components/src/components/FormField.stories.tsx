@@ -302,6 +302,10 @@ export const DisabledGroup: Story = {
     await expect(group).toBeDisabled();
     const [cheese, mushrooms] = canvas.getAllByRole("checkbox");
     await expect(cheese).toBeDisabled();
+    // Each option dims through its own :disabled rule; nothing new was needed.
+    await expect(
+      getComputedStyle(canvas.getByText("Cheese").closest(".check")!).opacity,
+    ).toBe("0.5");
     await userEvent.click(canvas.getByText("Mushrooms"));
     await expect(mushrooms).not.toBeChecked();
     await expect(getComputedStyle(canvas.getByText("Toppings")).opacity).toBe(

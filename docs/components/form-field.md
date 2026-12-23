@@ -95,7 +95,7 @@ A group (checkboxes, radios, switches) is a fieldset, with the label as its lege
 FormField adds `id`, `aria-describedby` (error first, then help, after any the control already has),
 `invalid`, `required`, `disabled` and `size` to its child with `cloneElement`, so any of the atoms, or a component
 taking the same props (`size`, `invalid`), works as the control; a child's own `id` and `size`
-are kept. A lone checkbox or switch goes in a group of one. In a group, `invalid` goes on every option
+are kept, and its own `required` and `disabled` too, which FormField only ever adds. A lone checkbox or switch goes in a group of one. In a group, `invalid` goes on every option
 and `aria-describedby` on the fieldset. Radios without a `name` share one from `useId`, since
 unnamed radios would each be a group of one (found in Button group's review); checkboxes stay
 unnamed, since a generated name isn't stable. Options inside a fragment count. `required` goes on

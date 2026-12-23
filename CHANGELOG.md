@@ -9,8 +9,6 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Added
 
-- `FormField` `disabled`: disables the control, or in a group the fieldset and so every option.
-  A disabled group's legend dims with its options. `DisabledProp` and `DisabledGroup` stories.
 - Design tokens in DTCG format, ported from albertcss `_variables.scss`: colour palette with
   dark-mode pairs, spacing, radius, border width, typography, breakpoints, containers, grid, motion
   and elevation, built to CSS custom properties in `@albertcss/tokens` (`dist/css/tokens.css`).
@@ -81,7 +79,9 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   `.form__control-error`): a label, one control, an error message and help text, wired with
   `for`, `aria-describedby` (error first), `invalid` and `required`, plus a `*` marker. `group`
   renders a `fieldset.check-group` with a legend for checkboxes, radios or switches (`inline` for
-  a row); unnamed radios share a name. The size, left out, follows the control. The label dims with a disabled control. Adds a
+  a row); unnamed radios share a name. The size, left out, follows the control. The label dims with a disabled control. `disabled` disables
+  the control, or a group's fieldset and so every option, and a disabled group's legend dims with
+  them (`DisabledProp`, `DisabledGroup`). Adds a
   `visually-hidden` class for the "Error:" prefix.
 - `ButtonGroup` and `ButtonGroupOption` components (`.button-group`, ported from albertcss's
   `_button-group.scss`): buttons joined with shared borders, and a segmented mode of radios or

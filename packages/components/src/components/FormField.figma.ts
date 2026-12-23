@@ -43,8 +43,8 @@ const props = [
   .filter(Boolean)
   .join("");
 
-// FormField sets the control's id, size, invalid and required, so the nested
-// templates (which add those themselves) aren't used: only the rest is read.
+// FormField sets the control's id, size, invalid, required and disabled, so the
+// nested templates (which add those themselves) aren't used: only the rest is read.
 let control = "";
 if (!group) {
   const input = instance.findInstance("Input");
