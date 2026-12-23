@@ -1,14 +1,54 @@
 {
   "spacing": {
-    "0": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
-    "1": { "$type": "dimension", "$value": { "value": 0.25, "unit": "rem" } },
-    "2": { "$type": "dimension", "$value": { "value": 0.5, "unit": "rem" } },
-    "3": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" } },
-    "4": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
-    "5": { "$type": "dimension", "$value": { "value": 1.25, "unit": "rem" } },
-    "6": { "$type": "dimension", "$value": { "value": 1.5, "unit": "rem" } },
-    "7": { "$type": "dimension", "$value": { "value": 1.75, "unit": "rem" } },
-    "8": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
-    "base": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } }
+    "0": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "No space, for removing a gap that's already set."
+    },
+    "1": {
+      "$type": "dimension",
+      "$value": { "value": 0.25, "unit": "rem" },
+      "$description": "The tightest gap, between parts that read as one, such as a label and its field."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": { "value": 0.5, "unit": "rem" },
+      "$description": "Close gaps inside a component, such as between an icon and its text."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": { "value": 0.75, "unit": "rem" },
+      "$description": "Between close and standard, when one is too tight and the other too loose."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": { "value": 1, "unit": "rem" },
+      "$description": "The standard step: padding inside a block, or space between paragraphs."
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": { "value": 1.25, "unit": "rem" },
+      "$description": "A little more than standard, for a block that needs room to breathe."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": { "value": 1.5, "unit": "rem" },
+      "$description": "Between groups of related content."
+    },
+    "7": {
+      "$type": "dimension",
+      "$value": { "value": 1.75, "unit": "rem" },
+      "$description": "Between spacing 6 and 8, for fine adjustment. Try one of those first."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "rem" },
+      "$description": "The widest step, between separate parts of a page."
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": { "value": 1, "unit": "rem" },
+      "$description": "The unit the scale is built on, for calculations. For a gap, use spacing 4."
+    }
   }
 }

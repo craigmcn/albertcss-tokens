@@ -21,6 +21,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -b",
+    "test:tokens": "node --test packages/tokens/scripts/*.test.js",
     "test:docs": "node --test packages/docs/scripts/*.test.mjs && node packages/docs/scripts/check-site.mjs && playwright test --config packages/docs/e2e/playwright.config.ts",
     "test:visual": "yarn build-storybook && node visual/docker.mjs",
     "test:visual:update": "yarn build-storybook && node visual/docker.mjs --update-snapshots"

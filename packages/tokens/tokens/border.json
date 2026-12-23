@@ -1,23 +1,35 @@
 {
   "border": {
     "width": {
-      "0": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+      "0": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" },
+        "$description": "No border, for removing one that's already set."
+      },
       "1": {
         "$type": "dimension",
-        "$value": { "value": 0.0625, "unit": "rem" }
+        "$value": { "value": 0.0625, "unit": "rem" },
+        "$description": "The thinnest step. For an ordinary border, use the base width instead."
       },
       "2": {
         "$type": "dimension",
-        "$value": { "value": 0.125, "unit": "rem" }
+        "$value": { "value": 0.125, "unit": "rem" },
+        "$description": "Heavier outline, for a control that has to stand out from its surroundings."
       },
       "3": {
         "$type": "dimension",
-        "$value": { "value": 0.1875, "unit": "rem" }
+        "$value": { "value": 0.1875, "unit": "rem" },
+        "$description": "Strong accent, such as a bar down one side of a block."
       },
-      "4": { "$type": "dimension", "$value": { "value": 0.25, "unit": "rem" } },
+      "4": {
+        "$type": "dimension",
+        "$value": { "value": 0.25, "unit": "rem" },
+        "$description": "The heaviest accent, for one edge rather than a whole outline."
+      },
       "base": {
         "$type": "dimension",
-        "$value": { "value": 0.0625, "unit": "rem" }
+        "$value": { "value": 0.0625, "unit": "rem" },
+        "$description": "Every ordinary border and divider. Use this unless you need a heavier one."
       }
     }
   }

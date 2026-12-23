@@ -1,7 +1,11 @@
 {
   "font": {
     "family": {
-      "body": { "$type": "fontFamily", "$value": ["system-ui", "sans-serif"] },
+      "body": {
+        "$type": "fontFamily",
+        "$value": ["system-ui", "sans-serif"],
+        "$description": "Everything except headings. Uses the reader's system font."
+      },
       "heading": {
         "$type": "fontFamily",
         "$value": [
@@ -11,52 +15,107 @@
           "Century Gothic",
           "Candara",
           "sans-serif"
-        ]
+        ],
+        "$description": "Headings, and lead paragraphs. You need to load Outfit yourself."
       }
     },
     "size": {
-      "base": { "$type": "dimension", "$value": { "value": 1, "unit": "rem" } },
+      "base": {
+        "$type": "dimension",
+        "$value": { "value": 1, "unit": "rem" },
+        "$description": "Body text and standard controls."
+      },
       "lg": {
         "$type": "dimension",
-        "$value": { "value": 1.25, "unit": "rem" }
+        "$value": { "value": 1.25, "unit": "rem" },
+        "$description": "Emphasized text and large controls."
       },
       "sm": {
         "$type": "dimension",
-        "$value": { "value": 0.875, "unit": "rem" }
+        "$value": { "value": 0.875, "unit": "rem" },
+        "$description": "Supporting text, such as help under a field, and small controls."
       },
       "heading": {
-        "1": { "$type": "dimension", "$value": { "value": 2, "unit": "rem" } },
+        "1": {
+          "$type": "dimension",
+          "$value": { "value": 2, "unit": "rem" },
+          "$description": "The page title."
+        },
         "2": {
           "$type": "dimension",
-          "$value": { "value": 1.5, "unit": "rem" }
+          "$value": { "value": 1.5, "unit": "rem" },
+          "$description": "Main sections of a page."
         },
         "3": {
           "$type": "dimension",
-          "$value": { "value": 1.17, "unit": "rem" }
+          "$value": { "value": 1.17, "unit": "rem" },
+          "$description": "Parts of a section."
         },
-        "4": { "$type": "dimension", "$value": "{font.size.base}" },
+        "4": {
+          "$type": "dimension",
+          "$value": "{font.size.base}",
+          "$description": "Same size as body text, set apart by its font and weight."
+        },
         "5": {
           "$type": "dimension",
-          "$value": { "value": 0.83, "unit": "rem" }
+          "$value": { "value": 0.83, "unit": "rem" },
+          "$description": "Smaller than body text, for minor headings in dense content."
         },
         "6": {
           "$type": "dimension",
-          "$value": { "value": 0.67, "unit": "rem" }
+          "$value": { "value": 0.67, "unit": "rem" },
+          "$description": "The smallest heading. It's hard to read at length, so keep it to a few words."
         }
       }
     },
     "lineHeight": {
-      "base": { "$type": "number", "$value": 1.5 },
-      "control": { "$type": "number", "$value": 1.2 },
-      "heading": { "$type": "number", "$value": 1.25 },
-      "paragraph": { "$type": "number", "$value": 1.4 }
+      "base": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Text that isn't a paragraph, and form fields."
+      },
+      "control": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "Single-line controls, such as buttons. Too tight for text that wraps."
+      },
+      "heading": {
+        "$type": "number",
+        "$value": 1.25,
+        "$description": "Headings, so that ones that wrap still hold together."
+      },
+      "paragraph": {
+        "$type": "number",
+        "$value": 1.4,
+        "$description": "Paragraphs of body text."
+      }
     },
     "weight": {
-      "extralight": { "$type": "fontWeight", "$value": 200 },
-      "light": { "$type": "fontWeight", "$value": 300 },
-      "normal": { "$type": "fontWeight", "$value": 400 },
-      "medium": { "$type": "fontWeight", "$value": 500 },
-      "semibold": { "$type": "fontWeight", "$value": 600 }
+      "extralight": {
+        "$type": "fontWeight",
+        "$value": 200,
+        "$description": "Large lead text only. Too thin to read at body size."
+      },
+      "light": {
+        "$type": "fontWeight",
+        "$value": 300,
+        "$description": "Quieter text at body size or larger."
+      },
+      "normal": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "Body text."
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "Larger headings, levels 1 to 4."
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$description": "Emphasis in text, small headings, and short labels."
+      }
     }
   }
 }
