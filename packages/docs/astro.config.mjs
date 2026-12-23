@@ -34,6 +34,10 @@ export default defineConfig({
             "get-started/theming",
           ],
         },
+        {
+          label: "Foundations",
+          items: ["foundations/spacing-and-layout"],
+        },
         { label: "Storybook", link: "/storybook/" },
       ],
     }),

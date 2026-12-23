@@ -1,0 +1,186 @@
+/* The space for text varies with Starlight's sidebars, so rows stack by the
+ * table's own width, not the window's. */
+.token-table {
+  container-type: inline-size;
+  margin-block: 1.5rem;
+}
+
+.token-table table {
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  inline-size: 100%;
+  line-height: var(--font-line-height-base);
+}
+
+.token-table caption {
+  font-weight: var(--font-weight-semibold);
+  padding-block-end: 0.5rem;
+  text-align: start;
+}
+
+.token-table :is(th, td) {
+  border-block-end: var(--border-width-base) solid
+    var(--color-semantic-border-default);
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: start;
+  vertical-align: top;
+}
+
+.token-table tbody th {
+  font-weight: var(--font-weight-normal);
+  inline-size: 36%;
+}
+
+.token-table code {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* A link to one token (#spacing-4) lands on its row. */
+.token-table tr:target {
+  background-color: var(--docs-shade);
+}
+
+.token-table button:not([hidden]) {
+  background: none;
+  border: var(--border-width-base) solid var(--color-semantic-input-border);
+  border-radius: var(--radius-md);
+  color: var(--color-semantic-text-default);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  margin-block-start: 0.25rem;
+  min-block-size: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.token-table button[data-copied]::after {
+  content: " ✓";
+}
+
+.token-value {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.token-value + .token-value {
+  margin-block-start: 0.5rem;
+}
+
+.token-value__label {
+  display: none;
+}
+
+.token-value__ref {
+  color: var(--color-semantic-text-muted);
+  display: block;
+}
+
+/* High contrast modes replace background colours, which here are the content. */
+.token-sample {
+  flex: none;
+  forced-color-adjust: none;
+}
+
+.token-sample--colour {
+  block-size: 1.5rem;
+  border: var(--border-width-base) solid var(--color-semantic-input-border);
+  border-radius: var(--radius-md);
+  inline-size: 1.5rem;
+}
+
+.token-sample--space {
+  background-color: var(--color-semantic-link-text);
+  block-size: 1rem;
+}
+
+.token-sample--radius {
+  background-color: var(--docs-shade);
+  block-size: 3rem;
+  border: var(--border-width-base) solid var(--color-semantic-input-border);
+  inline-size: 3rem;
+}
+
+/* Wide enough to show that a pill isn't a circle. */
+[id="radius-pill"] .token-sample--radius {
+  block-size: 1.5rem;
+}
+
+.token-sample--border {
+  border-block-start: 0 solid var(--color-semantic-text-default);
+  inline-size: 3rem;
+}
+
+.token-sample--shadow {
+  background-color: var(--color-semantic-surface-default);
+  block-size: 3rem;
+  border-radius: var(--radius-md);
+  inline-size: 3rem;
+  margin: 0.5rem 1rem 1rem 0.5rem;
+}
+
+.token-sample--text {
+  background-color: var(--docs-shade);
+  padding-inline: 0.25rem;
+}
+
+.token-sample--easing {
+  block-size: 2.5rem;
+  border-block-end: var(--border-width-base) solid
+    var(--color-semantic-input-border);
+  border-inline-start: var(--border-width-base) solid
+    var(--color-semantic-input-border);
+  inline-size: 2.5rem;
+  overflow: visible;
+}
+
+.token-sample--easing path {
+  fill: none;
+  stroke: var(--color-semantic-link-text);
+  stroke-width: 2;
+}
+
+@container (max-width: 32rem) {
+  .token-table :is(table, caption, tbody, tr, th, td) {
+    display: block;
+  }
+
+  /* Out of sight, but still names the columns for screen readers. */
+  .token-table thead {
+    block-size: 1px;
+    clip-path: inset(50%);
+    display: block;
+    inline-size: 1px;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .token-table tbody tr {
+    border-block-end: var(--border-width-base) solid
+      var(--color-semantic-border-default);
+    padding-block: 0.75rem;
+  }
+
+  .token-table tbody :is(th, td) {
+    border: 0;
+    padding: 0.25rem 0;
+  }
+
+  .token-table tbody th {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    inline-size: auto;
+  }
+
+  .token-table button:not([hidden]) {
+    margin: 0;
+  }
+
+  .token-value__label {
+    display: inline;
+  }
+}
