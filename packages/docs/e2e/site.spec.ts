@@ -98,8 +98,33 @@ for (const colorScheme of themes) {
       }
     });
 
+    test("each colour swatch matches its variable", async ({ page }) => {
+      await page.goto("/foundations/colour/");
+      const faults = await page.locator("tr[id]").evaluateAll((rows, dark) => {
+        const probe = document.body.appendChild(document.createElement("div"));
+        return rows.flatMap((row) => {
+          const swatches = row.querySelectorAll(".token-sample--colour");
+          const swatch = swatches[dark && swatches.length > 1 ? 1 : 0];
+          probe.style.backgroundColor = `var(--${row.id})`;
+          const shown = swatch && getComputedStyle(swatch).backgroundColor;
+          const actual = getComputedStyle(probe).backgroundColor;
+          return shown === actual ? [] : [`${row.id}: ${shown} ≠ ${actual}`];
+        });
+      }, colorScheme === "dark");
+      expect(faults).toEqual([]);
+      expect(await page.locator("tr[id]").count()).toBeGreaterThan(30);
+    });
+
     test.describe("without JavaScript", () => {
       test.use({ javaScriptEnabled: false });
+
+      test("tokens are listed without copy buttons", async ({ page }) => {
+        await page.goto("/foundations/spacing-and-layout/");
+        const row = page.locator("#spacing-4");
+        await expect(row).toContainText("--spacing-4");
+        await expect(row).toContainText("1rem (16px)");
+        await expect(row.locator("button")).toBeHidden();
+      });
 
       // Starlight falls back to dark here, whatever the system setting.
       test("text and background use the same theme", async ({ page }) => {
@@ -111,3 +136,66 @@ for (const colorScheme of themes) {
     });
   });
 }
+
+test("a copy button copies the name and says so", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/foundations/spacing-and-layout/");
+  await page.getByRole("button", { name: "Copy --spacing-4" }).click();
+  await expect(page.getByRole("status")).toHaveText("Copied --spacing-4");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "--spacing-4",
+  );
+});
+
+for (const path of pages) {
+  test(`${path} doesn't scroll sideways on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(path);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(375);
+  });
+}
+
+// Safari drops a table's roles when its rows stack, unless they're explicit.
+test("a stacked table is still a table", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/foundations/spacing-and-layout/");
+  const row = page
+    .getByRole("table", { name: "Spacing scale" })
+    .getByRole("row", { name: /--spacing-4/ });
+  await expect(row).toHaveCSS("display", "block");
+  await expect(row.getByRole("rowheader")).toContainText("--spacing-4");
+  await expect(row.getByRole("cell").first()).toContainText("1rem (16px)");
+});
+
+// Windows high contrast replaces most colours. Swatches must keep theirs, and
+// the other samples must take the system's, or they're dark on black.
+test("samples still show in high contrast", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active", colorScheme: "dark" });
+  await page.goto("/foundations/colour/");
+  await expect(page.locator("#color-red .token-sample--colour")).toHaveCSS(
+    "background-color",
+    "rgb(182, 2, 2)",
+  );
+
+  const system = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement("div"));
+    probe.style.color = "CanvasText";
+    return getComputedStyle(probe).color;
+  });
+  await page.goto("/foundations/spacing-and-layout/");
+  await expect(page.locator("#spacing-4 .token-sample--space")).toHaveCSS(
+    "background-color",
+    system,
+  );
+  await page.goto("/foundations/shape-and-depth/");
+  await expect(page.locator("#border-width-4 .token-sample--border")).toHaveCSS(
+    "border-top-color",
+    system,
+  );
+  await page.goto("/foundations/motion/");
+  await expect(
+    page.locator("#motion-semantic-enter .token-sample--easing path"),
+  ).toHaveCSS("stroke", system);
+});

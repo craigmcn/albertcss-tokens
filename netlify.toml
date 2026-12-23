@@ -1,7 +1,7 @@
 # The docs site, with Storybook at /storybook/. The link check runs here too,
 # so a deploy can't go out with a page or Storybook missing.
 [build]
-  command = "yarn build:site && node packages/docs/scripts/check-site.mjs"
+  command = "yarn build:site && node packages/docs/scripts/check-site.mjs && node packages/docs/scripts/check-tokens.mjs"
   publish = "packages/docs/dist"
 
 # No Content-Security-Policy yet: Storybook and Starlight both use inline

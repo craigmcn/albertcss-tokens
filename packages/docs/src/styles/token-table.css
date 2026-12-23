@@ -84,13 +84,13 @@
   display: block;
 }
 
-/* High contrast modes replace background colours, which here are the content. */
 .token-sample {
   flex: none;
-  forced-color-adjust: none;
 }
 
 .token-sample--colour {
+  /* High contrast modes replace background colours, which here are the content. */
+  forced-color-adjust: none;
   block-size: 1.5rem;
   border: var(--border-width-base) solid var(--color-semantic-input-border);
   border-radius: var(--radius-md);
@@ -189,5 +189,22 @@
 
   .token-value__label {
     display: inline;
+  }
+}
+
+/* These draw with a background, shadow or stroke, which high contrast modes
+ * remove or leave dark on black. */
+@media (forced-colors: active) {
+  .token-sample--space {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .token-sample--shadow {
+    border: 1px solid;
+  }
+
+  .token-sample--easing path {
+    stroke: CanvasText;
   }
 }
