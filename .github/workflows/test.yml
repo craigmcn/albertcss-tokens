@@ -1,22 +1,35 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
+  # Weekly run on main replaces the push-to-main run: the ruleset requires
+  # PRs to be up to date before merging, so main only gets tested code.
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
 
 # A new push to a PR cancels its in-flight run; runs on main never cancel.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# PRs from forks run here too, so the token stays read-only whatever the
+# repo default becomes.
+permissions:
+  contents: read
+
 jobs:
   ci:
     runs-on: ubuntu-latest
+    # The image the visual baselines were rendered in (yarn test:visual):
+    # its tag must match @playwright/test's version.
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --ipc=host
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
 
@@ -25,6 +38,14 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --immutable
+
+      # docker.mjs takes its image tag from @playwright/test, but the tag above
+      # is hardcoded: a bump that misses it fails here, not as missing browsers.
+      - name: Check Playwright image matches @playwright/test
+        run: |
+          v=$(node -p "require('@playwright/test/package.json').version")
+          grep -q "playwright:v$v-" .github/workflows/test.yml || {
+            echo "Set the container image to playwright:v$v-noble"; exit 1; }
 
       - name: Format check
         run: yarn format:check
@@ -40,3 +61,14 @@ jobs:
 
       - name: Build Storybook
         run: yarn build-storybook
+
+      - name: Visual regression
+        run: yarn playwright test --config visual/playwright.config.ts
+
+      - name: Upload visual diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: visual/playwright-report/
+          retention-days: 7

@@ -403,7 +403,7 @@ the eventual **order** is decided now, so it's not an open question again later:
    review actually earns its cost against a team, not a solo contributor already checking Storybook
    by hand.
 
-## Visual regression: every story, Light and Dark, local until the repo is public
+## Visual regression: every story, Light and Dark, in CI
 
 Decided 2026-12-21 (issue #72), step 2 of the order above. `visual/stories.spec.ts` (Playwright
 Test) reads the built Storybook's `index.json` and screenshots every story in Light and Dark,
@@ -411,16 +411,16 @@ after its play function and the a11y addon's axe run have finished. Any changed 
 (`maxDiffPixels: 0`), which is what the patch-release guarantee needs. So does a story that logs
 an error or shows Storybook's error screen, which also runs the play tests in the built Storybook.
 
-- **Local only, for now.** In CI it took 4.8 minutes on the 2-core runner (6.5 for the whole
-  job, against 1.5 without it), and the repo is private, so every run is billed. It was tested
-  in CI (PR #144: 482/482 matched the local baselines) and then taken out. Run `yarn test:visual`
-  before merging anything that changes a story's look. Put it back with #62 (make the repo
-  public): run the `ci` job in `container: mcr.microsoft.com/playwright:v<version>-noble` with
-  `options: --ipc=host`, add `yarn playwright test --config visual/playwright.config.ts` after
-  the Storybook build, and upload `visual/playwright-report/` as an artifact on failure.
+- **In CI since the repo went public** (#62, 2026-12-23). It was local-only before that: on the
+  private repo's 2-core runner it took the job from about 1.5 to 6.5 minutes, each one billed.
+  On the public runner the whole job takes about 3, for free. CI runs
+  its whole `ci` job in the Playwright image, and uploads `visual/playwright-report/` as the
+  `visual-report` artifact on failure.
 - **One renderer.** Baselines are Linux renders from the Playwright Docker image whose tag
-  matches `@playwright/test`, which `yarn test:visual` runs locally (and CI will), so renders
-  match pixel for pixel. The config refuses to run outside Linux.
+  matches `@playwright/test`, which both `yarn test:visual` and CI run, so renders match pixel
+  for pixel. Bump the image tag in `test.yml` with `@playwright/test`; CI's first step fails if
+  they differ. The config refuses to run
+  outside Linux.
 - **Updating.** A change that's meant to look different: `yarn test:visual:update`, check the
   changed PNGs in `visual/__screenshots__/` in the PR diff, and commit them. New stories get a
   baseline on the next update run; a renamed or deleted story's PNGs fail "every baseline has a
@@ -431,7 +431,12 @@ an error or shows Storybook's error screen, which also runs the play tests in th
 - **Failures** write Playwright's HTML report, with expected, actual and diff images, to
   `visual/playwright-report/` (`npx playwright show-report visual/playwright-report`).
 
-## CI: workflow added, branch ruleset blocked on the private-repo Pro gate
+## CI and the branch ruleset
+
+**Current (2026-12-23, #62):** the repo is public, so the "Protect main" ruleset is applied, as on
+the other public repos: one code-owner review, stale-review dismissal, the `ci` check required with
+the branch up to date, no force-push or delete. CI runs on PRs, weekly on `main` (Mondays, 06:17
+UTC) and on dispatch, with no push-to-`main` run. The history below is why it waited.
 
 Decided 2026-09-11 (issue #18). `.github/workflows/test.yml` runs on push to `main` and on all PRs:
 `format:check` → `lint` → `typecheck` → `build` (tokens) → `build-storybook`, matching the pattern in

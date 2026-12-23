@@ -635,3 +635,18 @@ whole group is disabled (the person's call): it stays at full strength when only
 are, since it still names the ones that aren't. Figma's three group disabled variants dim the
 legend row to 0.5, and Code Connect emits `disabled` on `FormField` for both kinds, instead of on
 the Input or each option.
+
+## 2026-12-23: Public repo, ruleset and visual regression in CI (#62, #72)
+
+The repo went public, so Actions minutes are free. A check first found no secrets in the 240
+commits (token patterns and every file name ever committed), and no email addresses that weren't
+already public in other repos. The Code Connect workflow only runs on `main`, so a PR from a fork
+can't reach `FIGMA_ACCESS_TOKEN`. The "Protect main" ruleset is copied from wordle-helper with the
+`ci` check. CI moved to the public-repo shape (PRs, a weekly `main` run and dispatch, with no
+push-to-`main` run), and the visual regression step from #144 is back, in the Playwright image.
+`checkout` and `setup-node` moved to v7 in both workflows, to match the other repos.
+
+- **Review:** Dependabot security updates were off, so the security-only `dependabot.yml` never
+  opened a PR; they're on now, with secret scanning and push protection (free on public repos).
+  `test.yml` pins `permissions: contents: read`, and a step fails if the container tag and
+  `@playwright/test` drift apart.
