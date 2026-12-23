@@ -36,7 +36,13 @@ export default defineConfig({
         },
         {
           label: "Foundations",
-          items: ["foundations/spacing-and-layout"],
+          items: [
+            "foundations/colour",
+            "foundations/typography",
+            "foundations/spacing-and-layout",
+            "foundations/shape-and-depth",
+            "foundations/motion",
+          ],
         },
         { label: "Storybook", link: "/storybook/" },
       ],

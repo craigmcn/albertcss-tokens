@@ -10,6 +10,7 @@
   font-size: var(--font-size-sm);
   inline-size: 100%;
   line-height: var(--font-line-height-base);
+  table-layout: fixed;
 }
 
 .token-table caption {
@@ -32,7 +33,7 @@
 }
 
 .token-table code {
-  font-family: ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   overflow-wrap: anywhere;
 }
 
@@ -67,6 +68,11 @@
 
 .token-value + .token-value {
   margin-block-start: 0.5rem;
+}
+
+/* Beside its sample when there's room for a short value, or else below it. */
+.token-value > :last-child {
+  flex: 1 1 7.5rem;
 }
 
 .token-value__label {
@@ -113,8 +119,9 @@
   inline-size: 3rem;
 }
 
+/* Shaded, so that the box still shows in dark, where its shadow can't. */
 .token-sample--shadow {
-  background-color: var(--color-semantic-surface-default);
+  background-color: var(--docs-shade);
   block-size: 3rem;
   border-radius: var(--radius-md);
   inline-size: 3rem;

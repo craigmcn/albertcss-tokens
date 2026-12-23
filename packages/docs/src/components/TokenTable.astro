@@ -38,7 +38,7 @@ const values = (token) =>
             <td role="cell">
               {values(token).map(([label, value, ref]) => (
                 <div class="token-value">
-                  {sample && <TokenSample token={token} kind={sample} value={value} />}
+                  {sample && (value !== "0px" || sample === "radius") && <TokenSample token={token} kind={sample} value={value} />}
                   <span>
                     <span class={token.dark ? undefined : "token-value__label"} aria-hidden={token.dark ? undefined : "true"}>{label}: </span>
                     <code>{displayValue(value)}</code>
