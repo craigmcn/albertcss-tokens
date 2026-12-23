@@ -19,12 +19,12 @@ yarn test:visual       # screenshot every story, Light and Dark, in the Playwrig
 yarn test:visual:update  # the same, rewriting baselines for an intended change; commit the PNGs
 ```
 
-CI (`.github/workflows/test.yml`): format:check → lint → typecheck → validate and build tokens →
-build-storybook. Visual regression (`yarn test:visual`) is local-only until the repo is public
-(#62), since it would add ~5 Actions minutes a run: run it before merging a change to a story's
-look. `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge changes a
-template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is private, so
-there is no branch ruleset (#62).
+CI (`.github/workflows/test.yml`, in the Playwright image): format:check → lint → typecheck →
+validate and build tokens → build-storybook → visual regression (`visual/`, zero changed pixels).
+It runs on PRs, weekly on `main` and on dispatch, not on push to `main`: the "Protect main"
+ruleset requires the `ci` check, a code-owner review and an up-to-date branch.
+`.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge changes a
+template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (#62).
 
 ## Structure
 

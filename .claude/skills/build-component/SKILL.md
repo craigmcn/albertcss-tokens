@@ -86,8 +86,8 @@ node .claude/skills/build-component/measure-story.mjs components-alert--small .a
 ```
 
 Then `yarn test:visual:update` (Docker running) to write the new stories' baselines, and commit
-the PNGs in `visual/__screenshots__/`. Run `yarn test:visual` before every merge, and the update
-whenever a story's look changes on purpose: CI doesn't run it yet (#62), so it's the only check.
+the PNGs in `visual/__screenshots__/`. Rerun the update whenever a story's look changes on
+purpose; CI fails on any changed pixel.
 
 ### 5. Variables
 

@@ -1,4 +1,4 @@
-// Runs the visual tests in the Playwright image (CI will too, once #62 lands), so baselines
+// Runs the visual tests in the Playwright image CI uses, so local baselines
 // match CI's pixel for pixel. Extra arguments go to `playwright test`.
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
