@@ -1,4 +1,8 @@
 {
   "files": [],
-  "references": [{ "path": "./packages/components" }, { "path": "./visual" }]
+  "references": [
+    { "path": "./packages/components" },
+    { "path": "./visual" },
+    { "path": "./packages/docs/e2e" }
+  ]
 }

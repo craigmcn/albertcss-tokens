@@ -7,8 +7,8 @@ export default defineConfig({
   site: "https://albertcss-docs.craigmcn.com",
   vite: {
     build: {
-      // Below these, Lightning CSS lowers light-dark() to a fallback that
-      // resolves on :root, so a theme set further down the page does nothing.
+      // Astro leaves light-dark() alone today. Aimed at older browsers, the
+      // minifier would rewrite it, and a theme set on part of a page would fail.
       target: ["chrome123", "edge123", "firefox120", "safari17.5"],
     },
   },
@@ -20,6 +20,9 @@ export default defineConfig({
       locales: { root: { label: "English", lang: "en-CA" } },
       social: [{ icon: "github", label: "GitHub", href: repo }],
       editLink: { baseUrl: `${repo}/edit/main/packages/docs/` },
+      // Unwrapped, each wide block becomes an unnamed scrolling region, which
+      // screen readers list one after another.
+      expressiveCode: { defaultProps: { wrap: true } },
       customCss: ["./src/styles/theme.css"],
       sidebar: [
         {
