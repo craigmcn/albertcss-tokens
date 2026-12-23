@@ -28,6 +28,7 @@ packages/
   components/          # @albertcss/components — React components, reviewable in Storybook
     src/components/
     .storybook/
+  docs/                # @albertcss/docs — the public docs site (Starlight), with Storybook inside
 figma-plugin/          # Old plugin sync and HTML import (sandbox only, retiring with #59)
 scripts/                # The HTML/CSS extractor the old plugin's import step consumes
 docs/                   # Process docs, component contracts, spikes, history
@@ -58,7 +59,14 @@ yarn install
 yarn build            # validate tokens, then build packages/tokens/dist/{css,figma}
 yarn storybook        # dev server, http://localhost:6007
 yarn build-storybook  # static Storybook build
+yarn docs             # docs site, http://localhost:3230
+yarn build:site       # docs site and Storybook together, as deployed
+yarn test:docs        # links, accessibility and theming on that build
 yarn typecheck
 yarn lint
 yarn format           # / yarn format:check
 ```
+
+## Licence
+
+[MIT](LICENSE)

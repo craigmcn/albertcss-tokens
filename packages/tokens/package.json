@@ -2,6 +2,7 @@
   "name": "@albertcss/tokens",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Design tokens for Albert CSS — DTCG source, compiled to CSS custom properties via Style Dictionary.",
   "type": "module",
   "scripts": {

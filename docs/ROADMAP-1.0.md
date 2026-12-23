@@ -279,7 +279,7 @@ bound, Code Connect mapped (if available), and an MDX doc page.
   `DESIGN_PROCESS.md`.
 - A11y: axe in CI as a failing check, not just the addon panel, plus a manual keyboard and VoiceOver
   pass for each organism.
-- Publish Storybook to Netlify (and GitHub Pages) as the public docs site.
+- A public docs site on Netlify, with Storybook beside it (#75, `docs/planning/docs-site-design.md`).
 
 ### Phase 6: Release (about 2 weeks)
 

@@ -6,8 +6,8 @@ states, dev builds 3." See `docs/DESIGN_PROCESS.md` for how this fits into the w
 
 Copy this file to `docs/components/[name].md` and fill in every section — an empty section means it
 hasn't been decided yet, not that it doesn't apply. This contract is the pre-build planning
-artifact; the published reference is an MDX page in Storybook once the component is built (see
-`docs/DESIGN_PROCESS.md` — "Documentation site").
+artifact; the published reference is the component's page on the docs site, or its
+MDX page in Storybook until it has one (see `docs/DESIGN_PROCESS.md` — "Documentation site").
 
 ## Figma
 

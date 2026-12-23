@@ -4,6 +4,7 @@
  * "Outfit Variable", so it's declared here as "Outfit", the name the
  * font.family.heading stack asks for. Without it, macOS renders Futura
  * Medium, which has no light weights (the lede's 200 can't show).
+ * The docs site (packages/docs) imports this file too.
  */
 @font-face {
   font-family: Outfit;

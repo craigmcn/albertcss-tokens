@@ -2,6 +2,7 @@
   "name": "@albertcss/components",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Component framework for Albert CSS, built from @albertcss/tokens and reviewable in Storybook.",
   "type": "module",
   "scripts": {

@@ -1,0 +1,15 @@
+# The docs site, with Storybook at /storybook/. The link check runs here too,
+# so a deploy can't go out with a page or Storybook missing.
+[build]
+  command = "yarn build:site && node packages/docs/scripts/check-site.mjs"
+  publish = "packages/docs/dist"
+
+# No Content-Security-Policy yet: Storybook and Starlight both use inline
+# scripts. X-Robots-Tag comes off when the site launches.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    X-Robots-Tag = "noindex"

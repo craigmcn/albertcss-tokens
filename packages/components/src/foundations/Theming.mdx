@@ -4,56 +4,8 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # Theming
 
-Every component has a light and a dark theme. By default a page follows the OS setting; a
-`data-theme` attribute forces one theme for everything inside it.
-
-## How it works
-
-`tokens.css` gives each semantic colour one variable holding both values:
-
-```css
-:root {
-  color-scheme: light dark;
-  --color-semantic-surface-default: light-dark(#ffffff, #222222);
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-}
-```
-
-`light-dark()` picks a side from the element's `color-scheme`. `:root` allows both, so the browser
-follows the OS. `data-theme` narrows it to one, and descendants inherit that, so components need no
-theme classes of their own. Components use the variable, `var(--color-semantic-surface-default)`,
-never a raw light or dark value.
-
-Palette colours (`--color-primary`, `--color-dark-mode-primary`) don't change with the theme. They
-are the raw values the semantic colours point to, like Figma's Primitives collection, whose Color
-collection has a Light and a Dark mode.
-
-## Forcing a theme
-
-```html
-<html data-theme="dark">
-  …
-  <section data-theme="light">Always light, even on a dark page</section>
-</html>
-```
-
-Leave the attribute off to follow the OS. A theme switcher sets `data-theme` on `<html>` and
-removes it for "System".
-
-If your bundler lowers CSS for older browsers, `data-theme` stops working anywhere below `:root`.
-Lightning CSS (Vite's minifier) rewrites `light-dark()` into a fallback that resolves where the
-variable is defined. Set the build target to browsers with native `light-dark()`: Chrome and Edge
-123, Firefox 120, Safari 17.5 (`build.target` in Vite).
-
-One thing can't follow `color-scheme`: Image's dark-mode dim is a filter, and `light-dark()` only
-works on colours. It follows the nearest `data-theme`, else the OS setting.
+How light and dark work, and how to force one, is covered in the docs:
+[Theming](https://albertcss-docs.craigmcn.com/get-started/theming/).
 
 ## In Storybook
 

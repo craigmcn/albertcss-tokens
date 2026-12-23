@@ -146,6 +146,8 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
 
 ### Fixed
 
+- `data-theme` on `<html>` now wins over a `color-scheme` the page sets on `:root`, as Vite's starter CSS
+  does. Before, whichever stylesheet loaded last won.
 - `Checkbox` `indeterminate` shows its dash on the first paint. It was set in an effect that ran
   after paint, so the box drew unchecked for a frame, and the Indeterminate story's play test
   failed in the built Storybook.
