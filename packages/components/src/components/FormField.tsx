@@ -22,6 +22,7 @@ export interface FieldControlProps {
   "aria-describedby"?: string;
   invalid?: boolean;
   required?: boolean;
+  disabled?: boolean;
   size?: InputSize;
 }
 
@@ -54,6 +55,8 @@ export type FormFieldProps = Omit<
     error?: ReactNode;
     /** Shows the * marker and sets `required` (on radios only, in a group). */
     required?: boolean;
+    /** Disables the control, or every option of a group, and dims the label. */
+    disabled?: boolean;
     /** Left out, the control's own size (or `base`), so the label matches it. */
     size?: InputSize;
     /** The control's id (the fieldset's, in a group); help and error ids derive from it. */
@@ -80,6 +83,7 @@ export function FormField({
   help,
   error,
   required = false,
+  disabled = false,
   size,
   id,
   group = false,
@@ -142,6 +146,7 @@ export function FormField({
       ),
       ...(invalid && { invalid: true }),
       ...(required && { required: true }),
+      ...(disabled && { disabled: true }),
     });
     return (
       <div className={join("field", className)} {...rest}>
@@ -178,6 +183,9 @@ export function FormField({
         className,
       )}
       id={fieldId}
+      // The browser disables every control inside a disabled fieldset, so
+      // the options need nothing of their own.
+      disabled={disabled || undefined}
       aria-describedby={join(describedBy, ours)}
       {...rest}
     >

@@ -625,3 +625,13 @@ to put it back, and #72 stays open for that.
   Checkbox's Indeterminate play test failing in the built Storybook, and its first baseline had
   frozen the broken state: `indeterminate` was set in `useEffect`, after paint, and is now a
   layout effect. A test also fails on baselines left behind by a renamed or deleted story.
+
+## 2026-12-22: Form field disabled (#145)
+
+`disabled` on `FormField`, follow-up from #136. A group renders `<fieldset disabled>`, which the
+browser applies to every control inside, so the options' own `:disabled` styles needed nothing
+new. A single field passes it to the control, as it does `required`. The legend now dims when the
+whole group is disabled (the person's call): it stays at full strength when only some options
+are, since it still names the ones that aren't. Figma's three group disabled variants dim the
+legend row to 0.5, and Code Connect emits `disabled` on `FormField` for both kinds, instead of on
+the Input or each option.

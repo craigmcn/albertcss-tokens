@@ -70,6 +70,17 @@ export const Disabled: Story = {
   },
 };
 
+// disabled on the field reaches the control, as required does.
+export const DisabledProp: Story = {
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("textbox")).toBeDisabled();
+    await expect(getComputedStyle(canvas.getByText("Email")).opacity).toBe(
+      "0.5",
+    );
+  },
+};
+
 export const Small: Story = { args: { size: "sm" } };
 export const Large: Story = { args: { size: "lg" } };
 
@@ -266,6 +277,43 @@ export const SwitchGroup: Story = {
       </Switch>,
       <Switch key="n">Newsletter</Switch>,
     ],
+  },
+};
+
+// A disabled fieldset disables every option, so the legend dims with them;
+// the help stays readable, since it may say why.
+export const DisabledGroup: Story = {
+  args: {
+    group: true,
+    disabled: true,
+    label: "Toppings",
+    help: "Toppings are sold out today.",
+    children: [
+      <Checkbox key="c" value="cheese" defaultChecked>
+        Cheese
+      </Checkbox>,
+      <Checkbox key="m" value="mushrooms">
+        Mushrooms
+      </Checkbox>,
+    ],
+  },
+  play: async ({ canvas }) => {
+    const group = canvas.getByRole("group", { name: "Toppings" });
+    await expect(group).toBeDisabled();
+    const [cheese, mushrooms] = canvas.getAllByRole("checkbox");
+    await expect(cheese).toBeDisabled();
+    // Each option dims through its own :disabled rule; nothing new was needed.
+    await expect(
+      getComputedStyle(canvas.getByText("Cheese").closest(".check")!).opacity,
+    ).toBe("0.5");
+    await userEvent.click(canvas.getByText("Mushrooms"));
+    await expect(mushrooms).not.toBeChecked();
+    await expect(getComputedStyle(canvas.getByText("Toppings")).opacity).toBe(
+      "0.5",
+    );
+    await expect(getComputedStyle(canvas.getByText(/sold out/)).opacity).toBe(
+      "1",
+    );
   },
 };
 

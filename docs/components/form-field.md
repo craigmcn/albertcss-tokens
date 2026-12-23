@@ -17,7 +17,8 @@ Built with `use_figma` (#136), on its own page of the AlbertCSS Library:
 variants. Each nests exposed Label, Input (field) or two Checkbox (group) instances, so the label
 text, value and options are edited on them; there's no `Label text` property of the set's own,
 as planned. `Help text`, `Error text`, `Show help` and `Required` are the set's. State sets the
-nested control's state too (error, disabled), and disabled dims the label row at 0.5, field only.
+nested control's state too (error, disabled), and disabled dims the label row (the legend, in a
+group) at 0.5, as `<FormField disabled>` does.
 Help and error are `Body/sm` in `text.muted` and `text.danger`, each `spacing/1` below; options
 are `spacing/2` apart; the `*` is `text.danger` in the label's Body size. 414/414 checks by name;
 heights equal Storybook's (fields 87, 99, 115; two-option groups 100, 113, 131, and 25 more with
@@ -87,13 +88,14 @@ A group (checkboxes, radios, switches) is a fieldset, with the label as its lege
 | `help`     | node               | none    | Help text, below the control                                                         |
 | `error`    | node               | none    | Error message; when set, the control (or every option) gets `invalid`                |
 | `required` | boolean            | `false` | Sets `required` on the control (radios only, in a group) and shows `*`               |
+| `disabled` | boolean            | `false` | Sets `disabled` on the control, or on the fieldset in a group (#145)                 |
 | `size`     | `sm`, `base`, `lg` | none    | Passed to the Label and the control(s); left out, the control's own size (or `base`) |
 | `id`       | string             | `useId` | The control's id; the help and error ids derive from it                              |
 
 FormField adds `id`, `aria-describedby` (error first, then help, after any the control already has),
-`invalid`, `required` and `size` to its child with `cloneElement`, so any of the atoms, or a component
+`invalid`, `required`, `disabled` and `size` to its child with `cloneElement`, so any of the atoms, or a component
 taking the same props (`size`, `invalid`), works as the control; a child's own `id` and `size`
-are kept. A lone checkbox or switch goes in a group of one. In a group, `invalid` goes on every option
+are kept, and its own `required` and `disabled` too, which FormField only ever adds. A lone checkbox or switch goes in a group of one. In a group, `invalid` goes on every option
 and `aria-describedby` on the fieldset. Radios without a `name` share one from `useId`, since
 unnamed radios would each be a group of one (found in Button group's review); checkboxes stay
 unnamed, since a generated name isn't stable. Options inside a fragment count. `required` goes on
@@ -103,13 +105,13 @@ Order: label, control, error, help. The error is closest to the control and read
 
 ## States
 
-| State                         | Visual change                                               | Notes                                                                                                                                                                                                                |
-| ----------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Default                       | Label, control, help                                        |                                                                                                                                                                                                                      |
-| Error                         | The message in `text.danger`; the control's own error state | Not colour only: the text is the message, prefixed "Error:" for screen readers                                                                                                                                       |
-| Disabled                      | The label at 0.5 opacity, matching the control              | Single fields only; a group dims per option. The help stays readable: it may say why, and axe fails it dimmed. `:has(:is(input, select, textarea):disabled)`, since a select's placeholder option is `:disabled` too |
-| Required                      | `*` after the label in `text.danger`                        | `aria-hidden`; `required` on the control is what's announced                                                                                                                                                         |
-| Hover, focus, active, loading | None of its own                                             | The control's                                                                                                                                                                                                        |
+| State                         | Visual change                                               | Notes                                                                                                                                                                                                                                                      |
+| ----------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default                       | Label, control, help                                        |                                                                                                                                                                                                                                                            |
+| Error                         | The message in `text.danger`; the control's own error state | Not colour only: the text is the message, prefixed "Error:" for screen readers                                                                                                                                                                             |
+| Disabled                      | The label at 0.5 opacity, matching the control              | A group dims per option, and the legend too when the whole fieldset is `disabled`. The help stays readable: it may say why, and axe fails it dimmed. `:has(:is(input, select, textarea):disabled)`, since a select's placeholder option is `:disabled` too |
+| Required                      | `*` after the label in `text.danger`                        | `aria-hidden`; `required` on the control is what's announced                                                                                                                                                                                               |
+| Hover, focus, active, loading | None of its own                                             | The control's                                                                                                                                                                                                                                              |
 
 ## Responsive behavior
 

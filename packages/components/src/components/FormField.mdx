@@ -28,15 +28,17 @@ Label, Input and Checkbox instances bound to the same tokens as the code below.
 | `help`     | node               | none    | Help text, below the control                                                         |
 | `error`    | node               | none    | Error message; when set, the control (or every option) gets `invalid`                |
 | `required` | boolean            | `false` | Shows the `*` marker and sets `required` on the control                              |
+| `disabled` | boolean            | `false` | Disables the control, or every option of a group, and dims the label                 |
 | `size`     | `sm`, `base`, `lg` | none    | Passed to the Label and the control(s); left out, the control's own size (or `base`) |
 | `id`       | string             | `useId` | The control's id (the fieldset's in a group); help and error ids derive from it      |
 
 Other props go on the `div.field`, or on the fieldset in a group, except `aria-describedby`: on a
 single field it goes on the control, after the control's own. FormField sets `id`, `size`,
-`aria-describedby`, `invalid` and `required` on its child with `cloneElement`, so Input,
+`aria-describedby`, `invalid`, `required` and `disabled` on its child with `cloneElement`, so Input,
 Textarea, Select, or a component taking the same props (`size`, `invalid`) works as the control;
 a plain `<input>` doesn't, since `size` and `invalid` aren't its attributes. A child's own `id`
-and `size` are kept (`SizeFromControl`), and its own `aria-describedby` comes first
+and `size` are kept (`SizeFromControl`), as are its own `required` and `disabled`, which
+FormField only ever adds, and its own `aria-describedby` comes first
 (`KeepsOwnDescription`). For a lone checkbox or switch ("I agree to the terms") use a group of
 one: as a single field's control it would have two labels.
 
@@ -62,8 +64,10 @@ The order is label, control, error, help: the error is closest to the control an
 | Required | `*` after the label in `text.danger`                                                          |
 | Disabled | The label at 0.5 opacity, matching the control; the help stays readable, since it may say why |
 
-Hover, focus and active are the control's own. In a group, each option dims itself, and the
-legend stays, since it still names the options that aren't disabled.
+Hover, focus and active are the control's own. In a group, each option dims itself. When only
+some options are disabled, the legend stays, since it still names the ones that aren't;
+`<FormField group disabled>` disables the fieldset, and so every option, and dims the legend too
+(`DisabledGroup`).
 
 ## Accessibility
 
