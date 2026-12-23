@@ -411,13 +411,15 @@ after its play function and the a11y addon's axe run have finished. Any changed 
 (`maxDiffPixels: 0`), which is what the patch-release guarantee needs. So does a story that logs
 an error or shows Storybook's error screen, which also runs the play tests in the built Storybook.
 
-- **In CI since the repo went public** (#62, 2026-12-23). It was local-only before that, since
-  it takes the job from about 1.5 to 6.5 minutes and a private repo pays for every one. CI runs
+- **In CI since the repo went public** (#62, 2026-12-23). It was local-only before that: on the
+  private repo's 2-core runner it took the job from about 1.5 to 6.5 minutes, each one billed.
+  On the public runner the whole job takes about 3, for free. CI runs
   its whole `ci` job in the Playwright image, and uploads `visual/playwright-report/` as the
   `visual-report` artifact on failure.
 - **One renderer.** Baselines are Linux renders from the Playwright Docker image whose tag
   matches `@playwright/test`, which both `yarn test:visual` and CI run, so renders match pixel
-  for pixel. Bump the image tag in `test.yml` with `@playwright/test`. The config refuses to run
+  for pixel. Bump the image tag in `test.yml` with `@playwright/test`; CI's first step fails if
+  they differ. The config refuses to run
   outside Linux.
 - **Updating.** A change that's meant to look different: `yarn test:visual:update`, check the
   changed PNGs in `visual/__screenshots__/` in the PR diff, and commit them. New stories get a
