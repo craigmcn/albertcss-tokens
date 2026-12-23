@@ -68,6 +68,36 @@ for (const colorScheme of themes) {
       }
     });
 
+    test("the site's theme wins over the system setting", async ({ page }) => {
+      const chosen = colorScheme === "light" ? "dark" : "light";
+      await page.goto("/get-started/theming/");
+      await page
+        .locator("starlight-theme-select select")
+        .first()
+        .selectOption(chosen);
+      await page.reload();
+      const body = page.locator("body");
+      await expect(body).toHaveCSS("background-color", background[chosen]);
+      await expect(body).toHaveCSS("color", text[chosen]);
+    });
+
+    test("a theme on <html> wins over another stylesheet's color-scheme", async ({
+      page,
+    }) => {
+      await page.goto("/");
+      // Vite's starter CSS sets this, and may load after tokens.css.
+      await page.addStyleTag({ content: ":root { color-scheme: light dark }" });
+      for (const theme of themes) {
+        await page
+          .locator("html")
+          .evaluate((html, value) => (html.dataset.theme = value), theme);
+        await expect(page.locator("body")).toHaveCSS(
+          "background-color",
+          background[theme],
+        );
+      }
+    });
+
     test.describe("without JavaScript", () => {
       test.use({ javaScriptEnabled: false });
 

@@ -659,8 +659,11 @@ the same deploy, and the MIT licence the repo didn't have.
 
 - **Styles can share a page.** A throwaway page compared five components with Storybook, style by style.
   Component CSS changed nothing in Starlight, so examples don't need iframes.
-- **The guides were followed literally** in an empty Vite app and a bare HTML page. That caught a false
-  claim that components need only React: Icon needs Font Awesome.
+- **The guides were followed in new projects,** twice. The first time, Vite's starter CSS was replaced and
+  its config merged by hand, which hid two faults that review then found: a config snippet that broke
+  when pasted, and the next point. The second time, every snippet was pasted as shown.
+- **`data-theme` on `<html>` now beats a page's own `:root { color-scheme }`.** Vite's starter CSS sets
+  that, and with equal specificity the last stylesheet won, so forcing a theme could do nothing.
 - **The link check found real faults on its first run:** no favicon, and its own misreading of the code
   that copy buttons keep in an attribute. It also checks Storybook ids, because Storybook opens some other
   story for one it doesn't know.

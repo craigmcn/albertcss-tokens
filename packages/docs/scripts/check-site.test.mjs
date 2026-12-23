@@ -61,6 +61,25 @@ test("reports a missing heading, on the same page and another", () => {
   );
 });
 
+test("matches headings and links that write & differently", () => {
+  write("theming/index.html", '<h2 id="light&amp;dark">Light & dark</h2>');
+  assert.deepEqual(
+    home(
+      '<a href="/theming/#light&#38;dark">a</a><a href="/theming/#light&amp;dark">b</a>',
+    ),
+    [],
+  );
+});
+
+test("allows a link to a phrase, which needs no matching id", () => {
+  assert.deepEqual(
+    home(
+      '<a href="/theming/#:~:text=Force">a</a><a href="/theming/#gone:~:text=Force">b</a>',
+    ),
+    ['index.html: "/theming/#gone:~:text=Force" has no matching heading'],
+  );
+});
+
 test("reports a Storybook page that doesn't exist", () => {
   const url = "/storybook/?path=/docs/gone--docs";
   assert.deepEqual(home(`<a href="${url}">a</a>`), [

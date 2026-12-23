@@ -4,7 +4,7 @@ description: Copy an Albert CSS component into a React project.
 ---
 
 The components aren't on npm yet, so you copy the files you need. They're written in TypeScript for
-React 19, and need no other packages, except Icon, which uses Font Awesome.
+React 19 and need no other packages. Icon wraps an SVG you supply, so you can use any icon set.
 
 ## Before you start
 
@@ -78,14 +78,32 @@ set on part of a page stops working. Tell Vite to leave it alone:
 
 ```ts
 // vite.config.ts
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
 export default defineConfig({
+  plugins: [react()],
   build: {
     target: ["chrome123", "edge123", "firefox120", "safari17.5"],
   },
 });
 ```
 
+If your config already has other settings, add only the `build` part.
+
 Those are also the oldest browsers Albert CSS supports.
+
+## 6. Load the heading font
+
+Headings use [Outfit](https://fonts.google.com/specimen/Outfit). The tokens name the font but don't load
+it, so without this step headings fall back to a similar font. Add it to the `<head>` of your `index.html`:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+/>
+```
 
 ## Next
 

@@ -37,11 +37,14 @@ StyleDictionary.registerFormat({
       const v = dark ? `light-dark(${value(t)}, ${value(dark)})` : value(t);
       lines.push(`  --${t.name}: ${v};`);
     }
+    // The :root form outranks a page's own `:root { color-scheme }`, which Vite's
+    // starter CSS has, whichever stylesheet loads last.
+    const forced = (theme) =>
+      `:root[data-theme="${theme}"],\n[data-theme="${theme}"] {\n  color-scheme: ${theme};\n}\n`;
     return (
       (await fileHeader({})) +
       `:root {\n  color-scheme: light dark;\n${lines.join("\n")}\n}\n\n` +
-      `[data-theme="light"] {\n  color-scheme: light;\n}\n\n` +
-      `[data-theme="dark"] {\n  color-scheme: dark;\n}\n`
+      `${forced("light")}\n${forced("dark")}`
     );
   },
 });

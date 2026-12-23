@@ -14,7 +14,9 @@ don't need to add anything.
 Add `data-theme` to the `<html>` element to choose one for the whole page:
 
 ```html
-<html data-theme="dark"></html>
+<html data-theme="dark">
+  …
+</html>
 ```
 
 Use `light` or `dark`. To go back to the system setting, remove the attribute.
@@ -64,7 +66,7 @@ In Vite, set `build.target` as shown in [Using React](/get-started/using-react/#
 ## Which colours to use
 
 Use the variables that start with `--color-semantic-`. Each one is named for its job, such as
-`--color-semantic-text-muted`, and holds both a light and a dark value:
+`--color-semantic-text-muted`, and works in both themes. Most hold a light and a dark value:
 
 ```css
 --color-semantic-surface-default: light-dark(#ffffff, #222222);

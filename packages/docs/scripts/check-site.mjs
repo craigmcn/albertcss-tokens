@@ -18,6 +18,7 @@ const TAG = /<[a-z](?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 // Every attribute, so a quoted value is read whole: copy buttons keep their
 // code, links included, in one.
 const ATTRIBUTE = /([^\s"'<>/=]+)=(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+const decodeAmp = (value) => value.replace(/&(?:amp|#38|#x26);/gi, "&");
 function linksAndIds(html) {
   const links = new Set();
   const ids = new Set();
@@ -27,7 +28,7 @@ function linksAndIds(html) {
   );
   for (const [tag] of markup.matchAll(TAG)) {
     for (const [, name, ...values] of tag.matchAll(ATTRIBUTE)) {
-      const value = values.find((v) => v !== undefined);
+      const value = decodeAmp(values.find((v) => v !== undefined));
       if (name === "id") ids.add(value);
       else if (name === "href" || name === "src") links.add(value);
     }
@@ -60,13 +61,14 @@ export function checkSite(dist) {
 
   function fault(page, link) {
     const base = `${SITE_URL}/${page.replace(/[^/]*$/, "")}`;
-    const url = URL.parse(link.replaceAll("&amp;", "&"), base);
+    const url = URL.parse(link, base);
     if (!url) return "is badly formed";
     if (url.origin !== SITE_URL) return;
     let path, id;
     try {
       path = decodeURIComponent(url.pathname).slice(1);
-      id = decodeURIComponent(url.hash.slice(1));
+      // A link to a phrase (#:~:text=) may follow a heading's id.
+      id = decodeURIComponent(url.hash.slice(1).split(":~:")[0]);
     } catch {
       return "is badly formed";
     }

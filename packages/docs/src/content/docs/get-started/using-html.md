@@ -58,6 +58,20 @@ Load `tokens.css` first, because the component styles use the values it sets.
 </html>
 ```
 
+## 4. Load the heading font
+
+Headings use [Outfit](https://fonts.google.com/specimen/Outfit). The tokens name the font but don't load
+it, so without this step headings fall back to a similar font. Add it to your page's `<head>`:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+/>
+```
+
+## Other components
+
 To see the markup for another component, open its page in [Storybook](/storybook/) and read "Using
 outside React".
 

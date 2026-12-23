@@ -12,7 +12,7 @@ accessibility, docs, releases), seeded from `albertcss`'s values. The plan to 1.
 yarn build             # validate tokens, Style Dictionary → packages/tokens/dist/{css,figma}, check Figma = CSS
 yarn storybook         # build tokens, then Storybook on port 6007
 yarn build-storybook   # static Storybook build (CI)
-yarn docs              # build tokens, then the docs site on port 3230
+yarn docs              # build tokens, then the docs site on port 3230 (no Storybook: its link 404s)
 yarn build:site        # docs site with Storybook at /storybook/, in packages/docs/dist (Netlify, CI)
 yarn test:docs         # link check, axe and theming against that build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
