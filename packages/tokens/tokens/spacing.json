@@ -8,7 +8,7 @@
     "1": {
       "$type": "dimension",
       "$value": { "value": 0.25, "unit": "rem" },
-      "$description": "The tightest gap, between parts that read as one, such as a label and its field."
+      "$description": "The tightest gap, between parts that read as one, such as a field and the help under it."
     },
     "2": {
       "$type": "dimension",

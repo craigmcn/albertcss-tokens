@@ -103,7 +103,7 @@ for (const colorScheme of themes) {
       const faults = await page.locator("tr[id]").evaluateAll((rows, dark) => {
         const probe = document.body.appendChild(document.createElement("div"));
         return rows.flatMap((row) => {
-          const swatches = row.querySelectorAll(".token-sample--colour");
+          const swatches = row.querySelectorAll(".token-sample__fill");
           const swatch = swatches[dark && swatches.length > 1 ? 1 : 0];
           probe.style.backgroundColor = `var(--${row.id})`;
           const shown = swatch && getComputedStyle(swatch).backgroundColor;
@@ -113,6 +113,16 @@ for (const colorScheme of themes) {
       }, colorScheme === "dark");
       expect(faults).toEqual([]);
       expect(await page.locator("tr[id]").count()).toBeGreaterThan(30);
+    });
+
+    // Focus rings are half transparent, so what's behind them changes them.
+    test("a swatch sits on its own theme's background", async ({ page }) => {
+      await page.goto("/foundations/colour/");
+      const row = page.locator("#color-semantic-focus-ring-primary");
+      for (const theme of themes)
+        await expect(
+          row.locator(`.token-sample--colour [data-theme="${theme}"]`),
+        ).toHaveCSS("background-color", background[theme]);
     });
 
     test.describe("without JavaScript", () => {
@@ -147,6 +157,21 @@ test("a copy button copies the name and says so", async ({ page, context }) => {
   );
 });
 
+test("a copy that fails shows on the button too", async ({ page }) => {
+  await page.goto("/foundations/spacing-and-layout/");
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("blocked"));
+  });
+  const button = page.getByRole("button", { name: "Copy --spacing-4" });
+  await button.click();
+  await expect(page.getByRole("status")).toHaveText(
+    "Couldn't copy --spacing-4",
+  );
+  expect(
+    await button.evaluate((el) => getComputedStyle(el, "::after").content),
+  ).toBe('" failed"');
+});
+
 for (const path of pages) {
   test(`${path} doesn't scroll sideways on a phone`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
@@ -174,7 +199,7 @@ test("a stacked table is still a table", async ({ page }) => {
 test("samples still show in high contrast", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active", colorScheme: "dark" });
   await page.goto("/foundations/colour/");
-  await expect(page.locator("#color-red .token-sample--colour")).toHaveCSS(
+  await expect(page.locator("#color-red .token-sample__fill")).toHaveCSS(
     "background-color",
     "rgb(182, 2, 2)",
   );

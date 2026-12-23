@@ -55,8 +55,12 @@
   padding: 0 0.5rem;
 }
 
-.token-table button[data-copied]::after {
+.token-table button[data-result="copied"]::after {
   content: " ✓";
+}
+
+.token-table button[data-result="failed"]::after {
+  content: " failed";
 }
 
 .token-value {
@@ -95,6 +99,19 @@
   border: var(--border-width-base) solid var(--color-semantic-input-border);
   border-radius: var(--radius-md);
   inline-size: 1.5rem;
+  overflow: hidden;
+}
+
+/* Half-transparent colours need their own theme's surface behind them, not the
+ * page's, or a light page shows a dark ring too pale. */
+.token-sample__surface,
+.token-sample__fill {
+  block-size: 100%;
+  display: block;
+}
+
+.token-sample__surface {
+  background-color: var(--color-semantic-surface-default);
 }
 
 .token-sample--space {

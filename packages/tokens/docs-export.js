@@ -16,10 +16,12 @@ export function themed(allTokens) {
     }));
 }
 
-// "{color.fullBlack}" → "color-full-black", as in the CSS variable's name.
+// "{color.fullBlack}" → "color-full-black", as in the CSS variable's name. A dark
+// twin has no variable of its own: it's the dark side of its light token's.
 function refName(token) {
   const alias = /^\{(.+)\}$/.exec(token?.original.$value);
   return alias?.[1]
+    .replace("color.dark-mode.semantic.", "color.semantic.")
     .replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
     .replaceAll(".", "-");
 }

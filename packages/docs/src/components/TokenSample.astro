@@ -2,7 +2,7 @@
 // Decorative: the value is always beside it as text.
 import { easingCurve } from "../lib/tokens.mjs";
 
-const { token, kind, value } = Astro.props;
+const { token, kind, value, theme } = Astro.props;
 const v = `var(--${token.name})`;
 const text = {
   family: `font-family: ${v}`,
@@ -11,7 +11,6 @@ const text = {
   lineHeight: `line-height: ${v}`,
 }[token.path[1]];
 const styles = {
-  colour: `background-color: ${value}`,
   space: `inline-size: ${v}`,
   radius: `border-radius: ${v}`,
   border: `border-block-start-width: ${v}`,
@@ -25,6 +24,12 @@ const styles = {
     <svg class="token-sample token-sample--easing" viewBox="0 0 40 40" aria-hidden="true">
       <path d={easingCurve(token.light)} />
     </svg>
+  ) : kind === "colour" ? (
+    <span class="token-sample token-sample--colour" aria-hidden="true">
+      <span class="token-sample__surface" data-theme={theme}>
+        <span class="token-sample__fill" style={`background-color: ${value}`} />
+      </span>
+    </span>
   ) : (
     <span class={`token-sample token-sample--${kind}`} style={styles[kind]} aria-hidden="true">
       {kind === "text" && (token.path[1] === "lineHeight" ? <>Two lines<br />of text</> : "Albert")}

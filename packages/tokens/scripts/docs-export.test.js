@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { docsTokens, themed } from "../docs-export.js";
+import { docsTokens } from "../docs-export.js";
 
 // The shape Style Dictionary gives a format: resolved $value, source in original.
 const token = (path, $value, source = $value, extra = {}) => ({
@@ -63,9 +63,19 @@ test("dark twins are folded in, but dark palette colours stay", () => {
   assert.equal(find("color-dark-mode-primary").tier, "palette");
 });
 
-test("the CSS and the docs pair colours the same way", () => {
-  assert.deepEqual(
-    themed(all).map(({ token }) => token.name),
-    docsTokens(all).map(({ name }) => name),
-  );
+test("a dark value that follows another themed colour names its variable", () => {
+  const [bg] = docsTokens([
+    token(
+      "color.semantic.card.bg",
+      "#ffffff",
+      "{color.semantic.surface.default}",
+    ),
+    token(
+      "color.dark-mode.semantic.card.bg",
+      "#222222",
+      "{color.dark-mode.semantic.surface.default}",
+    ),
+  ]);
+  assert.equal(bg.lightRef, "color-semantic-surface-default");
+  assert.equal(bg.darkRef, "color-semantic-surface-default");
 });

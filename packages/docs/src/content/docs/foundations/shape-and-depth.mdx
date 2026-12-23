@@ -40,8 +40,15 @@ well, in `--color-semantic-border-default`.
 When things overlap, `z-index` decides which is on top. Use these instead of numbers of your own, so that a
 tooltip always sits over a modal, and a modal over a sticky header.
 
-`z-index` only compares things in the same stacking context. If something stays underneath whatever number you
-give it, look for a parent with `transform`, `opacity` or a `z-index` of its own.
+If a `z-index` seems to do nothing, check for one of these:
+
+- **The element isn't positioned.** Give it `position: relative`, or another value that isn't `static`. Flex
+  and grid items don't need it.
+- **A parent has its own stacking context,** from `transform`, `opacity` or a `z-index`. The number only
+  counts inside that parent.
+- **The other element is in the browser's top layer.** A `<dialog>` opened with `showModal()`, or anything
+  with the `popover` attribute, sits above every `z-index`. A tooltip for something in that dialog has to go
+  inside it, or be a popover too.
 
 <TokenTable group="elevation.zIndex" caption="Stacking order" />
 

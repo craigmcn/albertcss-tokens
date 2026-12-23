@@ -24,13 +24,15 @@ export function checkTokens(dist, tokens) {
     .sort();
   for (const page of pages) {
     const html = readFileSync(join(dist, page), "utf8");
-    if (page.startsWith("foundations/"))
+    const inFoundations = page.startsWith("foundations/");
+    if (inFoundations)
       for (const [, id] of html.matchAll(/<tr\b[^>]*\bid="([^"]+)"/g))
         rows.set(id, (rows.get(id) ?? 0) + 1);
-    // A name that stops at a hyphen is a prefix or a <placeholder>.
+    // A name that stops at a hyphen is a prefix or a <placeholder>. Foundations
+    // pages only discuss tokens; others can mention variables of any kind.
     for (const [, name] of textOf(html).matchAll(/(?<![\w-])--([a-z][\w-]*)/g))
       if (
-        groups.has(name.split("-")[0]) &&
+        (inFoundations || groups.has(name.split("-")[0])) &&
         !name.endsWith("-") &&
         !known.has(name)
       )

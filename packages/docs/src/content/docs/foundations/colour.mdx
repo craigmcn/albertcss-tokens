@@ -6,7 +6,7 @@ description: Which Albert CSS colour variables to use, and their light and dark 
 import TokenTable from "../../../components/TokenTable.astro";
 
 Choose a colour by its job, not by how it looks. Each variable that starts with `--color-semantic-` is
-named for what it does, and changes with the [theme](/get-started/theming/):
+named for what it does, and most change with the [theme](/get-started/theming/):
 
 ```css
 .panel {
@@ -64,9 +64,10 @@ that has to match one. Their names follow a pattern: the component, then the var
 
 - `--color-semantic-button-primary-border`: the border of a primary button.
 - `--color-semantic-alert-danger-text`: the text of a danger alert.
-- `--color-semantic-link-text`: the text of a link. Links have no variants, so that part is left out.
+- `--color-semantic-link-text`: the text of a link. A component with no variants leaves that part out.
 
-Parts that change on hover start with `hover`, as in `--color-semantic-button-primary-hover-bg`.
+A part can name a state too, as in `--color-semantic-button-primary-hover-bg` and
+`--color-semantic-link-visited-text`.
 
 ## Palette
 

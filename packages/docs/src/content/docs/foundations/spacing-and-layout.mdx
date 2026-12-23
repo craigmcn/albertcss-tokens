@@ -52,12 +52,14 @@ The variables are still useful to a script, which can read them with `getCompute
 ## Containers
 
 These limit how wide the content gets. Each one goes with the breakpoint of the same name, and is a little
-narrower than it on purpose, to leave a margin on both sides.
+narrower than it on purpose. Add padding as well, so that text never touches the edge of a small screen.
 
 ```css
 .container {
+  box-sizing: border-box;
   margin-inline: auto;
   max-inline-size: 100%;
+  padding-inline: var(--spacing-4);
 }
 
 @media (min-width: 768px) {

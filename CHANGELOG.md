@@ -111,7 +111,7 @@ packages are private at `0.1.0`. Changesets (#76) may later move this into per-p
   with no setup, and `data-theme="light"` or `"dark"` on any element forces that theme inside it.
 - Storybook: a Theme toolbar (System, Light, Dark) and a Foundations/Theming page.
 - A `$description` on every shared colour and non-colour token, saying when to use it, and
-  `dist/docs/tokens.json`: each token's light and dark values, palette source and description.
+  `dist/docs/tokens.json`: each token's light and dark values, the tokens they come from, and its description.
 
 ### Changed
 

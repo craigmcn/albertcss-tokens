@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import tokens from "@albertcss/tokens/dist/docs/tokens.json" with { type: "json" };
 import { displayValue, easingCurve, tokensIn } from "./tokens.mjs";
 
 test("finds a group's tokens, nested groups included", () => {
@@ -36,4 +38,27 @@ test("rems also show their size in pixels", () => {
 test("draws the easing keywords, and refuses one it doesn't know", () => {
   assert.equal(easingCurve("ease-out"), "M0 40C0 40 23.2 0 40 0");
   assert.throws(() => easingCurve("bounce"), /No curve for easing "bounce"/);
+});
+
+test("the docs data and tokens.css hold the same names and values", () => {
+  const css = readFileSync(
+    new URL("../../../tokens/dist/css/tokens.css", import.meta.url),
+    "utf8",
+  );
+  const root = css.slice(0, css.indexOf("}"));
+  assert.deepEqual(
+    tokens.map(({ name, light, dark }) => [
+      name,
+      dark ? `light-dark(${light}, ${dark})` : `${light}`,
+    ]),
+    [...root.matchAll(/^ {2}--([\w-]+): (.*);$/gm)].map((m) => m.slice(1)),
+  );
+});
+
+test("every value that follows another token names a real one", () => {
+  const names = new Set(tokens.map(({ name }) => name));
+  const gone = tokens
+    .flatMap(({ lightRef, darkRef }) => [lightRef, darkRef])
+    .filter((ref) => ref && !names.has(ref));
+  assert.deepEqual(gone, []);
 });

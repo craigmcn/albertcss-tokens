@@ -694,3 +694,6 @@ descriptions, and five Foundations pages whose tables come from the token build.
 - **High contrast mode:** only the colour swatches keep their own colours. Keeping them on every sample
   drew dark lines on black.
 - **Descriptions aren't sent to Figma**, which would need a manual re-import. They fit with #55.
+- **Review:** a description gave the wrong example (`spacing.1` for a label's gap, which is `spacing.2`), so
+  descriptions need checking against the CSS, not just writing well. Half-transparent swatches now sit on
+  their own theme's surface, and a test that compared a function with itself reads `tokens.css` instead.
