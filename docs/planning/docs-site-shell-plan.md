@@ -15,7 +15,7 @@ checked.
 ## Global constraints
 
 - Astro `7.5.3` and Starlight `0.43.4`, both pinned exactly. Node comes from `.node-version`.
-- Dev server on port 3230. Preview for tests on port 3231.
+- Dev server on port 3230. Tests use port 6009.
 - `vite.build.target` is `["chrome123", "edge123", "firefox120", "safari17.5"]`, as in
   `packages/components/vite.config.ts`.
 - Comments are 2 or 3 lines at most and say why. Prose is plain, with British/Canadian spelling.

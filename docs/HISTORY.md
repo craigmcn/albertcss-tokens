@@ -659,9 +659,10 @@ the same deploy, and the MIT licence the repo didn't have.
 
 - **Styles can share a page.** A throwaway page compared five components with Storybook, style by style.
   Component CSS changed nothing in Starlight, so examples don't need iframes.
-- **The guides were followed in new projects,** twice. The first time, Vite's starter CSS was replaced and
-  its config merged by hand, which hid two faults that review then found: a config snippet that broke
-  when pasted, and the next point. The second time, every snippet was pasted as shown.
+- **The guides were followed in new projects** three times, because each pass was too narrow. The first
+  replaced Vite's starter CSS and merged its config by hand, which hid a snippet that broke when pasted,
+  and the next point. The second kept the starter CSS but only used Button, which hid its near-black
+  headings in a dark theme. The third used Button and Heading, and checked fonts and layout too.
 - **`data-theme` on `<html>` now beats a page's own `:root { color-scheme }`.** Vite's starter CSS sets
   that, and with equal specificity the last stylesheet won, so forcing a theme could do nothing.
 - **The link check found real faults on its first run:** no favicon, and its own misreading of the code

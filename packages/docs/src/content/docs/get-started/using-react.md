@@ -57,10 +57,14 @@ export default function App() {
 }
 ```
 
-## 4. Set the page colours
+## 4. Set the page styles
 
-The tokens don't style the page itself. Add this to your own CSS so text and backgrounds follow the
-theme:
+The tokens don't style the page itself. These rules make its text, background and headings follow the
+theme.
+
+In a new Vite project, replace everything in `src/index.css` with them. Vite's starter styles set their own
+heading colours, which can be unreadable in a dark theme. In an existing project, add them to your CSS, and
+check that your own heading styles don't set a fixed colour.
 
 ```css
 body {
@@ -68,6 +72,15 @@ body {
   color: var(--color-semantic-text-default);
   font-family: var(--font-family-body);
   line-height: var(--font-line-height-base);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
 }
 ```
 
@@ -95,7 +108,7 @@ Those are also the oldest browsers Albert CSS supports.
 
 ## 6. Load the heading font
 
-Headings use [Outfit](https://fonts.google.com/specimen/Outfit). The tokens name the font but don't load
+The heading font is [Outfit](https://fonts.google.com/specimen/Outfit). The tokens name it but don't load
 it, so without this step headings fall back to a similar font. Add it to the `<head>` of your `index.html`:
 
 ```html

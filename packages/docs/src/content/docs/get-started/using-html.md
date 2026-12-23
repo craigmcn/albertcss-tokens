@@ -50,9 +50,19 @@ Load `tokens.css` first, because the component styles use the values it sets.
         font-family: var(--font-family-body);
         line-height: var(--font-line-height-base);
       }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-family-heading);
+      }
     </style>
   </head>
   <body>
+    <h1>My page</h1>
     <button type="button" class="button button--primary">Save changes</button>
   </body>
 </html>
@@ -60,7 +70,7 @@ Load `tokens.css` first, because the component styles use the values it sets.
 
 ## 4. Load the heading font
 
-Headings use [Outfit](https://fonts.google.com/specimen/Outfit). The tokens name the font but don't load
+The heading font is [Outfit](https://fonts.google.com/specimen/Outfit). The tokens name it but don't load
 it, so without this step headings fall back to a similar font. Add it to your page's `<head>`:
 
 ```html

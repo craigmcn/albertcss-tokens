@@ -65,7 +65,7 @@ test("matches headings and links that write & differently", () => {
   write("theming/index.html", '<h2 id="light&amp;dark">Light & dark</h2>');
   assert.deepEqual(
     home(
-      '<a href="/theming/#light&#38;dark">a</a><a href="/theming/#light&amp;dark">b</a>',
+      '<a href="/theming/#light&#38;dark">a</a><a href="/theming/#light&amp;dark">b</a><a href="/theming/#light&#x26;dark">c</a>',
     ),
     [],
   );

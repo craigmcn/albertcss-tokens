@@ -16,7 +16,7 @@ yarn docs              # build tokens, then the docs site on port 3230 (no Story
 yarn build:site        # docs site with Storybook at /storybook/, in packages/docs/dist (Netlify, CI)
 yarn test:docs         # link check, axe and theming against that build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
-yarn lint              # ESLint on packages/components, tokens scripts and visual/ (CI)
+yarn lint              # ESLint on packages/components, packages/docs, tokens scripts and visual/ (CI)
 yarn typecheck         # tsc -b (CI), Code Connect templates included; run from the root
 yarn test:visual       # screenshot every story, Light and Dark, in the Playwright Docker image
 yarn test:visual:update  # the same, rewriting baselines for an intended change; commit the PNGs
