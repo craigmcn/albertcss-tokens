@@ -31,6 +31,12 @@ each new component rather than pre-building semantic tokens speculatively.
 ### Changing a token
 
 1. Need a new value or role? PR against `packages/tokens/tokens/*.json` in this repo, reviewed like code.
+   - **Shared colours and every non-colour token need a `$description`**: one line saying when to choose it
+     over its neighbours. The build fails without one, and the docs site's Foundations pages show it. Check
+     it against the CSS, and don't name the components that use the token, which goes stale.
+   - **A new component's colours** don't need one. Add its group to `COMPONENT_GROUPS` in
+     `packages/tokens/scripts/token-tier.js`, or the build treats them as shared.
+   - **A new group of tokens** needs a `TokenTable` on a Foundations page, or `yarn test:docs` fails.
 2. Merge, run `yarn build`, and import `packages/tokens/dist/figma/` into the
    [AlbertCSS Library](https://www.figma.com/design/AFRRHGW4oCKhOFhPf3logt/AlbertCSS-Library) file
    (Variables view, see "Importing variables" below). The old `figma-plugin/` sync still writes the
