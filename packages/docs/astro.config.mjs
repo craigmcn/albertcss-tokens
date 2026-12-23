@@ -24,7 +24,12 @@ export default defineConfig({
       sidebar: [
         {
           label: "Get started",
-          items: [{ label: "Overview", link: "/" }],
+          items: [
+            { label: "Overview", link: "/" },
+            "get-started/using-react",
+            "get-started/using-html",
+            "get-started/theming",
+          ],
         },
         { label: "Storybook", link: "/storybook/" },
       ],
