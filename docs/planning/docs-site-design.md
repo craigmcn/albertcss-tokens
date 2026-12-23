@@ -1,6 +1,6 @@
 # Docs site: design
 
-_Drafted 2026-12-23. Status: awaiting approval._
+_Drafted 2026-12-23. Status: approved 2026-12-23._
 
 A public documentation site for people building with Albert CSS, made with Starlight, with Storybook
 published beside it.
@@ -110,7 +110,7 @@ These only warn: dead links to other sites, and the Vale writing rules from stim
 ## Hosting
 
 Netlify, as one deploy: the docs at the root and Storybook at `/storybook/`. The GitHub Pages copy in
-#75 is dropped, as in Craig's other repos. The address and licence are open questions, below.
+#75 is dropped, as in Craig's other repos.
 
 ## Delivery
 
@@ -134,13 +134,12 @@ page is part of the build-component skill and a component's definition of done.
   Storybook and Starlight both rely on inline scripts. A policy for the docs pages is a follow-up.
 - Starlight is still at 0.x, so its version is pinned and upgraded on purpose.
 
-## Open questions for Craig
+## Decided by Craig
 
-1. **Licence.** The repo has none, so legally nobody may use the code a "Get started" page invites them
-   to use. Suggested: MIT, as in stimulus-snippets, before launch.
-2. **Address.** Suggested: `albertcss-docs.craigmcn.com`. It keeps working when this repo is renamed
-   (#80), and gives `llms.txt` and the 404 page a root of their own. `www.craigmcn.com/<repo>/` would
-   match the other apps, but `/albertcss/` there is already the frozen 0.x site.
+- **Licence:** MIT, as in stimulus-snippets. Without one, nobody could legally use the code.
+- **Address:** `albertcss-docs.craigmcn.com`. It keeps working when this repo is renamed (#80), and
+  gives `llms.txt` and the 404 page a root of their own. `www.craigmcn.com/albertcss/` is already the
+  frozen 0.x site.
 
 ## Left to the builder
 
