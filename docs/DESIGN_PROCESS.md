@@ -76,7 +76,7 @@ In CSS, a semantic colour with a dark value is one variable, `light-dark(light, 
 equivalent of a `Color` mode. `tokens.css` sets `color-scheme: light dark` on `:root`, so pages
 follow the OS, and `[data-theme="light"]` or `"dark"` forces one theme for a subtree. Components
 use the variable and never pair light and dark values themselves. The palette's dark-mode colours
-stay plain primitives, as in Figma. The Storybook page is Foundations/Theming (#54, #83).
+stay plain primitives, as in Figma. The docs site's Theming page covers using this (#54, #83).
 
 Values use DTCG 2025.10 shapes (#50): colours as
 `{ "colorSpace": "srgb", "components": [r, g, b], "alpha": 0.5, "hex": "#rrggbb" }` with channels
@@ -289,28 +289,25 @@ onto the [status taxonomy](#status-taxonomy) below and the build-component skill
 **Token-only changes** (no new component): code review only — matches "Changing a token" above,
 since no new design surface is being introduced.
 
-## Documentation site: MDX in Storybook, not a separate tool
+## Documentation site: Starlight, with Storybook beside it
 
-Decided 2026-09-04 (issue #7): published component documentation lives as MDX pages inside
-Storybook (`@storybook/addon-docs`), not a separate tool like Zeroheight. Zeroheight bridges
-Figma + code + voice/content guidelines in one place a designer, writer, and developer would all
-look — genuinely useful for a real multi-discipline team — but there's no separate UX writer or
-designer on this project yet to serve, so its main advantage sits unused. Storybook's MDX pages
-already cover "how does this component behave" and "when to use X vs Y" well enough at this scale,
-with zero new tooling. Revisit if this ever grows to actual multi-person, multi-discipline usage —
-same call already made on Tokens Studio (see `docs/HISTORY.md`).
+**Current (2026-12-23, #75):** usage docs are a Starlight site in `packages/docs`, deployed with
+Storybook at `/storybook/`. The full design is in
+[planning/docs-site-design.md](planning/docs-site-design.md). Each kind of content has one home:
 
-**The one gap this leaves**: no Figma-side presence — a designer browsing Figma doesn't see
-Storybook docs unless they leave Figma. Closed by a hard rule instead of a bridging tool: **every
-component's MDX doc page must link to its Figma frame/component**, so there's one canonical page —
-reachable from either side — that a designer, writer, or developer can be pointed to. Add the
-Figma link (right-click the frame in Figma → Copy link) to both the component contract
-(`docs/COMPONENT_CONTRACT_TEMPLATE.md`) when it's written, and the MDX page itself once built —
-see `packages/components/src/components/Button.mdx` for the pattern.
+- **Docs site:** when and how to use a component, and what each token is for.
+- **Storybook:** every state and variant, with controls. Its MDX page keeps the usage sections only
+  until the component gets a docs page, then links there.
+- **Contract** (`docs/components/*.md`): the plan agreed before building, plus scope and porting notes.
 
-The pre-build **contract** (`docs/COMPONENT_CONTRACT_TEMPLATE.md`) stays a lightweight markdown
-file — it's a planning artifact agreed _before_ a component exists, not the published reference.
-The MDX page is what's actually published and linked to once the component is built.
+A component's docs page (its Storybook MDX page, until it has one) must link to its Figma component, so
+a designer, writer or developer can reach the same page from either side.
+
+**What changed:** on 2026-09-04 (#7) the decision was MDX pages in Storybook and no separate tool, because
+there was no outside reader to serve. The repo is public now, and the site is for people building with the
+system. Storybook's pages mix usage with project notes, and give little control over reading order,
+search or Markdown output. Zeroheight is still ruled out, for the same reason as then: no separate design
+or writing team to serve.
 
 ## Package/repo structure: Yarn workspaces, not a flat package or separate repos
 
@@ -434,8 +431,8 @@ an error or shows Storybook's error screen, which also runs the play tests in th
 ## CI and the branch ruleset
 
 **Current (2026-12-23, #62):** the repo is public, so the "Protect main" ruleset is applied, as on
-the other public repos: one code-owner review, stale-review dismissal, the `ci` check required with
-the branch up to date, no force-push or delete. CI runs on PRs, weekly on `main` (Mondays, 06:17
+the other public repos: one code-owner review, stale-review dismissal, the `ci` and `docs` checks
+required with the branch up to date, no force-push or delete. CI runs on PRs, weekly on `main` (Mondays, 06:17
 UTC) and on dispatch, with no push-to-`main` run. The history below is why it waited.
 
 Decided 2026-09-11 (issue #18). `.github/workflows/test.yml` runs on push to `main` and on all PRs:

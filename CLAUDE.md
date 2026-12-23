@@ -12,6 +12,9 @@ accessibility, docs, releases), seeded from `albertcss`'s values. The plan to 1.
 yarn build             # validate tokens, Style Dictionary → packages/tokens/dist/{css,figma}, check Figma = CSS
 yarn storybook         # build tokens, then Storybook on port 6007
 yarn build-storybook   # static Storybook build (CI)
+yarn docs              # build tokens, then the docs site on port 3230
+yarn build:site        # docs site with Storybook at /storybook/, in packages/docs/dist (Netlify, CI)
+yarn test:docs         # link check, axe and theming against that build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
 yarn lint              # ESLint on packages/components, tokens scripts and visual/ (CI)
 yarn typecheck         # tsc -b (CI), Code Connect templates included; run from the root
@@ -22,7 +25,8 @@ yarn test:visual:update  # the same, rewriting baselines for an intended change;
 CI (`.github/workflows/test.yml`, in the Playwright image): format:check → lint → typecheck →
 validate and build tokens → build-storybook → visual regression (`visual/`, zero changed pixels).
 It runs on PRs, weekly on `main` and on dispatch, not on push to `main`: the "Protect main"
-ruleset requires the `ci` check, a code-owner review and an up-to-date branch.
+ruleset requires the `ci` and `docs` checks, a code-owner review and an up-to-date branch. The `docs` job runs
+`build:site` and `test:docs`.
 `.github/workflows/publish-code-connect.yml` publishes Code Connect when a merge changes a
 template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (#62).
 
@@ -36,6 +40,9 @@ template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (
   `scripts/figma-scopes.js` (prints the one that reapplies the scopes an import drops).
 - `packages/components/`: React + TS components, each with `.tsx`, `.css`, `.stories.tsx`, `.mdx`
   and, once built in Figma, a Code Connect `.figma.ts` (published with the CLI, see `figma.config.json`).
+- `packages/docs/`: the public docs site (Starlight), for people building with the system. Pages are in
+  `src/content/docs/`, and `astro.config.mjs` holds the sidebar. Once a component has a page here, its
+  usage advice leaves Storybook, which links to it. Design: `docs/planning/docs-site-design.md`.
 - `docs/DESIGN_PROCESS.md`: the process (token tiers, changing a token, importing variables, the
   Figma build-path ADR, Dev Mode handoff, governance). `docs/components/*.md`: component contracts.
   `docs/spikes/`: Phase 0 spike results.

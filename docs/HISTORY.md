@@ -650,3 +650,23 @@ push-to-`main` run), and the visual regression step from #144 is back, in the Pl
   opened a PR; they're on now, with secret scanning and push protection (free on public repos).
   `test.yml` pins `permissions: contents: read`, and a step fails if the container tag and
   `@playwright/test` drift apart.
+
+## 2026-12-23: Docs site shell (#75)
+
+First of four pull requests for the docs site ([design](planning/docs-site-design.md),
+[plan](planning/docs-site-shell-plan.md)): a Starlight workspace, three get started pages, Storybook in
+the same deploy, and the MIT licence the repo didn't have.
+
+- **Styles can share a page.** A throwaway page compared five components with Storybook, style by style.
+  Component CSS changed nothing in Starlight, so examples don't need iframes.
+- **The guides were followed literally** in an empty Vite app and a bare HTML page. That caught a false
+  claim that components need only React: Icon needs Font Awesome.
+- **The link check found real faults on its first run:** no favicon, and its own misreading of the code
+  that copy buttons keep in an attribute. It also checks Storybook ids, because Storybook opens some other
+  story for one it doesn't know.
+- **axe:** long code lines wrap, since each scrolling block became an unnamed region. One exception is
+  allowed: Starlight's search button shows its shortcut but isn't named after it.
+- **`light-dark()`:** Astro doesn't lower it by default, unlike plain Vite. The build target is set
+  anyway, and the theming test was proved by aiming the build at older browsers and watching it fail.
+- **Astro's content cache kept old code blocks** after a config change. The build uses `--force`, because
+  Netlify keeps `node_modules` between builds.

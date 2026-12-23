@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port 3230",
-    "build": "astro build",
+    "build": "astro build --force",
     "preview": "astro preview --port 3231"
   },
   "dependencies": {

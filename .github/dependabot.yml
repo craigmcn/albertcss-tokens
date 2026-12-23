@@ -6,6 +6,7 @@ updates:
     directories:
       - "/"
       - "/packages/components"
+      - "/packages/docs"
       - "/packages/tokens"
     schedule:
       interval: weekly
