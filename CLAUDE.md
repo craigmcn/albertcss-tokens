@@ -43,6 +43,9 @@ template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (
 - `packages/docs/`: the public docs site (Starlight), for people building with the system. Pages are in
   `src/content/docs/`, and `astro.config.mjs` holds the sidebar. Once a component has a page here, its
   usage advice leaves Storybook, which links to it. Design: `docs/planning/docs-site-design.md`.
+- `visual/`: the visual regression suite (`stories.spec.ts` screenshots every story in Light and
+  Dark from the built Storybook), its baselines in `__screenshots__/`, a static server and the
+  Docker runner. A story that logs an error fails too, so play tests run in CI through it.
 - `docs/DESIGN_PROCESS.md`: the process (token tiers, changing a token, importing variables, the
   Figma build-path ADR, Dev Mode handoff, governance). `docs/components/*.md`: component contracts.
   `docs/spikes/`: Phase 0 spike results.
@@ -92,6 +95,9 @@ template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (
 Open work is on the [GitHub Project board](https://github.com/users/craigmcn/projects/19); check it
 rather than this file. Phase 0, the Alert pilot, the build-component skill, text and effect styles
 (#53), the Button rework (#60), Storybook 11, the Card rework (#61), Heading and Text (#97, the
-first component built new), Label (#99), Input (#103), Textarea (#105), Select (#107), Checkbox and Radio (#109, #110), Badge (#114), Link (#117), Icon (#122) and Image (#124) are done, which completes
-Phase 3, batch 1. Switch (#111), Button group (#135), Form field (#136) and List (#137) are done,
-which completes batch 2 (#64).
+first component built new), Label (#99), Input (#103), Textarea (#105), Select (#107), Checkbox
+and Radio (#109, #110), Badge (#114), Link (#117), Icon (#122) and Image (#124) are done, which
+completes Phase 3, batch 1. Switch (#111), Button group (#135), Form field (#136) and List (#137)
+are done, which completes batch 2 (#64); Form field's `disabled` (#145) followed. Also done: dark
+token twin validation (#134), visual regression in CI (#72), and the repo going public with its
+ruleset (#62, which also completed #18).
