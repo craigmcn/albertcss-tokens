@@ -68,6 +68,29 @@ yarn lint
 yarn format           # / yarn format:check
 ```
 
+New to the repo? Start with [docs/ONBOARDING.md](docs/ONBOARDING.md).
+
+### Storybook and the docs site at the same time
+
+They use different ports, so run each in its own terminal. Build the tokens once first, then start
+the two servers directly: `yarn storybook` and `yarn docs` each rebuild the tokens before they
+start, and two builds at once write to the same `dist/` folder.
+
+```bash
+yarn build                                   # once, and again after editing token JSON
+yarn workspace @albertcss/components storybook   # terminal 1: http://localhost:6007
+yarn workspace @albertcss/docs dev               # terminal 2: http://localhost:3230
+```
+
+The docs site's "Storybook" links go to `/storybook/`, which the dev server doesn't serve, so they
+404 there. Open Storybook at http://localhost:6007 instead. To click through from the docs to
+Storybook as the deployed site does, build both and preview the result:
+
+```bash
+yarn build:site
+yarn workspace @albertcss/docs preview           # http://localhost:3231, Storybook at /storybook/
+```
+
 ## Licence
 
 [MIT](LICENSE)
