@@ -3,7 +3,7 @@
     "sm": {
       "$type": "dimension",
       "$value": { "value": 544, "unit": "px" },
-      "$description": "Large phones and up. Write the number in media queries: they can't read variables."
+      "$description": "Phones held sideways, and up. Write the number in media queries: they can't read variables."
     },
     "md": {
       "$type": "dimension",

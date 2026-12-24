@@ -44,11 +44,11 @@ If a `z-index` seems to do nothing, check for one of these:
 
 - **The element isn't positioned.** Give it `position: relative`, or another value that isn't `static`. Flex
   and grid items don't need it.
-- **A parent has its own stacking context,** from `transform`, `opacity` or a `z-index`. The number only
-  counts inside that parent.
+- **A parent has its own stacking context,** from a `z-index`, `position: sticky` or `fixed`, or an effect
+  such as `transform`, `opacity` or `filter`. The number only counts inside that parent.
 - **The other element is in the browser's top layer.** A `<dialog>` opened with `showModal()`, or anything
-  with the `popover` attribute, sits above every `z-index`. A tooltip for something in that dialog has to go
-  inside it, or be a popover too.
+  with the `popover` attribute, sits above every `z-index`. For a tooltip in that dialog, put it inside the
+  dialog and make it a popover, or the dialog cuts it off at its edge.
 
 <TokenTable group="elevation.zIndex" caption="Stacking order" />
 

@@ -64,7 +64,9 @@ test("a mention of a token that doesn't exist is reported", () => {
 test("a Foundations page can't mention any unknown variable", () => {
   assert.deepEqual(
     check({ "foundations/other/index.html": "<code>--shadow-md</code>" }),
-    ['foundations/other/index.html: "--shadow-md" isn\'t a token'],
+    [
+      'foundations/other/index.html: "--shadow-md" isn\'t a token, and Foundations pages can only mention tokens',
+    ],
   );
 });
 

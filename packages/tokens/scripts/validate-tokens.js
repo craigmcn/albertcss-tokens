@@ -108,7 +108,13 @@ function collect(node, parts, inheritedType) {
       needsDescription(parts) &&
       !(typeof node.$description === "string" && node.$description.trim())
     )
-      errors.push(`${where}: no $description`);
+      errors.push(
+        `${where}: no $description` +
+          // The likelier mistake for a colour is a component nobody listed.
+          (parts[0] === "color"
+            ? ", or if it's one component's colour, its group isn't in COMPONENT_GROUPS in scripts/token-tier.js"
+            : ""),
+      );
     tokens.set(where, { ...node, $type: node.$type ?? inheritedType });
     return;
   }

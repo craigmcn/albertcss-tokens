@@ -77,7 +77,7 @@
       "control": {
         "$type": "number",
         "$value": 1.2,
-        "$description": "Single-line controls, such as buttons. Too tight for text that wraps."
+        "$description": "Buttons, and other controls that aren't form fields. Too tight for text that wraps."
       },
       "heading": {
         "$type": "number",
@@ -94,7 +94,7 @@
       "extralight": {
         "$type": "fontWeight",
         "$value": 200,
-        "$description": "Large lead text only. Too thin to read at body size."
+        "$description": "Lead paragraphs only. Too thin for ordinary body text."
       },
       "light": {
         "$type": "fontWeight",

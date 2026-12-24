@@ -13,7 +13,7 @@
     "2": {
       "$type": "dimension",
       "$value": { "value": 0.5, "unit": "rem" },
-      "$description": "Close gaps inside a component, such as between an icon and its text."
+      "$description": "Close gaps inside a component, such as between a label and its field."
     },
     "3": {
       "$type": "dimension",

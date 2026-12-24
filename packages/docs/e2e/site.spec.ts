@@ -224,3 +224,17 @@ test("samples still show in high contrast", async ({ page }) => {
     page.locator("#motion-semantic-enter .token-sample--easing path"),
   ).toHaveCSS("stroke", system);
 });
+
+test("printed pages keep the swatches and drop the buttons", async ({
+  page,
+}) => {
+  await page.goto("/foundations/colour/");
+  await page.emulateMedia({ media: "print" });
+  const row = page.locator("#color-red");
+  await expect(row.locator("button")).toBeHidden();
+  // Browsers leave background colours out of print unless told otherwise.
+  await expect(row.locator(".token-sample__fill")).toHaveCSS(
+    "print-color-adjust",
+    "exact",
+  );
+});

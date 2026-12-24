@@ -54,6 +54,7 @@ test("a new semantic colour group needs descriptions", () => {
     color: { semantic: { overlay: { default: grey } } },
   });
   assert.match(stderr, /color\.semantic\.overlay\.default: no \$description/);
+  assert.match(stderr, /COMPONENT_GROUPS in scripts\/token-tier\.js/);
   assert.equal(status, 1);
 });
 

@@ -225,3 +225,14 @@
     stroke: CanvasText;
   }
 }
+
+/* Browsers leave background colours out of print unless told otherwise. */
+@media print {
+  .token-sample {
+    print-color-adjust: exact;
+  }
+
+  .token-table button:not([hidden]) {
+    display: none;
+  }
+}

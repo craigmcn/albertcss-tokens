@@ -36,7 +36,12 @@ export function checkTokens(dist, tokens) {
         !name.endsWith("-") &&
         !known.has(name)
       )
-        problems.add(`${page}: "--${name}" isn't a token`);
+        problems.add(
+          `${page}: "--${name}" isn't a token` +
+            (inFoundations
+              ? ", and Foundations pages can only mention tokens"
+              : ""),
+        );
   }
 
   for (const { name, tier } of tokens) {
