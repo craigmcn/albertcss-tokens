@@ -71,6 +71,8 @@ existing contract instead. `docs/components/alert.md` is the model.
 Follow "Changing a token" in `docs/DESIGN_PROCESS.md`. Components bind to `color.semantic.<name>.*`,
 never to a palette colour. Reuse a shared semantic token when the value and the meaning are the
 same (Alert reused `semantic.focusRing.*`), and don't make a token for a derived value.
+Add a new component's group to `COMPONENT_GROUPS` in `packages/tokens/scripts/token-tier.js`. A new
+shared token needs a `$description` instead, and shows on the docs site.
 
 ### 3–4. Code and stories
 

@@ -1,0 +1,55 @@
+---
+title: Motion
+description: Transition durations and easing in Albert CSS, and how to respect reduced motion.
+---
+
+import TokenTable from "../../../components/TokenTable.astro";
+
+Motion here is short, and shows that something changed. It uses a different curve in each direction:
+
+```css
+.my-control {
+  /* Going back to rest */
+  transition: background-color var(--motion-duration-fast)
+    var(--motion-semantic-exit);
+}
+
+.my-control:hover {
+  /* Reacting */
+  transition-timing-function: var(--motion-semantic-enter);
+}
+```
+
+The rule for the state you're going **to** sets the curve. That's why the exit curve goes on the control
+itself, and the enter curve on its hover state.
+
+## Enter and exit
+
+Start with these two. The curves show how far along the change is as time passes, from left to right.
+
+<TokenTable
+  group="motion.semantic"
+  sample="easing"
+  caption="Enter and exit curves"
+/>
+
+## Duration
+
+<TokenTable group="motion.duration" caption="Durations" />
+
+## Other curves
+
+<TokenTable group="motion.easing" sample="easing" caption="Easing curves" />
+
+## Reduced motion
+
+Some people get dizzy or sick from movement on screen, and ask for less of it in their system settings. A
+change of colour is fine for them. Turn off anything that slides, grows or spins:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .my-menu {
+    transition: none;
+  }
+}
+```

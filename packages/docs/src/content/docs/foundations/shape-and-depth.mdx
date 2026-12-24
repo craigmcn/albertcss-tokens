@@ -1,0 +1,56 @@
+---
+title: Shape and depth
+description: Border widths, corner radius, shadows and stacking order in Albert CSS.
+---
+
+import TokenTable from "../../../components/TokenTable.astro";
+
+## Borders
+
+Most borders are `--border-width-base`, with a colour that fits their job:
+
+```css
+.panel {
+  border: var(--border-width-base) solid var(--color-semantic-border-default);
+}
+```
+
+<TokenTable group="border.width" sample="border" caption="Border widths" />
+
+## Corners
+
+Corners are only slightly rounded. Use `--radius-md` for most things, and the same radius on things that sit
+side by side.
+
+<TokenTable group="radius" sample="radius" caption="Corner radius" />
+
+## Shadows
+
+A shadow suggests that something sits above the page. The bigger the shadow, the higher it looks.
+
+:::note[Shadows barely show in the dark theme]
+They're black, so there's little to see on a dark background. Give anything that has to stand out a border as
+well, in `--color-semantic-border-default`.
+:::
+
+<TokenTable group="elevation.shadow" sample="shadow" caption="Shadows" />
+
+## Stacking order
+
+When things overlap, `z-index` decides which is on top. Use these instead of numbers of your own, so that a
+tooltip always sits over a modal, and a modal over a sticky header.
+
+If a `z-index` seems to do nothing, check for one of these:
+
+- **The element isn't positioned.** Give it `position: relative`, or another value that isn't `static`. Flex
+  and grid items don't need it.
+- **A parent has its own stacking context,** from a `z-index`, `position: sticky` or `fixed`, or an effect
+  such as `transform`, `opacity` or `filter`. The number only counts inside that parent.
+- **The other element is in the browser's top layer.** A `<dialog>` opened with `showModal()`, or anything
+  with the `popover` attribute, sits above every `z-index`. For a tooltip in that dialog, put it inside the
+  dialog and make it a popover, or the dialog cuts it off at its edge.
+
+<TokenTable group="elevation.zIndex" caption="Stacking order" />
+
+The shadow and stacking scales are ahead of the components: menus, modals and tooltips are still to come.
+Until then, use them for your own.

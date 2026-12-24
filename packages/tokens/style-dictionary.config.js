@@ -6,6 +6,7 @@ import {
   figmaPrimitives,
   figmaStyles,
 } from "./figma-export.js";
+import { docsTokens, themed } from "./docs-export.js";
 
 StyleDictionary.registerFormat({
   name: "figma/primitives",
@@ -21,22 +22,12 @@ StyleDictionary.registerFormat({ name: "figma/styles", format: figmaStyles });
 StyleDictionary.registerFormat({
   name: "css/themed-variables",
   format: async ({ dictionary }) => {
-    const value = (t) => t.$value ?? t.value;
-    const byPath = new Map(
-      dictionary.allTokens.map((t) => [t.path.join("."), t]),
-    );
-    const lines = [];
-    for (const t of dictionary.allTokens) {
-      const [group, tier] = t.path;
-      if (group === "color" && tier === "dark-mode" && t.path[2] === "semantic")
-        continue;
-      const dark =
-        group === "color" &&
-        tier === "semantic" &&
-        byPath.get(["color", "dark-mode", ...t.path.slice(1)].join("."));
-      const v = dark ? `light-dark(${value(t)}, ${value(dark)})` : value(t);
-      lines.push(`  --${t.name}: ${v};`);
-    }
+    const lines = themed(dictionary.allTokens).map(({ token, dark }) => {
+      const value = dark
+        ? `light-dark(${token.$value}, ${dark.$value})`
+        : token.$value;
+      return `  --${token.name}: ${value};`;
+    });
     // The :root form outranks a page's own `:root { color-scheme }`, which Vite's
     // starter CSS has, whichever stylesheet loads last.
     const forced = (theme) =>
@@ -47,6 +38,12 @@ StyleDictionary.registerFormat({
       `${forced("light")}\n${forced("dark")}`
     );
   },
+});
+
+StyleDictionary.registerFormat({
+  name: "docs/tokens",
+  format: ({ dictionary }) =>
+    JSON.stringify(docsTokens(dictionary.allTokens), null, 2) + "\n",
 });
 
 export default {
@@ -61,6 +58,12 @@ export default {
           format: "css/themed-variables",
         },
       ],
+    },
+    // The same transforms as the CSS, so both show the same values.
+    docs: {
+      transformGroup: "css",
+      buildPath: "dist/docs/",
+      files: [{ destination: "tokens.json", format: "docs/tokens" }],
     },
     // Files for Figma's native variable import; formats read original values.
     figma: {

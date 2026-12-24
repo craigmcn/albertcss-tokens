@@ -61,7 +61,8 @@ yarn storybook        # dev server, http://localhost:6007
 yarn build-storybook  # static Storybook build
 yarn docs             # docs site, http://localhost:3230
 yarn build:site       # docs site and Storybook together, as deployed
-yarn test:docs        # links, accessibility and theming on that build
+yarn test:tokens      # unit tests for the token scripts
+yarn test:docs        # links, token reference, accessibility and theming on that build
 yarn typecheck
 yarn lint
 yarn format           # / yarn format:check

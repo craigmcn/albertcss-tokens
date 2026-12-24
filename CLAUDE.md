@@ -9,12 +9,13 @@ accessibility, docs, releases), seeded from `albertcss`'s values. The plan to 1.
 ## Commands
 
 ```sh
-yarn build             # validate tokens, Style Dictionary → packages/tokens/dist/{css,figma}, check Figma = CSS
+yarn build             # validate tokens, Style Dictionary → packages/tokens/dist/{css,docs,figma}, check Figma = CSS
 yarn storybook         # build tokens, then Storybook on port 6007
 yarn build-storybook   # static Storybook build (CI)
 yarn docs              # build tokens, then the docs site on port 3230 (no Storybook: its link 404s)
 yarn build:site        # docs site with Storybook at /storybook/, in packages/docs/dist (Netlify, CI)
-yarn test:docs         # link check, axe and theming against that build (CI)
+yarn test:tokens       # unit tests for the token scripts (CI)
+yarn test:docs         # links, token reference, axe and theming against that build (CI)
 yarn format:check      # Prettier (CI); `yarn format` to write
 yarn lint              # ESLint on packages/components, packages/docs, tokens scripts and visual/ (CI)
 yarn typecheck         # tsc -b (CI), Code Connect templates included; run from the root
@@ -23,7 +24,7 @@ yarn test:visual:update  # the same, rewriting baselines for an intended change;
 ```
 
 CI (`.github/workflows/test.yml`, in the Playwright image): format:check → lint → typecheck →
-validate and build tokens → build-storybook → visual regression (`visual/`, zero changed pixels).
+token script tests → validate and build tokens → build-storybook → visual regression (`visual/`, zero changed pixels).
 It runs on PRs, weekly on `main` and on dispatch, not on push to `main`: the "Protect main"
 ruleset requires the `ci` and `docs` checks, a code-owner review and an up-to-date branch. The `docs` job runs
 `build:site` and `test:docs`.
@@ -33,7 +34,9 @@ template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (
 ## Structure
 
 - `packages/tokens/`: `tokens/*.json` (DTCG 2025.10 source), `style-dictionary.config.js`,
-  `figma-export.js` (Figma import formats and `styles.json`), `scripts/validate-tokens.js` (before
+  `figma-export.js` (Figma import formats and `styles.json`), `docs-export.js` (`dist/docs/tokens.json`
+  for the docs site), `scripts/token-tier.js` (which tokens are shared, a component's or palette, and so
+  need a `$description`), `scripts/validate-tokens.js` (before
   the build), `scripts/check-figma-export.js` (after it: every Figma colour and style equals the
   CSS), `scripts/figma-styles.js` (prints the `use_figma` script for text and effect styles),
   `scripts/figma-new-variables.js` (prints the one that creates variables new to the library) and
@@ -41,7 +44,8 @@ template (`FIGMA_ACCESS_TOKEN` secret). No pre-commit hook. The repo is public (
 - `packages/components/`: React + TS components, each with `.tsx`, `.css`, `.stories.tsx`, `.mdx`
   and, once built in Figma, a Code Connect `.figma.ts` (published with the CLI, see `figma.config.json`).
 - `packages/docs/`: the public docs site (Starlight), for people building with the system. Pages are in
-  `src/content/docs/`, and `astro.config.mjs` holds the sidebar. Once a component has a page here, its
+  `src/content/docs/`, and `astro.config.mjs` holds the sidebar. The Foundations pages list tokens with
+  `TokenTable`, from the token build's data: edit a value or description in the token JSON, not there. Once a component has a page here, its
   usage advice leaves Storybook, which links to it. Design: `docs/planning/docs-site-design.md`.
 - `visual/`: the visual regression suite (`stories.spec.ts` screenshots every story in Light and
   Dark from the built Storybook), its baselines in `__screenshots__/`, a static server and the

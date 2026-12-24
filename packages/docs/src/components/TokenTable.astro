@@ -1,0 +1,85 @@
+---
+import { displayValue, tokensIn } from "../lib/tokens.mjs";
+import TokenSample from "./TokenSample.astro";
+import "../styles/token-table.css";
+
+const { group, tier, sample, caption } = Astro.props;
+const tokens = tokensIn(group, tier);
+const values = (token) =>
+  token.dark
+    ? [
+        ["Light", token.light, token.lightRef],
+        ["Dark", token.dark, token.darkRef],
+      ]
+    : [["Value", token.light, token.lightRef]];
+---
+
+{/* Roles are explicit because Safari drops them when rows stack. */}
+<div class="token-table not-content">
+  <table role="table">
+    <caption>{caption}</caption>
+    <thead role="rowgroup">
+      <tr role="row">
+        <th role="columnheader" scope="col">Token</th>
+        <th role="columnheader" scope="col">Value</th>
+        {tier !== "palette" && <th role="columnheader" scope="col">Use it for</th>}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {
+        tokens.map((token) => (
+          <tr role="row" id={token.name}>
+            <th role="rowheader" scope="row">
+              <code>--{token.name}</code>
+              <button type="button" data-copy={`--${token.name}`} aria-label={`Copy --${token.name}`} hidden>
+                Copy
+              </button>
+            </th>
+            <td role="cell">
+              {values(token).map(([label, value, ref]) => (
+                <div class="token-value">
+                  {sample && (value !== "0px" || sample === "radius") && <TokenSample token={token} kind={sample} value={value} theme={token.dark && label.toLowerCase()} />}
+                  <span>
+                    <span class={token.dark ? undefined : "token-value__label"} aria-hidden={token.dark ? undefined : "true"}>{label}: </span>
+                    <code>{displayValue(value)}</code>
+                    {ref && <span class="token-value__ref"> from <code>--{ref}</code></span>}
+                  </span>
+                </div>
+              ))}
+            </td>
+            {tier !== "palette" && <td role="cell">{token.description}</td>}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const status = document.createElement("p");
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  document.querySelector("main")?.append(status);
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    "button[data-copy]",
+  )) {
+    const name = button.dataset.copy ?? "";
+    let timer: number | undefined;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      // Emptied first, or copying the same name twice is announced once.
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(name);
+        status.textContent = `Copied ${name}`;
+        button.dataset.result = "copied";
+      } catch {
+        status.textContent = `Couldn't copy ${name}`;
+        button.dataset.result = "failed";
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => delete button.dataset.result, 2000);
+    });
+  }
+</script>

@@ -1,10 +1,26 @@
 {
   "container": {
     "maxWidth": {
-      "sm": { "$type": "dimension", "$value": { "value": 540, "unit": "px" } },
-      "md": { "$type": "dimension", "$value": { "value": 720, "unit": "px" } },
-      "lg": { "$type": "dimension", "$value": { "value": 960, "unit": "px" } },
-      "xl": { "$type": "dimension", "$value": { "value": 1140, "unit": "px" } }
+      "sm": {
+        "$type": "dimension",
+        "$value": { "value": 540, "unit": "px" },
+        "$description": "Widest the content gets from the small breakpoint up."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": { "value": 720, "unit": "px" },
+        "$description": "Widest the content gets from the medium breakpoint up."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": { "value": 960, "unit": "px" },
+        "$description": "Widest the content gets from the large breakpoint up."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": { "value": 1140, "unit": "px" },
+        "$description": "Widest the content gets from the extra-large breakpoint up."
+      }
     }
   }
 }

@@ -1,38 +1,87 @@
 {
   "elevation": {
     "zIndex": {
-      "above": { "$type": "number", "$value": 10 },
-      "raised": { "$type": "number", "$value": 100 },
-      "dropdown": { "$type": "number", "$value": 1000 },
-      "sticky": { "$type": "number", "$value": 1020 },
-      "fixed": { "$type": "number", "$value": 1030 },
-      "backdrop": { "$type": "number", "$value": 1040 },
-      "modal": { "$type": "number", "$value": 1050 },
-      "popover": { "$type": "number", "$value": 1060 },
-      "tooltip": { "$type": "number", "$value": 1070 }
+      "above": {
+        "$type": "number",
+        "$value": 10,
+        "$description": "Just over its neighbours, such as an icon laid over a field."
+      },
+      "raised": {
+        "$type": "number",
+        "$value": 100,
+        "$description": "Over other content in the same part of the page, but under every overlay."
+      },
+      "dropdown": {
+        "$type": "number",
+        "$value": 1000,
+        "$description": "Menus that open from a control."
+      },
+      "sticky": {
+        "$type": "number",
+        "$value": 1020,
+        "$description": "Headers and toolbars that stick while the page scrolls."
+      },
+      "fixed": {
+        "$type": "number",
+        "$value": 1030,
+        "$description": "Bars fixed to an edge of the window."
+      },
+      "backdrop": {
+        "$type": "number",
+        "$value": 1040,
+        "$description": "The layer that dims the page behind a modal."
+      },
+      "modal": {
+        "$type": "number",
+        "$value": 1050,
+        "$description": "Modal dialogs, over their backdrop."
+      },
+      "popover": {
+        "$type": "number",
+        "$value": 1060,
+        "$description": "Popovers, including ones opened from inside a modal."
+      },
+      "tooltip": {
+        "$type": "number",
+        "$value": 1070,
+        "$description": "Tooltips, which sit over everything else."
+      }
     },
     "shadow": {
-      "none": { "$type": "string", "$value": "none" },
-      "sm": { "$type": "string", "$value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)" },
+      "none": {
+        "$type": "string",
+        "$value": "none",
+        "$description": "No shadow, for removing one that's already set."
+      },
+      "sm": {
+        "$type": "string",
+        "$value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "$description": "A barely visible lift, for something small that rests on the page."
+      },
       "base": {
         "$type": "string",
-        "$value": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)"
+        "$value": "0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1)",
+        "$description": "The usual shadow for something that rests on the page."
       },
       "md": {
         "$type": "string",
-        "$value": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)"
+        "$value": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)",
+        "$description": "Something lifted clear of the page, such as a card on hover."
       },
       "lg": {
         "$type": "string",
-        "$value": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)"
+        "$value": "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)",
+        "$description": "Something that floats over the page, such as a menu."
       },
       "xl": {
         "$type": "string",
-        "$value": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)"
+        "$value": "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)",
+        "$description": "The highest layer, such as a modal."
       },
       "inner": {
         "$type": "string",
-        "$value": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)"
+        "$value": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)",
+        "$description": "Something pressed into the page instead of raised above it."
       }
     }
   }

@@ -1,0 +1,89 @@
+---
+title: Spacing and layout
+description: The spacing scale, breakpoints, container widths and grid in Albert CSS.
+---
+
+import TokenTable from "../../../components/TokenTable.astro";
+
+## Spacing
+
+Spacing goes up in steps of a quarter rem, so the number is a count of quarters: `--spacing-4` is four of
+them, or `1rem`. Use the scale for padding, margins and gaps:
+
+```css
+.panel {
+  padding: var(--spacing-4);
+}
+
+.panel > * + * {
+  margin-block-start: var(--spacing-2);
+}
+```
+
+The closer two things are related, the less space goes between them. Start with `--spacing-2`
+between the parts of a component and `--spacing-4` for the padding around them, and move up or down a step if it looks wrong.
+
+The steps are in rems, so they grow if a reader sets a larger font size in their browser.
+
+<TokenTable group="spacing" sample="space" caption="Spacing scale" />
+
+## Breakpoints
+
+Write styles for small screens first, then add to them as the window gets wider.
+
+:::caution[Media queries can't read variables]
+`@media (min-width: var(--breakpoint-md))` never matches, and the browser doesn't warn you. Write the number
+instead:
+
+```css
+@media (min-width: 768px) {
+  .panel {
+    padding: var(--spacing-6);
+  }
+}
+```
+
+:::
+
+The variables are still useful to a script, which can read them with `getComputedStyle`.
+
+<TokenTable group="breakpoint" caption="Breakpoints" />
+
+## Containers
+
+These limit how wide the content gets. Each one goes with the breakpoint of the same name, and is a little
+narrower than it on purpose. Add padding as well, so that text never touches the edge of a small screen.
+
+```css
+.container {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-inline-size: 100%;
+  padding-inline: var(--spacing-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-inline-size: var(--container-max-width-md);
+  }
+}
+```
+
+<TokenTable group="container" caption="Container widths" />
+
+## Grid
+
+A page grid has 12 columns:
+
+```css
+.grid {
+  display: grid;
+  gap: var(--spacing-4);
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+}
+```
+
+<TokenTable group="grid" caption="Grid" />
+
+Albert CSS doesn't have layout components yet. Until it does, these tokens let you build a layout that
+will match them.

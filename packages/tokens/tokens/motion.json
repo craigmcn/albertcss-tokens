@@ -1,18 +1,50 @@
 {
   "motion": {
     "duration": {
-      "fast": { "$type": "duration", "$value": { "value": 150, "unit": "ms" } },
-      "base": { "$type": "duration", "$value": { "value": 200, "unit": "ms" } }
+      "fast": {
+        "$type": "duration",
+        "$value": { "value": 150, "unit": "ms" },
+        "$description": "Small changes to something already on screen, such as a hover colour."
+      },
+      "base": {
+        "$type": "duration",
+        "$value": { "value": 200, "unit": "ms" },
+        "$description": "Something opening or closing, such as a menu."
+      }
     },
     "easing": {
-      "ease": { "$type": "string", "$value": "ease" },
-      "easeInOut": { "$type": "string", "$value": "ease-in-out" },
-      "easeIn": { "$type": "string", "$value": "ease-in" },
-      "easeOut": { "$type": "string", "$value": "ease-out" }
+      "ease": {
+        "$type": "string",
+        "$value": "ease",
+        "$description": "The browser's default curve. For enter and exit, use the semantic pair instead."
+      },
+      "easeInOut": {
+        "$type": "string",
+        "$value": "ease-in-out",
+        "$description": "Slow at both ends, for something moving from one place on screen to another."
+      },
+      "easeIn": {
+        "$type": "string",
+        "$value": "ease-in",
+        "$description": "Starts slowly and speeds up. The curve behind the exit token."
+      },
+      "easeOut": {
+        "$type": "string",
+        "$value": "ease-out",
+        "$description": "Starts fast and slows down. The curve behind the enter token."
+      }
     },
     "semantic": {
-      "enter": { "$type": "string", "$value": "{motion.easing.easeOut}" },
-      "exit": { "$type": "string", "$value": "{motion.easing.easeIn}" }
+      "enter": {
+        "$type": "string",
+        "$value": "{motion.easing.easeOut}",
+        "$description": "Something appearing or reacting: fast at first, then settling."
+      },
+      "exit": {
+        "$type": "string",
+        "$value": "{motion.easing.easeIn}",
+        "$description": "Something leaving or returning to rest: slow at first, then speeding away."
+      }
     }
   }
 }

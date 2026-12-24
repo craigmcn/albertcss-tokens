@@ -1,0 +1,89 @@
+---
+title: Colour
+description: Which Albert CSS colour variables to use, and their light and dark values.
+---
+
+import TokenTable from "../../../components/TokenTable.astro";
+
+Choose a colour by its job, not by how it looks. Each variable that starts with `--color-semantic-` is
+named for what it does, and most change with the [theme](/get-started/theming/):
+
+```css
+.panel {
+  background-color: var(--color-semantic-surface-default);
+  border: var(--border-width-base) solid var(--color-semantic-border-default);
+  color: var(--color-semantic-text-default);
+}
+```
+
+## Shared colours
+
+Use these in your own styles.
+
+<TokenTable
+  group="color.semantic.surface"
+  sample="colour"
+  caption="Surface colours"
+/>
+<TokenTable
+  group="color.semantic.text"
+  sample="colour"
+  caption="Text colours"
+/>
+<TokenTable
+  group="color.semantic.border"
+  sample="colour"
+  caption="Border colours"
+/>
+
+### Focus rings
+
+A focus ring shows keyboard users where they are. These colours are half transparent, so they work as a soft
+ring around a control:
+
+```css
+.my-control:focus-visible {
+  box-shadow: 0 0 0 0.2rem var(--color-semantic-focus-ring-primary);
+  outline: 2px solid transparent;
+}
+```
+
+Keep the transparent outline. Windows high contrast mode removes shadows but shows outlines, so without it the
+focus ring disappears there.
+
+<TokenTable
+  group="color.semantic.focusRing"
+  sample="colour"
+  caption="Focus ring colours"
+/>
+
+## Component colours
+
+Each component also has colours of its own. You don't need them to use a component, only to build something
+that has to match one. Their names follow a pattern: the component, then the variant, then the part.
+
+- `--color-semantic-button-primary-border`: the border of a primary button.
+- `--color-semantic-alert-danger-text`: the text of a danger alert.
+- `--color-semantic-link-text`: the text of a link. A component with no variants leaves that part out.
+
+A part can name a state too, as in `--color-semantic-button-primary-hover-bg` and
+`--color-semantic-link-visited-text`.
+
+## Palette
+
+These are the raw colours that the ones above are made from.
+
+:::caution[Don't use these directly]
+Palette colours never change with the theme. Text in `--color-primary` is easy to read on white, and hard to
+read on the dark background. Use a semantic colour, which picks the right one for each theme.
+:::
+
+`--color-black` is a very dark grey, softer on the eye than pure black. The names that start with
+`--color-dark-mode-` are lighter versions, for use on a dark background.
+
+<TokenTable
+  group="color"
+  tier="palette"
+  sample="colour"
+  caption="Palette colours"
+/>

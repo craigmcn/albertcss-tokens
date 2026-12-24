@@ -674,3 +674,26 @@ the same deploy, and the MIT licence the repo didn't have.
   anyway, and the theming test was proved by aiming the build at older browsers and watching it fail.
 - **Astro's content cache kept old code blocks** after a config change. The build uses `--force`, because
   Netlify keeps `node_modules` between builds.
+
+## 2026-12-23: Docs site foundations (#75)
+
+Second of four pull requests for the docs site ([plan](planning/docs-site-foundations-plan.md)): 87 token
+descriptions, and five Foundations pages whose tables come from the token build.
+
+- **Descriptions are required** for the 10 shared colours and 77 non-colour tokens, not for a component's
+  colours or the palette. Component groups are an explicit list, so a new group that nobody classified
+  fails the build instead of going missing from the site.
+- **`tokens.css` and the docs pair light with dark in the same code** (`docs-export.js`), so the site can't
+  show a value the CSS doesn't have. The CSS and Figma output didn't change by a byte.
+- **48 of the 87 aren't used by any component yet**, among them every shadow, z-index, breakpoint and
+  container. The pages say those scales are ahead of the components.
+- **`check-tokens` works both ways:** a token with no row fails, and so does a page that mentions a token
+  that doesn't exist.
+- **Tables stack by their own width** (a container query), because Starlight's sidebars leave a narrow
+  column on a wide screen. Their roles are explicit, since Safari drops them when `display` changes.
+- **High contrast mode:** only the colour swatches keep their own colours. Keeping them on every sample
+  drew dark lines on black.
+- **Descriptions aren't sent to Figma**, which would need a manual re-import. They fit with #55.
+- **Review:** a description gave the wrong example (`spacing.1` for a label's gap, which is `spacing.2`), so
+  descriptions need checking against the CSS, not just writing well. Half-transparent swatches now sit on
+  their own theme's surface, and a test that compared a function with itself reads `tokens.css` instead.

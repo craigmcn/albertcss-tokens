@@ -57,6 +57,9 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
+      - name: Token script tests
+        run: yarn test:tokens
+
       - name: Validate and build tokens
         run: yarn build
 

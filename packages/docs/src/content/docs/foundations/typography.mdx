@@ -1,0 +1,43 @@
+---
+title: Typography
+description: Font families, sizes, weights and line heights in Albert CSS.
+---
+
+import TokenTable from "../../../components/TokenTable.astro";
+
+The Heading and Text components already use these. Reach for the variables when you style text of your own:
+
+```css
+.panel__title {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-heading-3);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-heading);
+}
+```
+
+## Families
+
+Body text uses the reader's system font, so there's nothing to load. Headings use
+[Outfit](https://fonts.google.com/specimen/Outfit), which **you need to load yourself**. Without it, headings
+fall back to a similar font on the reader's device, and look a little different from one device to another.
+
+<TokenTable group="font.family" sample="text" caption="Font families" />
+
+## Sizes
+
+Sizes are in rems, so they grow if a reader sets a larger font size in their browser. Heading sizes go with a
+heading's level. If a heading looks too big, change its size, not its level: screen reader users find their
+way around by levels.
+
+<TokenTable group="font.size" sample="text" caption="Font sizes" />
+
+## Weights
+
+<TokenTable group="font.weight" sample="text" caption="Font weights" />
+
+## Line heights
+
+Line heights have no unit, so they scale with the size of the text.
+
+<TokenTable group="font.lineHeight" sample="text" caption="Line heights" />

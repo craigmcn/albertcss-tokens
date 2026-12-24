@@ -1,15 +1,44 @@
 {
   "radius": {
-    "0": { "$type": "dimension", "$value": { "value": 0, "unit": "px" } },
+    "0": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Square corners, for removing a radius that's already set."
+    },
     "sm": {
       "$type": "dimension",
-      "$value": { "value": 0.0625, "unit": "rem" }
+      "$value": { "value": 0.0625, "unit": "rem" },
+      "$description": "A hint of rounding, for very small shapes."
     },
-    "md": { "$type": "dimension", "$value": { "value": 0.125, "unit": "rem" } },
-    "lg": { "$type": "dimension", "$value": { "value": 0.25, "unit": "rem" } },
-    "xl": { "$type": "dimension", "$value": { "value": 0.5, "unit": "rem" } },
-    "xxl": { "$type": "dimension", "$value": { "value": 0.75, "unit": "rem" } },
-    "pill": { "$type": "dimension", "$value": { "value": 50, "unit": "rem" } },
-    "circle": { "$type": "string", "$value": "50%" }
+    "md": {
+      "$type": "dimension",
+      "$value": { "value": 0.125, "unit": "rem" },
+      "$description": "The usual corner. Use this unless you have a reason not to."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": { "value": 0.25, "unit": "rem" },
+      "$description": "Large controls, where the usual corner starts to look square."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": { "value": 0.5, "unit": "rem" },
+      "$description": "Clearly rounded corners, for images and other large blocks."
+    },
+    "xxl": {
+      "$type": "dimension",
+      "$value": { "value": 0.75, "unit": "rem" },
+      "$description": "The softest corner, for the largest blocks."
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": { "value": 50, "unit": "rem" },
+      "$description": "Fully rounded ends on something wider than it is tall."
+    },
+    "circle": {
+      "$type": "string",
+      "$value": "50%",
+      "$description": "A circle, on something as wide as it is tall. Anything else becomes an oval."
+    }
   }
 }

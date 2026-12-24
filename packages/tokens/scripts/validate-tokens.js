@@ -4,12 +4,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { needsDescription } from "./token-tier.js";
 
-const tokensDir = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "tokens",
-);
+// The tests pass a folder of their own.
+const tokensDir =
+  process.argv[2] ?? fileURLToPath(new URL("../tokens", import.meta.url));
 
 // "string" isn't a DTCG type. It covers values with no 2025.10 shape yet
 // (shadows until #53, easing keywords, radius.circle's 50%): listed, not failed.
@@ -104,6 +103,18 @@ function collect(node, parts, inheritedType) {
     for (const key of Object.keys(node))
       if (!TOKEN_PROPS.has(key))
         errors.push(`${where}: unknown property ${key}`);
+    // The docs site's token reference is built from these.
+    if (
+      needsDescription(parts) &&
+      !(typeof node.$description === "string" && node.$description.trim())
+    )
+      errors.push(
+        `${where}: no $description` +
+          // The likelier mistake for a colour is a component nobody listed.
+          (parts[0] === "color"
+            ? ", or if it's one component's colour, its group isn't in COMPONENT_GROUPS in scripts/token-tier.js"
+            : ""),
+      );
     tokens.set(where, { ...node, $type: node.$type ?? inheritedType });
     return;
   }

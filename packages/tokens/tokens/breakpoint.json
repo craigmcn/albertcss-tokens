@@ -1,8 +1,24 @@
 {
   "breakpoint": {
-    "sm": { "$type": "dimension", "$value": { "value": 544, "unit": "px" } },
-    "md": { "$type": "dimension", "$value": { "value": 768, "unit": "px" } },
-    "lg": { "$type": "dimension", "$value": { "value": 1012, "unit": "px" } },
-    "xl": { "$type": "dimension", "$value": { "value": 1280, "unit": "px" } }
+    "sm": {
+      "$type": "dimension",
+      "$value": { "value": 544, "unit": "px" },
+      "$description": "Phones held sideways, and up. Write the number in media queries: they can't read variables."
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": { "value": 768, "unit": "px" },
+      "$description": "Tablets and up. Write the number in media queries: they can't read variables."
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": { "value": 1012, "unit": "px" },
+      "$description": "Laptops and up. Write the number in media queries: they can't read variables."
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": { "value": 1280, "unit": "px" },
+      "$description": "Wide screens. Write the number in media queries: they can't read variables."
+    }
   }
 }

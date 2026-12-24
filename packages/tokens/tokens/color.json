@@ -172,15 +172,35 @@
     },
     "semantic": {
       "surface": {
-        "default": { "$type": "color", "$value": "{color.white}" }
+        "default": {
+          "$type": "color",
+          "$value": "{color.white}",
+          "$description": "Background of the page, and of anything that sits on it, such as a form field."
+        }
       },
       "text": {
-        "default": { "$type": "color", "$value": "{color.black}" },
-        "muted": { "$type": "color", "$value": "{color.grey.700}" },
-        "danger": { "$type": "color", "$value": "{color.red}" }
+        "default": {
+          "$type": "color",
+          "$value": "{color.black}",
+          "$description": "Body text and headings."
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "{color.grey.700}",
+          "$description": "Secondary text, such as help under a field or a placeholder."
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "{color.red}",
+          "$description": "Error messages, and marks such as a required field's asterisk."
+        }
       },
       "border": {
-        "default": { "$type": "color", "$value": "{color.grey.400}" }
+        "default": {
+          "$type": "color",
+          "$value": "{color.grey.400}",
+          "$description": "The edge of a surface, or a divider. Too faint in light to outline a form field."
+        }
       },
       "focusRing": {
         "primary": {
@@ -190,7 +210,8 @@
             "components": [0, 0.3569, 0.6],
             "alpha": 0.5,
             "hex": "#005b99"
-          }
+          },
+          "$description": "The usual focus ring, for links and form controls."
         },
         "danger": {
           "$type": "color",
@@ -199,7 +220,8 @@
             "components": [0.7137, 0.0078, 0.0078],
             "alpha": 0.5,
             "hex": "#b60202"
-          }
+          },
+          "$description": "Focus ring for a control that has an error or does something destructive."
         },
         "info": {
           "$type": "color",
@@ -208,7 +230,8 @@
             "components": [0.0118, 0.3765, 0.4902],
             "alpha": 0.5,
             "hex": "#03607d"
-          }
+          },
+          "$description": "Focus ring for a control in the info colour."
         },
         "success": {
           "$type": "color",
@@ -217,7 +240,8 @@
             "components": [0.0118, 0.4078, 0.0118],
             "alpha": 0.5,
             "hex": "#036803"
-          }
+          },
+          "$description": "Focus ring for a control in the success colour."
         },
         "warning": {
           "$type": "color",
@@ -226,7 +250,8 @@
             "components": [0.4118, 0.3451, 0.0078],
             "alpha": 0.5,
             "hex": "#695802"
-          }
+          },
+          "$description": "Focus ring for a control in the warning colour."
         }
       },
       "button": {

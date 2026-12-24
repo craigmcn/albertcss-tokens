@@ -1,5 +1,9 @@
 {
   "grid": {
-    "columns": { "$type": "number", "$value": 12 }
+    "columns": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Columns in the page grid. Twelve divides evenly into halves, thirds and quarters."
+    }
   }
 }
